@@ -464,6 +464,17 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
+"@atlaskit/icon@^38.3.0":
+  version "38.3.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/icon/-/@atlaskit/icon-38.3.0.tgz#47a39cf1822e051e0e5d2f932905f88ac4dc01ba"
+  integrity sha512-fQMM99J4fJQN+zHQ6DEtgrFxYHbP0zXSOOYC15EKIAku84x5Dyb7sCUNm4Pv5J+1dnKpUoSNDC558pymDGlhmA==
+  dependencies:
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tile" "^5.0.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
+
 "@atlaskit/interaction-context@^4.0.0":
   version "4.0.0"
   resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/interaction-context/-/@atlaskit/interaction-context-4.0.0.tgz#19a0a63308283a33be1f5c1a7244b9dfdd049f37"
@@ -565,29 +576,29 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
 
-"@atlaskit/modal-dialog@^17.3.0":
-  version "17.3.0"
-  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/modal-dialog/-/@atlaskit/modal-dialog-17.3.0.tgz#3ac6b79ea3c367587731ccbaecc8aa9591f28f98"
-  integrity sha512-87Vqx2q11i25sf6iibg0ObXg1gS+M/WIKO+RV3aOg+bzryBEsDEM2f4rk1tRa22tnTsKMKVqxHiYaofQ+Tc42A==
+"@atlaskit/modal-dialog@^17.4.0":
+  version "17.4.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/modal-dialog/-/@atlaskit/modal-dialog-17.4.0.tgz#cb43d4d07e6de6988fefe65a87136a025138fe5e"
+  integrity sha512-oqtNiPvDMIkU5p9Fs8VoJ97Ql/FGiMF8bLSXWTijDmbSaqQIQEwSky7ij3ABfOloxD5RhxxjWXdT65MiiLw6Ow==
   dependencies:
     "@atlaskit/analytics-next" "^12.6.0"
     "@atlaskit/blanket" "^16.4.0"
     "@atlaskit/button" "^25.8.0"
     "@atlaskit/css" "^1.1.0"
     "@atlaskit/ds-lib" "^9.0.0"
-    "@atlaskit/icon" "^38.2.0"
+    "@atlaskit/icon" "^38.3.0"
     "@atlaskit/layering" "^6.1.0"
     "@atlaskit/motion" "^10.0.0"
     "@atlaskit/platform-feature-flags" "^2.2.0"
     "@atlaskit/portal" "^7.1.0"
     "@atlaskit/pragmatic-drag-and-drop" "^4.0.0"
-    "@atlaskit/primitives" "^22.8.0"
+    "@atlaskit/primitives" "^22.9.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/theme" "^28.2.0"
-    "@atlaskit/tokens" "^20.14.0"
-    "@atlaskit/top-layer" "^8.1.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@atlaskit/top-layer" "^8.2.0"
     "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
+    "@compiled/react" "^2.0.0"
     bind-event-listener "^3.0.0"
     raf-schd "^4.0.3"
     react-focus-lock "^2.9.5"
@@ -1409,22 +1420,6 @@
     "@atlaskit/ds-lib" "^8.0.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/tokens" "^20.8.0"
-    "@babel/runtime" "^7.0.0"
-    "@compiled/react" "^1.0.2"
-    bind-event-listener "^3.0.0"
-    raf-schd "^4.0.3"
-    tiny-invariant "^1.2.0"
-
-"@atlaskit/top-layer@^8.1.0":
-  version "8.1.1"
-  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/top-layer/-/@atlaskit/top-layer-8.1.1.tgz#507b1ee63358e77d98871f1d23f37f4059e9ae8a"
-  integrity sha512-5aDqz/oUnMAuyhtw8UIEuaODxktGd7ysy41p31t0IiGZqK1vsz6sA2N7IU/ZS+pFvKsMLTPRTjN5y7o7FwFxdA==
-  dependencies:
-    "@atlaskit/browser-apis" "^1.2.0"
-    "@atlaskit/css" "^1.1.0"
-    "@atlaskit/ds-lib" "^9.0.0"
-    "@atlaskit/react-compiler-gating" "^0.2.0"
-    "@atlaskit/tokens" "^20.14.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
     bind-event-listener "^3.0.0"

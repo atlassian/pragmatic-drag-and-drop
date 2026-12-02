@@ -13,7 +13,7 @@
   "module:es2019": "dist/es2019/index.js",
   "types": "dist/types/index.d.ts",
   "devDependencies": {
-    "@atlaskit/code": "^20.0.0",
+    "@atlaskit/code": "^20.1.0",
     "@atlaskit/heading": "^8.0.0",
     "@atlaskit/icon": "^38.3.0",
     "@atlaskit/primitives": "^22.9.0",

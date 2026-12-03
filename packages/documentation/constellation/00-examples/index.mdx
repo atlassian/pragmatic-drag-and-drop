@@ -20,6 +20,10 @@ import TreeLegacyExample from '../../examples/tree-legacy';
 import VirtualListExample from '../../examples/virtual-list';
 import { TrelloLikeBoardIframe } from '../../examples/trello-like-board-iframe';
 
+import simpleListImage from './images/pdnd-standalone-simple-example.png';
+import jiraSidebarImage from './images/pdnd-standalone-jira-sidebar.png';
+import iframeExampleImage from './images/pdnd-iframe-example.png';
+
 The examples on this page demonstrate _some_ of what is possible with Pragmatic drag and drop.
 Pragmatic drag and drop gives you low level building blocks that you can use to make _any_ drag and
 drop experience that the web platform supports. The examples use a combination of our
@@ -42,7 +46,7 @@ not leverage any other Atlassian Design System outputs.
 	{/* Using inline styles rather than pulling into a seperate component and using emotion
 		as Gatsby can only load images in `mdx` when they are in the `mdx` document root.*/}
 	<img
-		src="/images/pdnd-standalone-simple-example.png"
+		src={simpleListImage}
 		alt="Simple list example"
 		style={{
 			maxWidth: '400px',
@@ -184,7 +188,7 @@ experience.
 	 * Using inline styles as Gatsby can only load images in `mdx` when they are in the `mdx` document root
 	 */}
 	<img
-		src="/images/pdnd-standalone-jira-sidebar.png"
+		src={jiraSidebarImage}
 		alt="Drag and drop into and out of iframes"
 		style={{
 			maxWidth: '200px',
@@ -273,7 +277,7 @@ iframe example is hosted on another site.
 		{/* Using inline styles rather than pulling into a seperate component and using emotion
 		as Gatsby can only load images in `mdx` when they are in the `mdx` document root.*/}
 		<img
-			src="/images/pdnd-iframe-example.png"
+			src={iframeExampleImage}
 			alt="Drag and drop into and out of iframes"
 			style={{
 				maxWidth: '400px',

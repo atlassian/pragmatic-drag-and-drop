@@ -489,6 +489,13 @@
   dependencies:
     "@babel/runtime" "^7.0.0"
 
+"@atlaskit/interaction-context@^4.3.0":
+  version "4.3.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/interaction-context/-/@atlaskit/interaction-context-4.3.0.tgz#62089b6c14cd47269067911214d31b374a47b740"
+  integrity sha512-F31jO2V5z68MEAsyFPCFo5/FoklA7qhBf/1sKBuYzNcSJfWHegjb4K7+g9H2HsAQMe8WnfcTysqYOIod8Iiuqw==
+  dependencies:
+    "@babel/runtime" "^7.0.0"
+
 "@atlaskit/layering@^5.1.0":
   version "5.1.0"
   resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/layering/-/@atlaskit/layering-5.1.0.tgz#13f9bc9d6f28668b7d96a4a45086d757bad633ef"
@@ -563,6 +570,21 @@
     "@atlaskit/primitives" "^22.8.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/tokens" "^20.14.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
+
+"@atlaskit/menu@^11.2.0":
+  version "11.2.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/menu/-/@atlaskit/menu-11.2.0.tgz#f48010fe1238e5d12cc9a91c327600680fa44aaa"
+  integrity sha512-uX3nsZ07F06sMH4pkob/sTCpE3C4AYJBT4X6XuFaxRpOBvTl3IoE+flzw+4PH1OdQiUGXqHTEkjxFAZGDVcVqg==
+  dependencies:
+    "@atlaskit/app-provider" "^8.3.0"
+    "@atlaskit/css" "^1.1.0"
+    "@atlaskit/interaction-context" "^4.3.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
+    "@atlaskit/primitives" "^23.0.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tokens" "^20.15.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
 
@@ -875,6 +897,27 @@
     "@atlaskit/css" "^1.1.0"
     "@atlaskit/ds-lib" "^9.0.0"
     "@atlaskit/interaction-context" "^4.1.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@atlaskit/visually-hidden" "^4.4.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
+    "@emotion/react" "^11.7.1"
+    "@emotion/serialize" "^1.1.0"
+    bind-event-listener "^3.0.0"
+    tiny-invariant "^1.2.0"
+
+"@atlaskit/primitives@^23.0.0":
+  version "23.0.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/primitives/-/@atlaskit/primitives-23.0.0.tgz#5aaa3dd65204fb72c84d0a6a2449f42d60361df2"
+  integrity sha512-7LxieV2AzoM9XSGqa7Cqa2rZEFF2LV5NSpdJCRiXUbbZq3ARn7Udadm9O8pgpMkprzgcY5bWO286++bXf0U4xA==
+  dependencies:
+    "@atlaskit/analytics-next" "^12.6.0"
+    "@atlaskit/app-provider" "^8.3.0"
+    "@atlaskit/css" "^1.1.0"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/interaction-context" "^4.3.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/tokens" "^20.15.0"
     "@atlaskit/visually-hidden" "^4.4.0"

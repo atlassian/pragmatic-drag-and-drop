@@ -21,7 +21,7 @@ async function moveFromMenu({
 		'pragmatic-drag-and-drop',
 		'documentation',
 		'list',
-		isTopLayer ? { featureFlag: 'platform-dst-top-layer' } : {},
+		{ featureFlag: isTopLayer ? 'platform-dst-top-layer' : 'platform-dst-top-layer=false' },
 	);
 	const handle = page.getByRole('button', { name: `Reorder ${itemLabel}` });
 	await handle.focus();

@@ -1,5 +1,11 @@
 # @atlaskit/pragmatic-drag-and-drop-react-accessibility
 
+## 3.2.6
+
+### Patch Changes
+
+- Updated dependencies
+
 ## 3.2.5
 
 ### Patch Changes

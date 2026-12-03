@@ -17,6 +17,9 @@ import { DelayedCursorChange } from '../../examples/guidelines/delayed-cursor-ch
 import { ImpliedDraggable } from '../../examples/guidelines/standalone-card';
 import { EntireEntityIsDraggableWithDragHandleButton } from '../../examples/guidelines/entire-entity-is-draggable-with-drag-handle-button';
 
+import dragPreviewOffsetImage from './images/design-drag-preview-offset.png';
+import dragPreviewNoOffsetImage from './images/design-drag-preview-no-offset.png';
+
 These guidelines provide an opinionated way to implement drag and drop experiences with Pragmatic
 drag and drop for Atlassian interfaces. These guidelines work within
 [web platform design constraints](/components/pragmatic-drag-and-drop/web-platform-design-constraints)
@@ -254,7 +257,7 @@ Drag previews should generally be pushed away from the users pointer by `space.1
 ```
 
 <img
-	src="images/design-drag-preview-offset.png"
+	src={dragPreviewOffsetImage}
 	alt="A drag preview of a list item with an offset"
 	style={{ maxWidth: '400px', marginInlineStart: 'auto', marginInlineEnd: 'auto' }}
 />
@@ -264,7 +267,7 @@ Drag previews should generally be pushed away from the users pointer by `space.1
 Cards are to be dragged from the point they're grabbed from (no offset).
 
 <img
-	src="images/design-drag-preview-no-offset.png"
+	src={dragPreviewNoOffsetImage}
 	alt="A drag preview of a card with no offset"
 	style={{ maxWidth: '300px', marginInlineStart: 'auto', marginInlineEnd: 'auto' }}
 />

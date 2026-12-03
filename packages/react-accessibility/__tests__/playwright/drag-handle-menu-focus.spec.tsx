@@ -13,7 +13,7 @@ async function openWithMouse({ page, isTopLayer }: { page: Page; isTopLayer: boo
 		'pragmatic-drag-and-drop',
 		'react-accessibility',
 		'drag-handle-dropdown-menu',
-		isTopLayer ? { featureFlag: 'platform-dst-top-layer' } : {},
+		{ featureFlag: isTopLayer ? 'platform-dst-top-layer' : 'platform-dst-top-layer=false' },
 	);
 	await page.getByRole('button', { name: 'Reorder' }).click();
 	await expect(page.getByRole('menuitem', { name: 'Move up' })).toBeVisible();

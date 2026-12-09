@@ -1089,6 +1089,29 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
 
+"@atlaskit/tag@^17.2.0":
+  version "17.2.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/tag/-/@atlaskit/tag-17.2.0.tgz#3fa41e2130e940aabe3ffa24cf507368798e7527"
+  integrity sha512-HGLDMsjYvsk4on2rvwemQ260sbFT+XrltHpdOwcyqwUyii8nwuMi4b4OOKm/VHhSpIgjbZB5VArMRJ9xl6r/3w==
+  dependencies:
+    "@atlaskit/analytics-next" "^12.6.0"
+    "@atlaskit/avatar" "^31.0.0"
+    "@atlaskit/css" "^1.1.0"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/icon" "^38.3.0"
+    "@atlaskit/link" "^5.1.0"
+    "@atlaskit/lozenge" "^17.0.0"
+    "@atlaskit/motion" "^10.0.0"
+    "@atlaskit/platform-feature-experiments" "^0.3.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
+    "@atlaskit/primitives" "^23.0.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/spinner" "^20.4.0"
+    "@atlaskit/teams-avatar" "^4.3.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
+
 "@atlaskit/teams-avatar@^4.2.0":
   version "4.2.0"
   resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/teams-avatar/-/@atlaskit/teams-avatar-4.2.0.tgz#fdbd8aff2059facc6aa7df574f289048e4216deb"
@@ -1102,6 +1125,20 @@
     "@atlaskit/tokens" "^20.7.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^1.0.2"
+
+"@atlaskit/teams-avatar@^4.3.0":
+  version "4.3.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/teams-avatar/-/@atlaskit/teams-avatar-4.3.0.tgz#36b4151315fb3f90e8155f05dddc6487ee95e4dd"
+  integrity sha512-cWF8pun8inihlXXJjy1YFCuBRQdbn89Q45ISe6P781m01qjwol78p2B32Sv5PIIGnfcbbuxkwr5JpNOg3lek3Q==
+  dependencies:
+    "@atlaskit/avatar" "^31.0.0"
+    "@atlaskit/css" "^1.1.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
+    "@atlaskit/primitives" "^23.0.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
 
 "@atlaskit/theme@^28.2.0":
   version "28.2.0"

@@ -9,7 +9,7 @@ import { once } from '../public-utils/once';
  * Use `isSafariOnIOS` if you want to check if something is Safari + iOS
  * */
 export const isSafari: (this: unknown) => boolean = once(function isSafari(): boolean {
-	if (process.env.NODE_ENV === 'test') {
+	if (process.env.NODE_ENV === 'test' || process.env.NODE_ENV === 'testing') {
 		return false;
 	}
 

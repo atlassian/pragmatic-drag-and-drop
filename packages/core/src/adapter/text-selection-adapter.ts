@@ -1,12 +1,12 @@
 import { bind } from 'bind-event-listener';
 
-import {
-	type AdapterAPI,
-	type CleanupFn,
-	type DropTargetArgs,
-	type MonitorArgs,
-	type TextSelectionDragPayload,
-	type TextSelectionDragType,
+import type {
+	AdapterAPI,
+	CleanupFn,
+	DropTargetArgs,
+	MonitorArgs,
+	TextSelectionDragPayload,
+	TextSelectionDragType,
 } from '../internal-types';
 import { makeAdapter } from '../make-adapter/make-adapter';
 import { combine } from '../public-utils/combine';

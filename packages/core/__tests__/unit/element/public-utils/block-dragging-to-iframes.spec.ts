@@ -3,7 +3,7 @@ import { fireEvent } from '@testing-library/dom';
 import { skipAutoA11yFile } from '@atlassian/a11y-jest-testing/skip-file-decorator';
 
 import { draggable, dropTargetForElements } from '../../../../src/adapter/element-adapter';
-import { type CleanupFn } from '../../../../src/internal-types';
+import type { CleanupFn } from '../../../../src/internal-types';
 import { combine } from '../../../../src/public-utils/combine';
 import { blockDraggingToIFrames } from '../../../../src/public-utils/element/block-dragging-to-iframes';
 import { appendToBody, getElements, reset, userEvent } from '../../_util';

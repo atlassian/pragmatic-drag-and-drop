@@ -213,6 +213,7 @@ function FlashParameterForm({ onChange }: { onChange: React.FormEventHandler<HTM
 					<RadioGroup
 						options={durationOptions}
 						labelId="duration-label"
+						// @ts-expect-error - TS2532: Indexed access may return undefined.
 						defaultValue={durationOptions[0].value}
 					/>
 				</Stack>
@@ -221,6 +222,7 @@ function FlashParameterForm({ onChange }: { onChange: React.FormEventHandler<HTM
 					<RadioGroup
 						options={easingOptions}
 						labelId="easing-label"
+						// @ts-expect-error - TS2532: Indexed access may return undefined.
 						defaultValue={easingOptions[0].value}
 					/>
 				</Stack>

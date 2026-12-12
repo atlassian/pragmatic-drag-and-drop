@@ -44,8 +44,10 @@ export default function BoardExample(): React.JSX.Element {
 
 						const target = location.current.dropTargets[0];
 						const indexOfTarget: number = data.orderedColumnIds.findIndex(
+							// @ts-expect-error - TS18048: Indexed access may return undefined.
 							(id) => id === target.data.columnId,
 						);
+						// @ts-expect-error - TS18048: Indexed access may return undefined.
 						const closestEdgeOfTarget: Edge | null = extractClosestEdge(target.data);
 
 						const updated = reorderWithEdge({
@@ -58,6 +60,7 @@ export default function BoardExample(): React.JSX.Element {
 
 						console.log('reordering column', {
 							startIndex,
+							// @ts-expect-error - TS18048: Indexed access may return undefined.
 							destinationIndex: updated.findIndex((columnId) => columnId === target.data.columnId),
 							closestEdgeOfTarget,
 						});
@@ -70,14 +73,18 @@ export default function BoardExample(): React.JSX.Element {
 						invariant(typeof itemId === 'string');
 						// TODO: these lines not needed if item has columnId on it
 						const [, startColumnRecord] = location.initial.dropTargets;
+						// @ts-expect-error - TS18048: Indexed access may return undefined.
 						const sourceId = startColumnRecord.data.columnId;
 						invariant(typeof sourceId === 'string');
 						const sourceColumn = data.columnMap[sourceId];
+						// @ts-expect-error - TS18048: Indexed access may return undefined.
 						const itemIndex = sourceColumn.items.findIndex((item) => item.userId === itemId);
+						// @ts-expect-error - TS2322, TS18048: Indexed access may return undefined.
 						const item: Person = sourceColumn.items[itemIndex];
 
 						if (location.current.dropTargets.length === 1) {
 							const [destinationColumnRecord] = location.current.dropTargets;
+							// @ts-expect-error - TS18048: Indexed access may return undefined.
 							const destinationId = destinationColumnRecord.data.columnId;
 							invariant(typeof destinationId === 'string');
 							const destinationColumn = data.columnMap[destinationId];
@@ -111,8 +118,10 @@ export default function BoardExample(): React.JSX.Element {
 							// moving to a new column
 							const updatedMap = {
 								...data.columnMap,
+								// @ts-expect-error - TS18048: Indexed access may return undefined.
 								[sourceColumn.columnId]: {
 									...sourceColumn,
+									// @ts-expect-error - TS18048: Indexed access may return undefined.
 									items: sourceColumn.items.filter((i) => i.userId !== itemId),
 								},
 								[destinationColumn.columnId]: {
@@ -121,9 +130,11 @@ export default function BoardExample(): React.JSX.Element {
 								},
 							};
 
+							// @ts-expect-error - TS2322: Indexed access may return undefined.
 							setData({ ...data, columnMap: updatedMap });
 							console.log('moving card to end position of another column', {
 								startIndex: itemIndex,
+								// @ts-expect-error - TS2532: Indexed access may return undefined.
 								destinationIndex: updatedMap[destinationColumn.columnId].items.findIndex(
 									(i) => i.userId === itemId,
 								),
@@ -135,32 +146,39 @@ export default function BoardExample(): React.JSX.Element {
 						// dropping in a column (relative to a card)
 						if (location.current.dropTargets.length === 2) {
 							const [destinationCardRecord, destinationColumnRecord] = location.current.dropTargets;
+							// @ts-expect-error - TS18048: Indexed access may return undefined.
 							const destinationColumnId = destinationColumnRecord.data.columnId;
 							invariant(typeof destinationColumnId === 'string');
 							const destinationColumn = data.columnMap[destinationColumnId];
 
+							// @ts-expect-error - TS18048: Indexed access may return undefined.
 							const indexOfTarget = destinationColumn.items.findIndex(
+								// @ts-expect-error - TS18048: Indexed access may return undefined.
 								(item) => item.userId === destinationCardRecord.data.itemId,
 							);
 							const closestEdgeOfTarget: Edge | null = extractClosestEdge(
+								// @ts-expect-error - TS18048: Indexed access may return undefined.
 								destinationCardRecord.data,
 							);
 
 							// case 1: ordering in the same column
 							if (sourceColumn === destinationColumn) {
 								const updated = reorderWithEdge({
+									// @ts-expect-error - TS18048: Indexed access may return undefined.
 									list: sourceColumn.items,
 									startIndex: itemIndex,
 									indexOfTarget,
 									closestEdgeOfTarget,
 									axis: 'vertical',
 								});
+								// @ts-expect-error - TS2322: Indexed access may return undefined.
 								const updatedSourceColumn: ColumnType = {
 									...sourceColumn,
 									items: updated,
 								};
 								const updatedMap: ColumnMap = {
 									...data.columnMap,
+									// @ts-expect-error - TS18048: Indexed access may return undefined.
 									[sourceColumn.columnId]: updatedSourceColumn,
 								};
 								console.log('dropping relative to card in the same column', {
@@ -174,26 +192,34 @@ export default function BoardExample(): React.JSX.Element {
 
 							// case 2: moving into a new column relative to a card
 
+							// @ts-expect-error - TS2322: Indexed access may return undefined.
 							const updatedSourceColumn: ColumnType = {
 								...sourceColumn,
+								// @ts-expect-error - TS18048: Indexed access may return undefined.
 								items: sourceColumn.items.filter((i) => i !== item),
 							};
+							// @ts-expect-error - TS18048: Indexed access may return undefined.
 							const updated: Person[] = Array.from(destinationColumn.items);
 							const destinationIndex =
 								closestEdgeOfTarget === 'bottom' ? indexOfTarget + 1 : indexOfTarget;
 							updated.splice(destinationIndex, 0, item);
 
+							// @ts-expect-error - TS2322: Indexed access may return undefined.
 							const updatedDestinationColumn: ColumnType = {
 								...destinationColumn,
 								items: updated,
 							};
 							const updatedMap: ColumnMap = {
 								...data.columnMap,
+								// @ts-expect-error - TS18048: Indexed access may return undefined.
 								[sourceColumn.columnId]: updatedSourceColumn,
+								// @ts-expect-error - TS18048: Indexed access may return undefined.
 								[destinationColumn.columnId]: updatedDestinationColumn,
 							};
 							console.log('dropping on a card in different column', {
+								// @ts-expect-error - TS18048: Indexed access may return undefined.
 								sourceColumn: sourceColumn.columnId,
+								// @ts-expect-error - TS18048: Indexed access may return undefined.
 								destinationColumn: destinationColumn.columnId,
 								startIndex: itemIndex,
 								destinationIndex,
@@ -210,6 +236,7 @@ export default function BoardExample(): React.JSX.Element {
 	return (
 		<Board>
 			{data.orderedColumnIds.map((columnId) => {
+				// @ts-expect-error - TS2322: Indexed access may return undefined.
 				return <Column column={data.columnMap[columnId]} key={columnId} />;
 			})}
 		</Board>

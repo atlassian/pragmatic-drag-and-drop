@@ -221,8 +221,10 @@ export default function Tree(): React.JSX.Element {
 						const itemId = source.data.id as string;
 
 						const target = location.current.dropTargets[0];
+						// @ts-expect-error - TS18048: Indexed access may return undefined.
 						const targetId = target.data.id as string;
 
+						// @ts-expect-error - TS18048: Indexed access may return undefined.
 						const instruction: Instruction | null = extractInstruction(target.data);
 
 						if (instruction !== null) {

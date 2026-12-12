@@ -1,5 +1,12 @@
 # @atlaskit/pragmatic-drag-and-drop
 
+## 4.0.1
+
+### Patch Changes
+
+- [`35302d82a1dba`](https://bitbucket.org/atlassian/atlassian-frontend-monorepo/commits/35302d82a1dba) -
+  Treat NODE_ENV === 'testing' as a test environment alongside 'test' in browser detection utilities
+
 ## 4.0.0
 
 ### Major Changes

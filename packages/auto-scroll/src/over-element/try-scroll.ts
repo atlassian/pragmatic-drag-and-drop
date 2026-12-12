@@ -1,12 +1,12 @@
 import type { AllDragTypes, Input } from '@atlaskit/pragmatic-drag-and-drop/internal-types';
 
-import {
-	type AllowedAxis,
-	type ElementAutoScrollArgs,
-	type ElementGetFeedbackArgs,
-	type EngagementHistoryEntry,
-	type InternalConfig,
-	type WindowAutoScrollArgs,
+import type {
+	AllowedAxis,
+	ElementAutoScrollArgs,
+	ElementGetFeedbackArgs,
+	EngagementHistoryEntry,
+	InternalConfig,
+	WindowAutoScrollArgs,
 } from '../internal-types';
 import { getInternalConfig } from '../shared/configuration';
 import { markAndGetEngagement } from '../shared/engagement-history';

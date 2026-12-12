@@ -2,7 +2,7 @@ import { fireEvent } from '@testing-library/dom';
 
 import { dropTargetForExternal } from '../../../../src/adapter/drop-target-for-external';
 import { monitorForExternal } from '../../../../src/adapter/monitor-for-external';
-import { type CleanupFn } from '../../../../src/internal-types';
+import type { CleanupFn } from '../../../../src/internal-types';
 import { combine } from '../../../../src/public-utils/combine';
 import { appendToBody, getElements, nativeDrag, reset } from '../../_util';
 

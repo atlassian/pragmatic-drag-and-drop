@@ -19,7 +19,7 @@ import { token } from '@atlaskit/tokens';
 
 import { ActionMenu } from './shared/action-menu';
 import { DragPreview } from './shared/drag-preview';
-import { type DraggableState } from './shared/types';
+import type { DraggableState } from './shared/types';
 
 const dragCursorAnimation = keyframes({
 	to: {

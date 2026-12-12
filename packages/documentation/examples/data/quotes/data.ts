@@ -121,6 +121,7 @@ let idCount: number = quotes.length + 1;
 
 export const getQuotes = (count: number): Quote[] =>
 	Array.from({ length: count }, (v, k) => k).map(() => {
+		// @ts-expect-error - TS2322: Indexed access may return undefined.
 		const random: Quote = quotes[Math.floor(Math.random() * quotes.length)];
 
 		const custom: Quote = {
@@ -133,6 +134,7 @@ export const getQuotes = (count: number): Quote[] =>
 
 export const getAuthors = (count: number): Author[] =>
 	Array.from({ length: count }, (v, k) => k).map(() => {
+		// @ts-expect-error - TS2322: Indexed access may return undefined.
 		const random: Author = authors[Math.floor(Math.random() * authors.length)];
 
 		const custom: Author = {

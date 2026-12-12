@@ -1,11 +1,11 @@
-import {
-	type AdapterAPI,
-	type AllDragTypes,
-	type CleanupFn,
-	type DropTargetAllowedDropEffect,
-	type DropTargetArgs,
-	type EventPayloadMap,
-	type MonitorArgs,
+import type {
+	AdapterAPI,
+	AllDragTypes,
+	CleanupFn,
+	DropTargetAllowedDropEffect,
+	DropTargetArgs,
+	EventPayloadMap,
+	MonitorArgs,
 } from '../internal-types';
 import { lifecycle } from '../ledger/lifecycle-manager';
 import { register } from '../ledger/usage-ledger';

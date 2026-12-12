@@ -1,5 +1,12 @@
 # @atlaskit/pragmatic-drag-and-drop-react-beautiful-dnd-migration
 
+## 3.5.1
+
+### Patch Changes
+
+- [`e283b87044487`](https://bitbucket.org/atlassian/atlassian-frontend-monorepo/commits/e283b87044487) -
+  Make type-only imports and re-exports explicit while preserving runtime module evaluation.
+
 ## 3.5.0
 
 ### Minor Changes

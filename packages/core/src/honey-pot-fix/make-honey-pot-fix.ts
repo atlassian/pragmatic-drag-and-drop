@@ -1,11 +1,11 @@
 import { bind, bindAll } from 'bind-event-listener';
 
-import {
-	type AllDragTypes,
-	type BaseEventPayload,
-	type CleanupFn,
-	type EventPayloadMap,
-	type Position,
+import type {
+	AllDragTypes,
+	BaseEventPayload,
+	CleanupFn,
+	EventPayloadMap,
+	Position,
 } from '../internal-types';
 import { maxZIndex } from '../util/max-z-index';
 import { popoverResetUserAgentStyles } from '../util/popover-reset-styles';

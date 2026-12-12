@@ -17,9 +17,9 @@ import { dropTargetForTextSelection } from '../src/adapter/drop-target-for-text-
 import { dropTargetForElements, monitorForElements } from '../src/adapter/element-adapter';
 import { monitorForExternal } from '../src/adapter/monitor-for-external';
 import { monitorForTextSelection } from '../src/adapter/monitor-for-text-selection';
-import { type ElementDragPayload } from '../src/internal-types';
-import { type ExternalDragPayload } from '../src/internal-types';
-import { type TextSelectionDragPayload } from '../src/internal-types';
+import type { ElementDragPayload } from '../src/internal-types';
+import type { ExternalDragPayload } from '../src/internal-types';
+import type { TextSelectionDragPayload } from '../src/internal-types';
 import { combine } from '../src/public-utils/combine';
 import { getFiles } from '../src/public-utils/external/get-files';
 import { getHTML } from '../src/public-utils/external/get-html';

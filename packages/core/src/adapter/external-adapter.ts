@@ -1,18 +1,18 @@
 import { bind, bindAll } from 'bind-event-listener';
 
-import {
-	type AdapterAPI,
-	type BaseEventPayload,
-	type CleanupFn,
-	type DropTargetArgs,
-	type DropTargetEventBasePayload,
-	type DropTargetEventPayloadMap,
-	type DropTargetGetFeedbackArgs,
-	type EventPayloadMap,
-	type ExternalDragPayload,
-	type ExternalDragType,
-	type MonitorArgs,
-	type MonitorGetFeedbackArgs,
+import type {
+	AdapterAPI,
+	BaseEventPayload,
+	CleanupFn,
+	DropTargetArgs,
+	DropTargetEventBasePayload,
+	DropTargetEventPayloadMap,
+	DropTargetGetFeedbackArgs,
+	EventPayloadMap,
+	ExternalDragPayload,
+	ExternalDragType,
+	MonitorArgs,
+	MonitorGetFeedbackArgs,
 } from '../internal-types';
 import { makeAdapter } from '../make-adapter/make-adapter';
 import { isEnteringWindow } from '../util/changing-window/is-entering-window';

@@ -6,7 +6,7 @@ import {
 	type ElementEventPayloadMap,
 	monitorForElements,
 } from '../../../../src/adapter/element-adapter';
-import { type DropTargetRecord, type Input } from '../../../../src/internal-types';
+import type { DropTargetRecord, Input } from '../../../../src/internal-types';
 import { combine } from '../../../../src/public-utils/combine';
 import {
 	appendToBody,

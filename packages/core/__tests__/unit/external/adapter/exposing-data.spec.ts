@@ -4,7 +4,7 @@ import invariant from 'tiny-invariant';
 
 import { dropTargetForExternal } from '../../../../src/adapter/drop-target-for-external';
 import { monitorForExternal } from '../../../../src/adapter/monitor-for-external';
-import { type ExternalDragPayload, type NativeMediaType } from '../../../../src/internal-types';
+import type { ExternalDragPayload, NativeMediaType } from '../../../../src/internal-types';
 import { combine } from '../../../../src/public-utils/combine';
 import { getFiles } from '../../../../src/public-utils/external/get-files';
 import { getHTML } from '../../../../src/public-utils/external/get-html';

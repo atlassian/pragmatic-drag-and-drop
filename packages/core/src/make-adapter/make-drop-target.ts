@@ -1,13 +1,13 @@
-import {
-	type AllDragTypes,
-	type CleanupFn,
-	type DropTargetAllowedDropEffect,
-	type DropTargetAPI,
-	type DropTargetArgs,
-	type DropTargetGetFeedbackArgs,
-	type DropTargetRecord,
-	type EventPayloadMap,
-	type Input,
+import type {
+	AllDragTypes,
+	CleanupFn,
+	DropTargetAllowedDropEffect,
+	DropTargetAPI,
+	DropTargetArgs,
+	DropTargetGetFeedbackArgs,
+	DropTargetRecord,
+	EventPayloadMap,
+	Input,
 } from '../internal-types';
 import { combine } from '../public-utils/combine';
 import { once } from '../public-utils/once';

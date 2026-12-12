@@ -1,5 +1,5 @@
 import { monitorForElements } from '../../adapter/element-adapter';
-import { type CleanupFn } from '../../internal-types';
+import type { CleanupFn } from '../../internal-types';
 import { combine } from '../combine';
 
 /**

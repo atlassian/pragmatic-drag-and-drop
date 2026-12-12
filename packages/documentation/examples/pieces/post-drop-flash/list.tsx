@@ -363,6 +363,7 @@ export default function ListExample({
 	const [{ items, lastCardMoved }, setListState] = useState<ListState>({
 		items: defaultItems,
 		lastCardMoved: {
+			// @ts-expect-error - TS2322: Indexed access may return undefined.
 			item: defaultItems[0],
 			previousIndex: 0,
 			currentIndex: 0,
@@ -438,6 +439,7 @@ export default function ListExample({
 				return;
 			}
 
+			// @ts-expect-error - TS2345: Indexed access may return undefined.
 			setListState((listState) => {
 				const item = listState.items[startIndex];
 

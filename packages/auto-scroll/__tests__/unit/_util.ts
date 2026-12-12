@@ -10,7 +10,7 @@ import type {
 	Position,
 } from '@atlaskit/pragmatic-drag-and-drop/internal-types';
 
-import { type Axis, type Edge } from '../../src/internal-types';
+import type { Axis, Edge } from '../../src/internal-types';
 
 export function getDefaultInput(overrides: Partial<Input> = {}): Input {
 	const defaults: Input = {

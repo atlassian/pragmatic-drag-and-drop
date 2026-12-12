@@ -1,10 +1,10 @@
 import rafSchd from 'raf-schd';
 
-import {
-	type AllDragTypes,
-	type DragLocation,
-	type DragLocationHistory,
-	type EventPayloadMap,
+import type {
+	AllDragTypes,
+	DragLocation,
+	DragLocationHistory,
+	EventPayloadMap,
 } from '../internal-types';
 
 const scheduleOnDrag = rafSchd((fn: () => void) => fn());

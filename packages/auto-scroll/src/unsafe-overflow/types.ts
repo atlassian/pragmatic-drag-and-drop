@@ -1,6 +1,6 @@
 import type { AllDragTypes } from '@atlaskit/pragmatic-drag-and-drop/internal-types';
 
-import { type Edge, type ElementAutoScrollArgs, type Spacing } from '../internal-types';
+import type { Edge, ElementAutoScrollArgs, Spacing } from '../internal-types';
 
 type VerticalEdges = ['top' | 'bottom'];
 type HorizontalEdges = ['left' | 'right'];

@@ -1,11 +1,11 @@
-import {
-	type BaseEventPayload,
-	type DropTargetEventBasePayload,
-	type DropTargetEventPayloadMap,
-	type DropTargetGetFeedbackArgs,
-	type EventPayloadMap,
-	type MonitorGetFeedbackArgs,
-	type TextSelectionDragType,
+import type {
+	BaseEventPayload,
+	DropTargetEventBasePayload,
+	DropTargetEventPayloadMap,
+	DropTargetGetFeedbackArgs,
+	EventPayloadMap,
+	MonitorGetFeedbackArgs,
+	TextSelectionDragType,
 } from '../internal-types';
 
 // Payload for the text selection being dragged

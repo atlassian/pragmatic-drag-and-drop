@@ -2,21 +2,21 @@ import { bind } from 'bind-event-listener';
 
 import { getElementFromPointWithoutHoneypot } from '../honey-pot-fix/get-element-from-point-without-honey-pot';
 import { makeHoneyPotFix } from '../honey-pot-fix/make-honey-pot-fix';
-import {
-	type AdapterAPI,
-	type AllEvents,
-	type BaseEventPayload,
-	type CleanupFn,
-	type DropTargetArgs,
-	type DropTargetEventBasePayload,
-	type DropTargetEventPayloadMap,
-	type DropTargetGetFeedbackArgs,
-	type ElementDragType,
-	type EventPayloadMap,
-	type Input,
-	type MonitorArgs,
-	type MonitorGetFeedbackArgs,
-	type NativeMediaType,
+import type {
+	AdapterAPI,
+	AllEvents,
+	BaseEventPayload,
+	CleanupFn,
+	DropTargetArgs,
+	DropTargetEventBasePayload,
+	DropTargetEventPayloadMap,
+	DropTargetGetFeedbackArgs,
+	ElementDragType,
+	EventPayloadMap,
+	Input,
+	MonitorArgs,
+	MonitorGetFeedbackArgs,
+	NativeMediaType,
 } from '../internal-types';
 import { makeAdapter } from '../make-adapter/make-adapter';
 import { combine } from '../public-utils/combine';

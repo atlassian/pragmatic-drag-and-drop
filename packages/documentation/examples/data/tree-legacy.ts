@@ -223,6 +223,7 @@ const dataReducer = (data: TreeItem[], action: TreeAction) => {
 			invariant(path);
 			const desiredId = path[instruction.desiredLevel];
 			let result = tree.remove(data, action.itemId);
+			// @ts-expect-error - TS2345: Indexed access may return undefined.
 			result = tree.insertAfter(result, desiredId, item);
 			return result;
 		}
@@ -309,6 +310,7 @@ const dataReducer = (data: TreeItem[], action: TreeAction) => {
 			/**
 			 * If the position selected is the end, we insert after the last item.
 			 */
+			// @ts-expect-error - TS18048: Indexed access may return undefined.
 			result = tree.insertAfter(result, relativeTo.id, item);
 		} else {
 			const relativeTo = siblingItems[action.index];
@@ -316,6 +318,7 @@ const dataReducer = (data: TreeItem[], action: TreeAction) => {
 			 * Otherwise we insert before the existing item in the given position.
 			 * This results in the new item being in that position.
 			 */
+			// @ts-expect-error - TS18048: Indexed access may return undefined.
 			result = tree.insertBefore(result, relativeTo.id, item);
 		}
 

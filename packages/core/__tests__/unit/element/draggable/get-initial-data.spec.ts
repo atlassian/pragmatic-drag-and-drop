@@ -1,7 +1,7 @@
 import { fireEvent } from '@testing-library/dom';
 
 import { draggable, dropTargetForElements } from '../../../../src/adapter/element-adapter';
-import { type Input } from '../../../../src/internal-types';
+import type { Input } from '../../../../src/internal-types';
 import { combine } from '../../../../src/public-utils/combine';
 import {
 	appendToBody,

@@ -112,8 +112,11 @@ export function getPersonFromPosition({ position }: { position: number }): Perso
 	const role = roles[position % roles.length];
 	return {
 		userId: `id:${position}`,
+		// @ts-expect-error - TS2322: Indexed access may return undefined.
 		name,
+		// @ts-expect-error - TS2322: Indexed access may return undefined.
 		role,
+		// @ts-expect-error - TS2538: Indexed access may return undefined.
 		avatarUrl: avatarMap[name],
 	};
 }

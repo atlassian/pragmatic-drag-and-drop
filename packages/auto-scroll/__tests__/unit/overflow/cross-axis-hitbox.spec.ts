@@ -9,7 +9,7 @@ import { combine } from '@atlaskit/pragmatic-drag-and-drop/utils/combine';
 import { skipAutoA11yFile } from '@atlassian/a11y-jest-testing/skip-file-decorator';
 
 import { unsafeOverflowAutoScrollForElements } from '../../../src/entry-point/unsafe-overflow/element';
-import { type Axis, type Edge, type Side } from '../../../src/internal-types';
+import type { Axis, Edge, Side } from '../../../src/internal-types';
 import { axisLookup } from '../../../src/shared/axis';
 import { getInternalConfig } from '../../../src/shared/configuration';
 import { getOverElementHitbox } from '../../../src/shared/get-over-element-hitbox';

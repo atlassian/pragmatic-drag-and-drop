@@ -25,7 +25,7 @@ import { xcss } from '@atlaskit/primitives/xcss/xcss';
 import { token } from '@atlaskit/tokens';
 
 import { DragPreview } from './shared/drag-preview';
-import { type DraggableState } from './shared/types';
+import type { DraggableState } from './shared/types';
 
 function GroupedActionMenu() {
 	return (

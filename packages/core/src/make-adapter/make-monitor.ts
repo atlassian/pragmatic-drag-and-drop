@@ -1,9 +1,9 @@
-import {
-	type AllDragTypes,
-	type CleanupFn,
-	type EventPayloadMap,
-	type MonitorArgs,
-	type MonitorGetFeedbackArgs,
+import type {
+	AllDragTypes,
+	CleanupFn,
+	EventPayloadMap,
+	MonitorArgs,
+	MonitorGetFeedbackArgs,
 } from '../internal-types';
 import { once } from '../public-utils/once';
 

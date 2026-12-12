@@ -521,6 +521,7 @@ export default function ListExample(): React.JSX.Element {
 				return;
 			}
 
+			// @ts-expect-error - TS2345: Indexed access may return undefined.
 			setListState((listState) => {
 				const item = listState.items[startIndex];
 
@@ -650,6 +651,7 @@ export default function ListExample(): React.JSX.Element {
 					{rowVirtualizer.getVirtualItems().map((virtualItem) => (
 						<ListItem
 							key={virtualItem.key}
+							// @ts-expect-error - TS2322: Indexed access may return undefined.
 							item={items[virtualItem.index]}
 							virtualItem={virtualItem}
 							index={virtualItem.index}

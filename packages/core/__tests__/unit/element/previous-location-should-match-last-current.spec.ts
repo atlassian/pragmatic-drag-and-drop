@@ -7,7 +7,7 @@ import {
 	type ElementEventPayloadMap,
 	monitorForElements,
 } from '../../../src/adapter/element-adapter';
-import { type DragLocationHistory, type DropTargetRecord } from '../../../src/internal-types';
+import type { DragLocationHistory, DropTargetRecord } from '../../../src/internal-types';
 import { combine } from '../../../src/public-utils/combine';
 import { appendToBody, getBubbleOrderedTree, getDefaultInput, reset } from '../_util';
 

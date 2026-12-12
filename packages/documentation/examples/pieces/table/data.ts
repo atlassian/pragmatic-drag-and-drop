@@ -46,6 +46,7 @@ export function getItems({ amount }: { amount: number }): Item[] {
 		return {
 			id,
 			description: `Generated description [${id}]`,
+			// @ts-expect-error - TS2538: Indexed access may return undefined.
 			status: status[statusIndex],
 			assignee: getPerson(),
 		};

@@ -1,11 +1,11 @@
-import {
-	type BaseEventPayload,
-	type DropTargetEventBasePayload,
-	type DropTargetEventPayloadMap,
-	type DropTargetGetFeedbackArgs,
-	type EventPayloadMap,
-	type ExternalDragType,
-	type MonitorGetFeedbackArgs,
+import type {
+	BaseEventPayload,
+	DropTargetEventBasePayload,
+	DropTargetEventPayloadMap,
+	DropTargetGetFeedbackArgs,
+	EventPayloadMap,
+	ExternalDragType,
+	MonitorGetFeedbackArgs,
 } from '../internal-types';
 
 // The data that is being dragged

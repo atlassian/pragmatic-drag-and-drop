@@ -142,6 +142,7 @@ export default function ManualFocusRestoration(): React.JSX.Element {
 				const dropTarget = location.current.dropTargets[0];
 
 				setState((state) => {
+					// @ts-expect-error - TS18048: Indexed access may return undefined.
 					const { teamId } = dropTarget.data;
 
 					if (teamId === state.chosenTeam) {

@@ -478,6 +478,7 @@ export default function ListExample(): React.JSX.Element {
 				return;
 			}
 
+			// @ts-expect-error - TS2345: Indexed access may return undefined.
 			setListState((listState) => {
 				const item = listState.items[startIndex];
 

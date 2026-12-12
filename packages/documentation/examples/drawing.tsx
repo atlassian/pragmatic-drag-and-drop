@@ -139,6 +139,7 @@ export default function DrawingExample(): React.JSX.Element {
 					return;
 				}
 
+				// @ts-expect-error - TS2339: Indexed access may return undefined.
 				const [{ inlineSize, blockSize }] = borderBoxSize;
 
 				/**

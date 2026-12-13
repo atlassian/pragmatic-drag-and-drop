@@ -3,7 +3,7 @@ import type { AllDragTypes, Input } from '@atlaskit/pragmatic-drag-and-drop/inte
 import type { ElementGetFeedbackArgs } from '../internal-types';
 import { getInternalConfig } from '../shared/configuration';
 import { getScrollBy } from './get-scroll-by';
-import { type UnsafeOverflowAutoScrollArgs } from './types';
+import type { UnsafeOverflowAutoScrollArgs } from './types';
 
 export function tryOverflowScrollElements<DragType extends AllDragTypes>({
 	input,

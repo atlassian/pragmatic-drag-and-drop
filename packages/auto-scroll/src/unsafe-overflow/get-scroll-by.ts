@@ -12,11 +12,7 @@ import { getScrollChange } from '../shared/get-scroll-change';
 import { isAxisAllowed } from '../shared/is-axis-allowed';
 import { isWithin } from '../shared/is-within';
 import { getHitbox } from './hitbox';
-import {
-	type HitboxSpacing,
-	type ProvidedHitboxSpacing,
-	type UnsafeOverflowAutoScrollArgs,
-} from './types';
+import type { HitboxSpacing, ProvidedHitboxSpacing, UnsafeOverflowAutoScrollArgs } from './types';
 
 export type HitboxForEdge = {
 	edge: Edge;

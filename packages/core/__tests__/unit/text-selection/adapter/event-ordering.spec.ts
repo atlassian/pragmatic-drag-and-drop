@@ -2,7 +2,7 @@ import { fireEvent } from '@testing-library/dom';
 
 import { dropTargetForTextSelection } from '../../../../src/adapter/drop-target-for-text-selection';
 import { monitorForTextSelection } from '../../../../src/adapter/monitor-for-text-selection';
-import { type TextSelectionEventBasePayload } from '../../../../src/adapter/text-selection-adapter-types';
+import type { TextSelectionEventBasePayload } from '../../../../src/adapter/text-selection-adapter-types';
 import type { TextSelectionDragPayload } from '../../../../src/internal-types';
 import { combine } from '../../../../src/public-utils/combine';
 import {

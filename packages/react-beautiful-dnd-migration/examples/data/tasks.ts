@@ -1,3 +1,4 @@
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DropResult } from 'react-beautiful-dnd';
 
 import { reorder } from '@atlaskit/pragmatic-drag-and-drop/utils/reorder';

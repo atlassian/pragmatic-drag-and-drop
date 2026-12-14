@@ -55,7 +55,9 @@ function DraggableSubtask({ index, item }: DraggableSubtaskProps) {
 			return setCustomNativeDragPreview({
 				nativeSetDragImage,
 				render({ container }) {
+					// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 					ReactDOM.render(<DragPreview subtaskRef={ref} id={id} title={title} />, container);
+					// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 					return () => ReactDOM.unmountComponentAtNode(container);
 				},
 				getOffset() {

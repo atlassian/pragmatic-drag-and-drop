@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { ContextId } from 'react-beautiful-dnd';
 
 export function getHiddenTextElementId(contextId: string) {

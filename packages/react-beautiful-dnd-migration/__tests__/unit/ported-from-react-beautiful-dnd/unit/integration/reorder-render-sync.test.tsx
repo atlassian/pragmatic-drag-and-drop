@@ -5,6 +5,7 @@ import React, { memo, useCallback, useState } from 'react';
 
 import { act, fireEvent, render } from '@testing-library/react';
 import { replaceRaf } from 'raf-stub';
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DraggableProvided, DroppableProvided, DropResult } from 'react-beautiful-dnd';
 
 import * as closestEdge from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/extract-closest-edge';

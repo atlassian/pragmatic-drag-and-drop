@@ -9,6 +9,7 @@ import type {
 	DroppableMode,
 	DropResult,
 	MovementMode,
+	// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 } from 'react-beautiful-dnd';
 
 import { getDraggableDimensions } from '../hooks/use-captured-dimensions';

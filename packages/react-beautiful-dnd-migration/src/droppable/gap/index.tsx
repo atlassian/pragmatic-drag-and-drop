@@ -1,3 +1,4 @@
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { Direction } from 'react-beautiful-dnd';
 
 import { rbdInvariant } from '../../drag-drop-context/rbd-invariant';

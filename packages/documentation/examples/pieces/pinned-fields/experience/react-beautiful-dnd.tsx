@@ -1,5 +1,6 @@
 import React from 'react';
 
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import { DragDropContext, Draggable, Droppable } from 'react-beautiful-dnd';
 
 import { DroppableAreaOverlay } from '../primitives/droppable-area-overlay';

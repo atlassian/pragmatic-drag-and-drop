@@ -124,11 +124,13 @@ function DraggableSubtask({
 					y: '8px',
 				}),
 				render({ container }) {
+					// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 					ReactDOM.render(
 						<DraggableSubtaskPreview>{subtaskProps.title}</DraggableSubtaskPreview>,
 						container,
 					);
 					return () => {
+						// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 						ReactDOM.unmountComponentAtNode(container);
 					};
 				},

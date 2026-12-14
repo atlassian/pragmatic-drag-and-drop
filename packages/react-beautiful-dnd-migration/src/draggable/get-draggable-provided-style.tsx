@@ -1,3 +1,4 @@
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DraggingStyle, NotDraggingStyle } from 'react-beautiful-dnd';
 
 import type { DraggableDimensions } from '../hooks/use-captured-dimensions';

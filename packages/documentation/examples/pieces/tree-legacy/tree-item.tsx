@@ -314,7 +314,9 @@ const TreeItem: NamedExoticComponent<{
 					setCustomNativeDragPreview({
 						getOffset: pointerOutsideOfPreview({ x: '16px', y: '8px' }),
 						render: ({ container }) => {
+							// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 							ReactDOM.render(<Preview item={item} />, container);
+							// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 							return () => ReactDOM.unmountComponentAtNode(container);
 						},
 						nativeSetDragImage,

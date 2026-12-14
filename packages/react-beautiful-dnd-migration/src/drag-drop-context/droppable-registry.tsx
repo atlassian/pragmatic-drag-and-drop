@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { Direction, DroppableId, DroppableMode } from 'react-beautiful-dnd';
 
 import type { CleanupFn } from '../internal-types';

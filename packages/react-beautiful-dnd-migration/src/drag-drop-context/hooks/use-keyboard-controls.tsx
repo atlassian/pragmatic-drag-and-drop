@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 
 import { bindAll, type Binding } from 'bind-event-listener';
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { Direction } from 'react-beautiful-dnd';
 
 import type { CleanupFn } from '../../internal-types';

@@ -7,6 +7,7 @@
 import React from 'react';
 
 import { fireEvent, render, screen, within } from '@testing-library/react';
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DroppableId, DroppableMode, DroppableProvided } from 'react-beautiful-dnd';
 import invariant from 'tiny-invariant';
 

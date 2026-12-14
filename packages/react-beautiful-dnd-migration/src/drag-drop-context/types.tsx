@@ -5,7 +5,7 @@ import type {
 	DraggableLocation,
 	DragDropContextProps as RbdDragDropContextProps,
 	MovementMode,
-} from 'react-beautiful-dnd';
+} from 'react-beautiful-dnd'; // eslint-disable-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 
 import type { DraggableDimensions } from '../hooks/use-captured-dimensions';
 

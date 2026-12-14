@@ -6,6 +6,7 @@ import type {
 	DroppableProps,
 	DroppableProvided,
 	DroppableStateSnapshot,
+	// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 } from 'react-beautiful-dnd';
 import invariant from 'tiny-invariant';
 

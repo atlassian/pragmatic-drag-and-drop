@@ -69,8 +69,10 @@ function DraggableField({ index, item, data, reorderItem }: DraggableFieldProps)
 					y: '8px',
 				}),
 				render({ container }) {
+					// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 					ReactDOM.render(<DraggableFieldPreview>{item.label}</DraggableFieldPreview>, container);
 					return () => {
+						// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 						ReactDOM.unmountComponentAtNode(container);
 					};
 				},

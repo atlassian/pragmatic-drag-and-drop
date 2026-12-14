@@ -1,3 +1,4 @@
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { Direction, DraggableLocation, DroppableId, DroppableMode } from 'react-beautiful-dnd';
 
 import { attributes } from '../../utils/attributes';

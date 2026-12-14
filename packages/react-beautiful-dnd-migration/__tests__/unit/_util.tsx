@@ -1,3 +1,4 @@
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DroppableId } from 'react-beautiful-dnd';
 import invariant from 'tiny-invariant';
 

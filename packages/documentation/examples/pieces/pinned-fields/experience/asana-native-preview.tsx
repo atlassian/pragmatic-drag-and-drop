@@ -26,7 +26,9 @@ function DraggableField({ index, item }: DraggableFieldProps) {
 			setCustomNativeDragPreview({
 				nativeSetDragImage,
 				render({ container }) {
+					// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 					ReactDOM.render(<FieldPreview>{item.label}</FieldPreview>, container);
+					// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 					return () => ReactDOM.unmountComponentAtNode(container);
 				},
 			});

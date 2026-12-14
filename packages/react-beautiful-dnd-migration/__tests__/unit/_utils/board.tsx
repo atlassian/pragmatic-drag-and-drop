@@ -1,5 +1,6 @@
 import React from 'react';
 
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { Responders } from 'react-beautiful-dnd';
 
 import { DragDropContext, Draggable, Droppable } from '../../../src';

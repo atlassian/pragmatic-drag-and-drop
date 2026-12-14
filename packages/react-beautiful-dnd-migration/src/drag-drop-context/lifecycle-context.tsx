@@ -9,6 +9,7 @@
 
 import React, { createContext, type ReactNode, useCallback, useContext, useState } from 'react';
 
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DraggableId, DraggableLocation, DragStart, DragUpdate } from 'react-beautiful-dnd';
 
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/utils/combine';

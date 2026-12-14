@@ -1,5 +1,6 @@
 import React, { type CSSProperties, useCallback, useMemo, useRef } from 'react';
 
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { Direction, DraggableId, DroppableId } from 'react-beautiful-dnd';
 
 import { useDragDropContext } from '../drag-drop-context/internal-context';

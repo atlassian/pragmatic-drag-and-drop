@@ -5,6 +5,7 @@ import React from 'react';
 
 import { act, fireEvent, render } from '@testing-library/react';
 import replaceRaf from 'raf-stub';
+// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DraggableStateSnapshot } from 'react-beautiful-dnd';
 
 import { zIndex } from '../../../../../../src/draggable/constants';

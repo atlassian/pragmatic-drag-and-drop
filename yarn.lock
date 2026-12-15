@@ -475,6 +475,17 @@
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
 
+"@atlaskit/icon@^38.4.0":
+  version "38.4.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/icon/-/@atlaskit/icon-38.4.0.tgz#8df5af7f0cc3b5799fb9be9fed5dfd20ecd9e2d0"
+  integrity sha512-jPMYTKxs7yGc13EUgKO9rLeKpWKa5lroUJOYD/lxfNn3yJzJZ+k9n/Jg9FVOcOVQwNgL6LJStlYGf3HBgDPe1g==
+  dependencies:
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tile" "^5.0.0"
+    "@atlaskit/tokens" "^20.15.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
+
 "@atlaskit/interaction-context@^4.0.0":
   version "4.0.0"
   resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/interaction-context/-/@atlaskit/interaction-context-4.0.0.tgz#19a0a63308283a33be1f5c1a7244b9dfdd049f37"

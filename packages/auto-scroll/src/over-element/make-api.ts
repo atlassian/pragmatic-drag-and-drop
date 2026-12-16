@@ -20,7 +20,7 @@ export function makeApi<DragType extends AllDragTypes>({
 	autoScroll: (args: ElementAutoScrollArgs<DragType>) => CleanupFn;
 	autoScrollWindow: (args?: WindowAutoScrollArgs<DragType>) => CleanupFn;
 } {
-	const elementRegistry: Map<Element, ElementAutoScrollArgs<DragType>> = new Map();
+	const elementRegistry: WeakMap<Element, ElementAutoScrollArgs<DragType>> = new WeakMap();
 	const windowRegistry: Set<WindowAutoScrollArgs<DragType>> = new Set();
 
 	function autoScroll(args: ElementAutoScrollArgs<DragType>): CleanupFn {

@@ -100,7 +100,9 @@ const reducer: React.Reducer<ItemData[], Action> = (state, action) => {
 				return state;
 			}
 			nextState.splice(index, 1);
+			// @ts-expect-error TS2345: noUncheckedIndexedAccess diagnostic.
 			nextState.splice(index - 1, 0, item);
+			// @ts-expect-error TS18048: noUncheckedIndexedAccess diagnostic.
 			announce(`${item.label} moved to position ${index} of ${state.length}`);
 			return nextState;
 
@@ -109,7 +111,9 @@ const reducer: React.Reducer<ItemData[], Action> = (state, action) => {
 				return state;
 			}
 			nextState.splice(index, 1);
+			// @ts-expect-error TS2345: noUncheckedIndexedAccess diagnostic.
 			nextState.splice(index + 1, 0, item);
+			// @ts-expect-error TS18048: noUncheckedIndexedAccess diagnostic.
 			announce(`${item.label} moved to position ${index + 2} of ${state.length}`);
 			return nextState;
 	}

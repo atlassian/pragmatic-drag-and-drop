@@ -120,6 +120,7 @@ it('can switch color schemes without changing box geometry', () => {
 	expect(stroke(container)).toBe(token('color.border.dropindicator'));
 	expect(indicator.className).toBe(classes);
 	for (const [name, value] of geometry) {
+		// @ts-expect-error TS2345: noUncheckedIndexedAccess diagnostic.
 		expect(indicator.style.getPropertyValue(name)).toBe(value);
 	}
 
@@ -135,7 +136,9 @@ it('can render both schemes together', () => {
 		</>,
 	);
 	const [standard, dedicated] = Array.from(container.querySelectorAll('div'));
+	// @ts-expect-error TS18048: noUncheckedIndexedAccess diagnostic.
 	expect(standard.style.getPropertyValue('--stroke-color')).toBe(token('color.border.selected'));
+	// @ts-expect-error TS18048: noUncheckedIndexedAccess diagnostic.
 	expect(dedicated.style.getPropertyValue('--stroke-color')).toBe(
 		token('color.border.dropindicator'),
 	);

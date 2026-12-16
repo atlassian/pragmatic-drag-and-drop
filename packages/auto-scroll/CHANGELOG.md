@@ -1,5 +1,14 @@
 # @atlaskit/pragmatic-drag-and-drop-auto-scroll
 
+## 3.2.2
+
+### Patch Changes
+
+- [`6efe25b31ab00`](https://bitbucket.org/atlassian/atlassian-frontend-monorepo/commits/6efe25b31ab00) -
+  Use a `WeakMap` for `elementRegistry` in `@atlaskit/pragmatic-drag-and-drop-auto-scroll` so
+  detached DOM elements cannot be permanently retained if a caller misses cleanup, and return the
+  `autoScrollForElements` cleanup function in `MoreMenuContents`.
+
 ## 3.2.1
 
 ### Patch Changes

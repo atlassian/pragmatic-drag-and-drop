@@ -1023,23 +1023,24 @@
     scheduler "0.23.2"
     uuid "^11.1.1"
 
-"@atlaskit/select@^23.3.0":
-  version "23.3.0"
-  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/select/-/@atlaskit/select-23.3.0.tgz#fd948db298fb64dbc4ef1baa224f7c24da52e89d"
-  integrity sha512-Z0I1n8hIkQYfRJHZNaZDqu9GXnsCiagIo1BeCdIS6dwfb41wArbZj2jlgTpKKMB8iwFmfvTzAQW/RUT1dQJp9g==
+"@atlaskit/select@^23.4.0":
+  version "23.4.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/select/-/@atlaskit/select-23.4.0.tgz#ad23a71a4f8df3c05de743dd9edb34ffefc17d01"
+  integrity sha512-lExr3yvmYZG5J119FpeeFfgaM+F993nAAKeS4LulvBpJuQ50xzLiKvaYTh+gU+fZXOyhKv+Qu1U/AWDqzWyuMQ==
   dependencies:
     "@atlaskit/analytics-next" "^12.6.0"
     "@atlaskit/ds-lib" "^9.0.0"
-    "@atlaskit/icon" "^38.2.0"
+    "@atlaskit/icon" "^38.5.0"
+    "@atlaskit/interaction-context" "^4.3.0"
     "@atlaskit/layering" "^6.1.0"
     "@atlaskit/platform-feature-flags" "^2.2.0"
     "@atlaskit/popper" "^9.4.0"
-    "@atlaskit/primitives" "^22.9.0"
+    "@atlaskit/primitives" "^23.2.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/react-select" "^4.13.0"
     "@atlaskit/theme" "^28.2.0"
-    "@atlaskit/tokens" "^20.15.0"
-    "@atlaskit/top-layer" "^8.2.0"
+    "@atlaskit/tokens" "^20.17.0"
+    "@atlaskit/top-layer" "^9.1.0"
     "@atlaskit/visually-hidden" "^4.4.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
@@ -1346,7 +1347,7 @@
     "@babel/types" "^7.20.0"
     bind-event-listener "^3.0.0"
 
-"@atlaskit/tokens@^20.17.0":
+"@atlaskit/tokens@^20.16.0", "@atlaskit/tokens@^20.17.0":
   version "20.17.0"
   resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/tokens/-/@atlaskit/tokens-20.17.0.tgz#63e0fe9f66a9928f7f587044e00996d87e74d522"
   integrity sha512-LoccUus5kgxPVmvJhTGqm6tmkQ5A4L2m2yOUFWn+g10HTIQaR9/KA3sy42J9XbVi5DAg+Y7hl2Pl16PEIziuyA==
@@ -1520,6 +1521,24 @@
     "@atlaskit/pragmatic-drag-and-drop" "^4.0.0"
     "@atlaskit/react-compiler-gating" "^0.2.0"
     "@atlaskit/tokens" "^20.15.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.0.0"
+    bind-event-listener "^3.0.0"
+    raf-schd "^4.0.3"
+    tiny-invariant "^1.2.0"
+
+"@atlaskit/top-layer@^9.1.0":
+  version "9.1.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/top-layer/-/@atlaskit/top-layer-9.1.0.tgz#bbd5cdecf59b46ac82b0918217de3a54f28f4d37"
+  integrity sha512-NrIOIDw1Hi+3IMs9U46Nqb62HWdGZMRGImC7nNaOPifMM0j2Hj6NPXz9TGY7Zmelzrg7cFv4izbLO805SloyKg==
+  dependencies:
+    "@atlaskit/browser-apis" "^1.2.0"
+    "@atlaskit/css" "^1.1.0"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
+    "@atlaskit/pragmatic-drag-and-drop" "^4.0.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tokens" "^20.16.0"
     "@babel/runtime" "^7.0.0"
     "@compiled/react" "^2.0.0"
     bind-event-listener "^3.0.0"

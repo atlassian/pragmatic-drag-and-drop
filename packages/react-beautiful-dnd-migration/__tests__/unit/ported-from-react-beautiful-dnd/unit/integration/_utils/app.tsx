@@ -132,6 +132,7 @@ export default function App(props: Props): React.JSX.Element {
 			snapshot: DraggableStateSnapshot,
 			rubric: DraggableRubric,
 		) {
+			// @ts-expect-error - TS2322 - Type 'Item | undefined' is not assignable to type 'Item'.
 			const item: Item = items[rubric.source.index];
 			return render(item)(provided, snapshot, rubric);
 		};

@@ -10,10 +10,12 @@ afterEach(reset);
 
 it('should allow an external drag to start even if "dragenter" is cancelled', () => {
 	const [child, parent] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	child.textContent = 'Text to be dragged';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(parent),
 		monitorForExternal({
 			onDragStart: () => ordered.push('monitor:start'),
@@ -43,6 +45,7 @@ test('an unmanaged "drop" event should not be cancelled', () => {
 
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(unmanagedDropTarget),
 		monitorForExternal({
 			onDragStart: () => ordered.push('monitor:start'),
@@ -50,6 +53,7 @@ test('an unmanaged "drop" event should not be cancelled', () => {
 				// no access to source.items as we did not drop on a drop target
 				ordered.push(`monitor:drop - text:${getText({ source }) ?? '(none)'}`),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		bindAll(unmanagedDropTarget, [
 			{
 				type: 'dragover',
@@ -81,6 +85,7 @@ test('an unmanaged "drop" event should not be cancelled', () => {
 	expect(ordered).toEqual(['monitor:start']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(unmanagedDropTarget);
 
 	expect(ordered).toEqual(['unmanaged:enter']);

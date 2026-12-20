@@ -40,8 +40,10 @@ it('should add fallback "text/plain" data if none is already added by an draggab
 	let transfer: DataTransfer = new DataTransfer();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -58,6 +60,7 @@ it('should add fallback "text/plain" data if none is already added by an draggab
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(element);
 
 	expect(ordered).toEqual(['draggable:preview', 'native:start', 'draggable:start']);
@@ -75,8 +78,10 @@ it('should not add fallback "text/plain" data if "text/plain" is already added b
 	let transfer: DataTransfer = new DataTransfer();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -94,6 +99,7 @@ it('should not add fallback "text/plain" data if "text/plain" is already added b
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(element);
 
 	expect(ordered).toEqual(['draggable:preview', 'native:start', 'draggable:start']);
@@ -111,8 +117,10 @@ it('should not add fallback "text/plain" data if "text/uri-list" is already adde
 	let nativeDataTransfer: DataTransfer = new DataTransfer();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -134,6 +142,7 @@ it('should not add fallback "text/plain" data if "text/uri-list" is already adde
 
 	// firing "dragstart", but not doing a full lift
 	// (which comes after an animation frame)
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(element);
 
 	expect(ordered).toEqual(['draggable:preview', 'native:start']);
@@ -156,6 +165,7 @@ it('should not start a external drag if the only data is the android fallback "t
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		monitorForExternal({
 			onDragStart: () => ordered.push('monitor:start'),
@@ -180,8 +190,10 @@ it('should not expose a "text/plain" type (or item) to the external adapter if t
 	const [A] = getElements('div');
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -219,6 +231,7 @@ it('should not expose a "text/plain" type (or item) to the external adapter if t
 	expect(ordered).toEqual(['monitor:start']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 	expect(ordered).toEqual(['A:enter']);
 	ordered.length = 0;

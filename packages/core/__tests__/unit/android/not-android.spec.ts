@@ -25,8 +25,10 @@ it('should not add a fake "text/plain" entry', () => {
 	let transfer: DataTransfer = new DataTransfer();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -43,6 +45,7 @@ it('should not add a fake "text/plain" entry', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(element);
 
 	expect(ordered).toEqual(['draggable:preview', 'native:start', 'draggable:start']);
@@ -59,8 +62,10 @@ it('should not expose a "text/plain" type (or item) to the external adapter if t
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -99,6 +104,7 @@ it('should not expose a "text/plain" type (or item) to the external adapter if t
 	expect(ordered).toEqual(['monitor:start']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 	expect(ordered).toEqual(['A:enter']);
 	ordered.length = 0;

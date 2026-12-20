@@ -10,8 +10,10 @@ it('should end an external drag when dragging out of the window', () => {
 	const types: string[] = [];
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 		}),
 		monitorForExternal({

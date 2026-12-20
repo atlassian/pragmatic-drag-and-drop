@@ -249,6 +249,7 @@
 			// items without messing up indexes
 			for (let i = this.items.length - 1; i >= 0; i--) {
 				const item = this.items[i];
+				// @ts-ignore - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 				if (item.kind === 'string') {
 					this.items.remove(i);
 				}

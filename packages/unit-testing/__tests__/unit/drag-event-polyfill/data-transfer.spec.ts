@@ -40,6 +40,7 @@ test('clearData(format) should remove any matching items (single item match)', (
 
 	expect(dataTransfer.items.length).toBe(1);
 	expect(Array.from(dataTransfer.types).sort()).toEqual(['text/html']);
+	// @ts-expect-error - TS2322 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	const item: DataTransferItem = dataTransfer.items[0];
 	expect(item.kind).toBe('string');
 	expect(item.type).toBe('text/html');
@@ -92,6 +93,7 @@ test('clearData() should remove all non-file items', () => {
 	expect(dataTransfer.items.length).toBe(1);
 	expect(Array.from(dataTransfer.types).sort()).toEqual(['Files']);
 
+	// @ts-expect-error - TS2322 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	const item: DataTransferItem = dataTransfer.items[0];
 	const result = item.getAsFile();
 	expect(item.kind).toBe('file');
@@ -211,8 +213,11 @@ test('setData(format, data) should add a relevant item', (done) => {
 
 	expect(dataTransfer.items.length).toBe(1);
 	const item = dataTransfer.items[0];
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(item.kind).toBe('string');
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(item.type).toBe('text/plain');
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	item.getAsString((value) => {
 		expect(value).toBe('Hello world');
 		done();
@@ -225,8 +230,11 @@ test('setData(format, data) should convert the format to lower case', (done) => 
 
 	expect(dataTransfer.items.length).toBe(1);
 	const item = dataTransfer.items[0];
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(item.kind).toBe('string');
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(item.type).toBe('my-type');
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	item.getAsString((value) => {
 		expect(value).toBe('Hello world');
 		done();
@@ -239,8 +247,11 @@ test('setData("text", data) should convert the format to lower "text/plain"', (d
 
 	expect(dataTransfer.items.length).toBe(1);
 	const item = dataTransfer.items[0];
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(item.kind).toBe('string');
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(item.type).toBe('text/plain');
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	item.getAsString((value) => {
 		expect(value).toBe('Hello world');
 		done();
@@ -253,8 +264,11 @@ test('setData("url", data) should convert the format to lower "text/uri-list"', 
 
 	expect(dataTransfer.items.length).toBe(1);
 	const item = dataTransfer.items[0];
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(item.kind).toBe('string');
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(item.type).toBe('text/uri-list');
+	// @ts-expect-error - TS18048 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	item.getAsString((value) => {
 		expect(value).toBe('https://atlassian.design/');
 		done();

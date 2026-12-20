@@ -13,6 +13,7 @@ const rect = getRect({
 });
 
 const [element] = getElements();
+// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 element.getBoundingClientRect = () => rect;
 
 it('should return the same instruction reference when the instruction has not changed', () => {
@@ -26,6 +27,7 @@ it('should return the same instruction reference when the instruction has not ch
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				input: getDefaultInput({
@@ -44,6 +46,7 @@ it('should return the same instruction reference when the instruction has not ch
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				// change in input, but still in the 'standard' zone
@@ -66,6 +69,7 @@ it('should return the same instruction reference when the instruction has not ch
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'expanded',
 				// change in input, but still in the 'standard' zone
@@ -89,6 +93,7 @@ it('should return a new instruction when the instruction changes based on a hitz
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				input: getDefaultInput({
@@ -114,6 +119,7 @@ it('should return a new instruction when the instruction changes based on a hitz
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				// change in input, will be in 'reorder-bottom' zone
@@ -148,6 +154,7 @@ it('should return a new instruction if the indentPerLevel changes', () => {
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				input,
@@ -170,6 +177,7 @@ it('should return a new instruction if the indentPerLevel changes', () => {
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				// no change in input
@@ -202,6 +210,7 @@ it('should return a new instruction if the currentLevel changes', () => {
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				input,
@@ -224,6 +233,7 @@ it('should return a new instruction if the currentLevel changes', () => {
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				// no change in input
@@ -252,6 +262,7 @@ it('should return the same instruction reference when the instruction has not ch
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				input: getDefaultInput({
@@ -281,6 +292,7 @@ it('should return the same instruction reference when the instruction has not ch
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				// change in input, but still in the 'standard' zone
@@ -314,6 +326,7 @@ it('should return the same instruction reference when the instruction has not ch
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'expanded',
 				// change in input, but still in the 'standard' zone
@@ -353,6 +366,7 @@ it('should return a new instruction reference if it is no longer blocked', () =>
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				input: getDefaultInput({
@@ -378,6 +392,7 @@ it('should return a new instruction reference if it is no longer blocked', () =>
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				// change in input, but still in the 'standard' zone
@@ -401,6 +416,7 @@ it('should return a new instruction reference if it is no longer blocked', () =>
 		attachInstruction(
 			{},
 			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				mode: 'standard',
 				// change in input, but still in the 'standard' zone
@@ -436,6 +452,7 @@ describe('reparenting', () => {
 			attachInstruction(
 				{},
 				{
+					// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 					element,
 					mode: 'last-in-group',
 					input: getDefaultInput({
@@ -454,6 +471,7 @@ describe('reparenting', () => {
 			attachInstruction(
 				{},
 				{
+					// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 					element,
 					mode: 'last-in-group',
 					// change in input, but still in the same zone
@@ -481,6 +499,7 @@ describe('reparenting', () => {
 			attachInstruction(
 				{},
 				{
+					// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 					element,
 					mode: 'last-in-group',
 					input: getDefaultInput({
@@ -507,6 +526,7 @@ describe('reparenting', () => {
 			attachInstruction(
 				{},
 				{
+					// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 					element,
 					mode: 'last-in-group',
 					input: getDefaultInput({
@@ -549,6 +569,7 @@ describe('reparenting', () => {
 			attachInstruction(
 				{},
 				{
+					// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 					element,
 					mode: 'last-in-group',
 					input: getDefaultInput({
@@ -568,6 +589,7 @@ describe('reparenting', () => {
 			attachInstruction(
 				{},
 				{
+					// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 					element,
 					mode: 'last-in-group',
 					input: getDefaultInput({

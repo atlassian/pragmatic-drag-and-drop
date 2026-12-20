@@ -5,6 +5,7 @@ test('add(data, format) should add a string item', (done) => {
 
 	list.add('Hello world', 'text/plain');
 
+	// @ts-expect-error - TS2322 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	const item: DataTransferItem = list[0];
 	expect(item.kind).toBe('string');
 	expect(item.type).toBe('text/plain');
@@ -19,6 +20,7 @@ test('add(data, format) should throw a DOMException if there is already an added
 
 	list.add('First', 'text/plain');
 
+	// @ts-expect-error - TS2322 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	const item: DataTransferItem = list[0];
 	expect(item.kind).toBe('string');
 	expect(item.type).toBe('text/plain');
@@ -36,6 +38,7 @@ test('add(data, format) format is converted to lower case', (done) => {
 
 	list.add('First', 'My-Type');
 
+	// @ts-expect-error - TS2322 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	const item: DataTransferItem = list[0];
 	expect(item.kind).toBe('string');
 	expect(item.type).toBe('my-type');
@@ -68,6 +71,7 @@ test('add(File) should add a file item', () => {
 	});
 
 	list.add(file);
+	// @ts-expect-error - TS2322 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	const item: DataTransferItem = list[0];
 	const result = item.getAsFile();
 
@@ -89,7 +93,9 @@ test('add(File) can add multiple files', () => {
 
 	expect(list.length).toBe(2);
 
+	// @ts-expect-error - TS2532 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(list[0].getAsFile()).toBe(file1);
+	// @ts-expect-error - TS2532 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	expect(list[1].getAsFile()).toBe(file2);
 });
 
@@ -149,6 +155,7 @@ test('remove(index) should remove an item at an index', (done) => {
 	list.remove(1);
 
 	expect(list.length).toBe(1);
+	// @ts-expect-error - TS2322 - FUN-1770: indexed values may be undefined with noUncheckedIndexedAccess.
 	const item: DataTransferItem = list[0];
 	expect(item.kind).toBe('string');
 	expect(item.type).toBe('text/plain');

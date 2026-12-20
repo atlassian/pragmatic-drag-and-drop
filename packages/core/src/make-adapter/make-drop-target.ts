@@ -272,6 +272,7 @@ export function makeDropTarget<DragType extends AllDragTypes>({
 		const resultCaptureOrdered: DropTargetRecord[] = [];
 
 		for (let index = 0; index < lastCaptureOrdered.length; index++) {
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			const last: DropTargetRecord = lastCaptureOrdered[index];
 			const fresh: DropTargetRecord | undefined = actualCaptureOrdered[index];
 

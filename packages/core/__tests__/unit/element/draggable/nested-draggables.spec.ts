@@ -9,13 +9,16 @@ it('should allow nested draggables', () => {
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(parent),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: parent,
 			onDragStart: () => ordered.push('parent:start'),
 			onDrop: () => ordered.push('parent:drop'),
 		}),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: child,
 			onDragStart: () => ordered.push('child:start'),
 			onDrop: () => ordered.push('child:drop'),
@@ -23,6 +26,7 @@ it('should allow nested draggables', () => {
 	);
 
 	// lets drag the child
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(child);
 	userEvent.drop(document.body);
 
@@ -30,6 +34,7 @@ it('should allow nested draggables', () => {
 	ordered.length = 0;
 
 	// now lets drag the parent
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(parent);
 	userEvent.drop(document.body);
 	expect(ordered).toEqual(['parent:start', 'parent:drop']);

@@ -14,8 +14,10 @@ test('drop targets and monitors should be notified of events even if they are mo
 
 	// registering drop target and monitor before mounting first draggable (which kicks off the adapter)
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => ordered.push('a:start'),
 			onDrop: () => ordered.push('a:drop'),
@@ -28,6 +30,7 @@ test('drop targets and monitors should be notified of events even if they are mo
 
 	const cleanupDraggable = combine(
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
@@ -35,7 +38,9 @@ test('drop targets and monitors should be notified of events even if they are mo
 	);
 
 	// a little drag
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.drop(A);
 
 	// all events are as we expected
@@ -58,14 +63,17 @@ test('drop targets and monitors should be notified of events even if draggable i
 
 	const cleanupDraggable = combine(
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 	);
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => ordered.push('a:start'),
 			onDrop: () => ordered.push('a:drop'),
@@ -77,6 +85,7 @@ test('drop targets and monitors should be notified of events even if draggable i
 	);
 
 	// a little drag
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 
 	// all events are as we expected
@@ -86,6 +95,7 @@ test('drop targets and monitors should be notified of events even if draggable i
 	// removing the original draggable which will cleanup the adapter
 	cleanupDraggable();
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.drop(A);
 
 	// all events are as we expected

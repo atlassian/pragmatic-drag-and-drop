@@ -261,12 +261,14 @@ const blocked: Scenario[] = scenarios.map((scenario): Scenario => {
 		points.forEach((point) => {
 			base(`case: ${point.label} {x:${point.x}, y:${point.y}}`, () => {
 				const [element] = getElements();
+				// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 				element.getBoundingClientRect = () => rect;
 
 				const result = extractInstruction(
 					attachInstruction(
 						{},
 						{
+							// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 							element,
 							mode: scenario.mode,
 							input: getDefaultInput({
@@ -287,10 +289,12 @@ const blocked: Scenario[] = scenarios.map((scenario): Scenario => {
 
 it('should not impact user data', () => {
 	const [element] = getElements();
+	// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 	element.getBoundingClientRect = () => rect;
 	const data = { message: 'hello' };
 
 	const updated = attachInstruction(data, {
+		// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 		element,
 		mode: 'standard',
 		input: getDefaultInput(),

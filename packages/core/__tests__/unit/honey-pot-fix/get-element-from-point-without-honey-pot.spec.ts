@@ -19,8 +19,10 @@ it('should return the second top most item if the top item is the honey pot', ()
 	const [element] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('dropTarget:preview'),
 			onDragStart: () => ordered.push('dropTarget:start'),
@@ -29,6 +31,7 @@ it('should return the second top most item if the top item is the honey pot', ()
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -37,10 +40,14 @@ it('should return the second top most item if the top item is the honey pot', ()
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.down(element, { clientX: 1, clientY: 1 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.move(element, { clientX: 2, clientY: 2 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(element);
 	// being accurate
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.cancel(element, { clientX: 0, clientY: 0 });
 
 	expect(findHoneyPot()).toBeFalsy();
@@ -53,7 +60,9 @@ it('should return the second top most item if the top item is the honey pot', ()
 
 	const honeyPot = getHoneyPot();
 
+	// @ts-expect-error - TS2322 - Value may be undefined.
 	const path = getBubbleOrderedPath([honeyPot, element]);
+	// @ts-expect-error - TS2322 - Value may be undefined.
 	setElementFromPointWithPath(getBubbleOrderedPath([honeyPot, element]));
 
 	// actual test

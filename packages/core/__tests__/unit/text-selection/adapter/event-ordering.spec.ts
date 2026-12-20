@@ -27,13 +27,17 @@ function getDropTargets(location: TextSelectionEventBasePayload['location']): st
 
 test('scenario: text in drop target', () => {
 	const [A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.textContent = 'Hello world';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
 	const ordered: Entry[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForTextSelection({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: ({ source, location }) => {
 				ordered.push({
@@ -110,11 +114,15 @@ test('scenario: text in drop target', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2322 - Value may be undefined.
 	nativeDrag.startTextSelectionDrag({ element: A });
 
 	const expectedData: TextSelectionDragPayload = {
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		target: getFirstTextNode(A),
+		// @ts-expect-error - TS18048 - Value may be undefined.
 		plain: A.textContent,
+		// @ts-expect-error - TS18048 - Value may be undefined.
 		HTML: A.outerHTML,
 	};
 	{
@@ -135,6 +143,7 @@ test('scenario: text in drop target', () => {
 	}
 
 	// [A] => [A]
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragOver(A);
 	// drag events are throttled
 	// @ts-expect-error
@@ -181,6 +190,7 @@ test('scenario: text in drop target', () => {
 	}
 
 	// body => [A]
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 	{
 		const expected: Entry[] = [
@@ -204,6 +214,7 @@ test('scenario: text in drop target', () => {
 		ordered.length = 0;
 	}
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.drop(A);
 	{
 		const expected: Entry[] = [
@@ -227,14 +238,19 @@ test('scenario: text in drop target', () => {
 
 test('scenario: child of drop target', () => {
 	const [B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.textContent = 'Hello world';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: Entry[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForTextSelection({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: ({ source, location }) => {
 				ordered.push({
@@ -311,11 +327,15 @@ test('scenario: child of drop target', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2322 - Value may be undefined.
 	nativeDrag.startTextSelectionDrag({ element: B });
 
 	const expectedData: TextSelectionDragPayload = {
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		target: getFirstTextNode(B),
+		// @ts-expect-error - TS18048 - Value may be undefined.
 		plain: B.textContent,
+		// @ts-expect-error - TS18048 - Value may be undefined.
 		HTML: B.outerHTML,
 	};
 	{
@@ -336,6 +356,7 @@ test('scenario: child of drop target', () => {
 	}
 
 	// [A] => [A]
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragOver(A);
 	// drag events are throttled
 	// @ts-expect-error
@@ -382,6 +403,7 @@ test('scenario: child of drop target', () => {
 	}
 
 	// body => [A]
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 	{
 		const expected: Entry[] = [
@@ -405,6 +427,7 @@ test('scenario: child of drop target', () => {
 		ordered.length = 0;
 	}
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.drop(A);
 	{
 		const expected: Entry[] = [

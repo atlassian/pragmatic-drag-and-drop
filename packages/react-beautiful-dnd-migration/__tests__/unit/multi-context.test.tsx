@@ -80,7 +80,9 @@ function App({
 				<VerticalList
 					key={index}
 					contextId={index}
+					/* @ts-expect-error - TS2322 - Type 'Partial<Responders> | undefined' is not assignable to type 'Partial<Responders>'. */
 					responders={responders[index]}
+					/* @ts-expect-error - TS2322 - Type 'ItemData | undefined' is not assignable to type 'ItemData'. */
 					itemData={itemData[index]}
 				/>
 			))}
@@ -133,7 +135,9 @@ describe('when there are multiple <DragDropContext> instances', () => {
 			},
 		};
 
+		// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 		expect(responders[0].onDragStart).not.toHaveBeenCalled();
+		// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 		expect(responders[1].onDragStart).toHaveBeenCalledWith(start, expect.any(Object));
 
 		// Leave the droppable we started in
@@ -150,9 +154,12 @@ describe('when there are multiple <DragDropContext> instances', () => {
 			destination: null,
 		};
 
+		// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 		expect(responders[0].onDragUpdate).not.toHaveBeenCalled();
+		// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 		expect(responders[1].onDragUpdate).toHaveBeenCalledWith(update, expect.any(Object));
 
+		// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 		responders[1].onDragUpdate.mockClear();
 
 		// enter the droppable owned by the other context
@@ -164,7 +171,9 @@ describe('when there are multiple <DragDropContext> instances', () => {
 		jest.runOnlyPendingTimers();
 
 		// entering the other context should not trigger updates
+		// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 		expect(responders[0].onDragUpdate).not.toHaveBeenCalled();
+		// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 		expect(responders[1].onDragUpdate).not.toHaveBeenCalled();
 	});
 
@@ -199,15 +208,20 @@ describe('when there are multiple <DragDropContext> instances', () => {
 				},
 			};
 
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[0].onDragStart).not.toHaveBeenCalled();
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[1].onDragStart).toHaveBeenCalledWith(start, expect.any(Object));
 
 			// can move down once
 			fireEvent.keyDown(handle, { key: 'ArrowDown' });
 			jest.runOnlyPendingTimers();
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[0].onDragUpdate).not.toHaveBeenCalled();
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[1].onDragUpdate).toHaveBeenCalled();
 
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			responders[1].onDragUpdate.mockClear();
 
 			// cannot move down again
@@ -216,7 +230,9 @@ describe('when there are multiple <DragDropContext> instances', () => {
 			// flush responders
 			jest.runOnlyPendingTimers();
 
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[0].onDragUpdate).not.toHaveBeenCalled();
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[1].onDragUpdate).not.toHaveBeenCalled();
 
 			keyboard.cancel(handle);
@@ -243,18 +259,24 @@ describe('when there are multiple <DragDropContext> instances', () => {
 				},
 			};
 
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[0].onDragStart).toHaveBeenCalledWith(start, expect.any(Object));
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[1].onDragStart).not.toHaveBeenCalled();
 
 			// cannot move cross-axis at all
 			fireEvent.keyDown(handle, { key: 'ArrowLeft' });
 			jest.runOnlyPendingTimers();
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[0].onDragUpdate).not.toHaveBeenCalled();
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[1].onDragUpdate).not.toHaveBeenCalled();
 
 			fireEvent.keyDown(handle, { key: 'ArrowRight' });
 			jest.runOnlyPendingTimers();
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[0].onDragUpdate).not.toHaveBeenCalled();
+			// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 			expect(responders[1].onDragUpdate).not.toHaveBeenCalled();
 
 			keyboard.cancel(handle);

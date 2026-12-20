@@ -46,6 +46,7 @@ it('should not add more event listeners drop targets or monitors are added', () 
 
 	const [A] = getElements('div');
 	const unbind = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
 			element: A,
@@ -70,6 +71,7 @@ it('should bind event listeners needed for the drag only while dragging', () => 
 
 	const [A] = getElements('div');
 	const unbindA = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
 			element: A,
@@ -124,6 +126,7 @@ it('should keep dragging event listeners bound even if only drop target is remov
 
 	const [A] = getElements('div');
 	const unbindA = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
 			element: A,
@@ -174,10 +177,12 @@ it('should remove event listeners used to detect local drags when a location dra
 	expect(addEventListener).toHaveBeenCalledTimes(moduleAddListenerCount);
 
 	const [anchor] = getElements('a');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	anchor.href = 'https://domevents.dev';
 	const ordered: string[] = [];
 
 	const unbind = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(anchor),
 		monitorForExternal({
 			onDragStart: () => ordered.push('external:start'),
@@ -185,6 +190,7 @@ it('should remove event listeners used to detect local drags when a location dra
 	);
 
 	nativeDrag.startInternal({
+		// @ts-expect-error - TS2322 - Value may be undefined.
 		target: anchor,
 		items: [{ type: 'text/uri-list', data: 'https://domevents.dev' }],
 	});

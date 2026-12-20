@@ -94,6 +94,7 @@ function VirtualList({
 				renderClone={(provided, _, rubric) => {
 					const { index } = rubric.source;
 					const item = itemData[index];
+					/* @ts-expect-error - TS2322 - Type 'Item | undefined' is not assignable to type 'Item'. */
 					return <DraggableContent provided={provided} item={item} />;
 				}}
 			>

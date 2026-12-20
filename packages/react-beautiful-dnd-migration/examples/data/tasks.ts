@@ -75,6 +75,7 @@ export function reorderCard(data: Data, { source, destination }: DropResult): Da
 	const column = data.columnMap[source.droppableId];
 
 	const updatedItems = reorder({
+		// @ts-expect-error - TS18048 - 'column' is possibly 'undefined'.
 		list: column.items,
 		startIndex: source.index,
 		finishIndex: destination.index,
@@ -88,6 +89,7 @@ export function reorderCard(data: Data, { source, destination }: DropResult): Da
 		},
 	};
 
+	// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	return { ...data, columnMap: updatedMap };
 }
 
@@ -102,6 +104,7 @@ export function moveCard(data: Data, { source, destination, draggableId }: DropR
 	const sourceColumn = data.columnMap[source.droppableId];
 	const destinationColumn = data.columnMap[destination.droppableId];
 
+	// @ts-expect-error - TS18048 - 'sourceColumn' is possibly 'undefined'.
 	const item = sourceColumn.items.find(({ itemId }) => itemId === draggableId);
 
 	if (item === undefined) {
@@ -110,20 +113,26 @@ export function moveCard(data: Data, { source, destination, draggableId }: DropR
 
 	const updatedMap = {
 		...data.columnMap,
+		// @ts-expect-error - TS18048 - 'sourceColumn' is possibly 'undefined'.
 		[sourceColumn.columnId]: {
 			...sourceColumn,
+			// @ts-expect-error - TS18048 - 'sourceColumn' is possibly 'undefined'.
 			items: sourceColumn.items.filter((i) => i !== item),
 		},
+		// @ts-expect-error - TS18048 - 'destinationColumn' is possibly 'undefined'.
 		[destinationColumn.columnId]: {
 			...destinationColumn,
 			items: [
+				// @ts-expect-error - TS18048 - 'destinationColumn' is possibly 'undefined'.
 				...destinationColumn.items.slice(0, destination.index),
 				item,
+				// @ts-expect-error - TS18048 - 'destinationColumn' is possibly 'undefined'.
 				...destinationColumn.items.slice(destination.index),
 			],
 		},
 	};
 
+	// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	return { ...data, columnMap: updatedMap };
 }
 
@@ -139,5 +148,6 @@ export function clearColumn(data: Data, columnId: string): Data {
 		},
 	};
 
+	// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	return { ...data, columnMap: updatedMap };
 }

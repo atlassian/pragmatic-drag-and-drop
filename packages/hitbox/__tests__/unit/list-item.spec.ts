@@ -273,12 +273,14 @@ axis.forEach((axis) => {
 				inputPresetKeys.forEach((inputPresetKey) => {
 					test(`input:${inputPresetKey}`, () => {
 						const [element] = getElements();
+						// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 						element.getBoundingClientRect = () => rect;
 
 						const result = extractInstruction(
 							attachInstruction(
 								{},
 								{
+									// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 									element,
 									axis,
 									input: presetInputs[inputPresetKey],
@@ -303,6 +305,7 @@ axis.forEach((axis) => {
 					// This should have no impact on the result, but just checking
 					test(`input:${inputPresetKey} [other operations set to "not-available"]`, () => {
 						const [element] = getElements();
+						// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 						element.getBoundingClientRect = () => rect;
 
 						const defaults: TOperationArgs = {
@@ -319,6 +322,7 @@ axis.forEach((axis) => {
 							attachInstruction(
 								{},
 								{
+									// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 									element,
 									axis,
 									input: presetInputs[inputPresetKey],
@@ -343,12 +347,14 @@ axis.forEach((axis) => {
 					// just checking that blocking does not impact the hitboxes.
 					test(`input:${inputPresetKey} [blocked]`, () => {
 						const [element] = getElements();
+						// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 						element.getBoundingClientRect = () => rect;
 
 						const result: Instruction | null = extractInstruction(
 							attachInstruction(
 								{},
 								{
+									// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 									element,
 									axis,
 									input: presetInputs[inputPresetKey],
@@ -375,12 +381,14 @@ axis.forEach((axis) => {
 
 		it('should create no instruction when there are no operations', () => {
 			const [element] = getElements();
+			// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 			element.getBoundingClientRect = () => rect;
 
 			const result = extractInstruction(
 				attachInstruction(
 					{},
 					{
+						// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 						element,
 						axis,
 						input: presetInputs.center,
@@ -394,12 +402,14 @@ axis.forEach((axis) => {
 
 		it('should create no instruction when there are no available operations', () => {
 			const [element] = getElements();
+			// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 			element.getBoundingClientRect = () => rect;
 
 			const result = extractInstruction(
 				attachInstruction(
 					{},
 					{
+						// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 						element,
 						axis,
 						input: presetInputs.center,
@@ -417,10 +427,12 @@ axis.forEach((axis) => {
 
 		it('should not impact user data', () => {
 			const [element] = getElements();
+			// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 			element.getBoundingClientRect = () => rect;
 			const data = { message: 'hello' };
 
 			const updated = attachInstruction(data, {
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				element,
 				axis,
 				input: getDefaultInput(),

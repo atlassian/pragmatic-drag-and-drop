@@ -209,11 +209,13 @@ scenarios.forEach((scenario: Scenario) => {
 
 	base(`scenario: ${scenario.description}`, () => {
 		const [element] = getElements();
+		// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 		element.getBoundingClientRect = () => rect;
 
 		const result = extractClosestEdge(
 			attachClosestEdge(
 				{},
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 				{ element, input: scenario.input, allowedEdges: scenario.allowedEdges },
 			),
 		);
@@ -223,10 +225,12 @@ scenarios.forEach((scenario: Scenario) => {
 
 it('should not impact user data', () => {
 	const [element] = getElements();
+	// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
 	element.getBoundingClientRect = () => rect;
 	const data = { message: 'hello' };
 
 	const updated = attachClosestEdge(data, {
+		// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
 		element,
 		input: getDefaultInput(),
 		allowedEdges: ['top'],

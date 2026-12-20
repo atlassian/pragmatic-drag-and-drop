@@ -48,6 +48,7 @@ it('should add event listeners when the first draggable is mounted', () => {
 
 	const [A] = getElements('div');
 	const unbind = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
 			element: A,
@@ -87,6 +88,7 @@ it('should not add event listeners when only a drop target is mounted', () => {
 
 	const [el] = getElements('div');
 	const unbind = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(el),
 		dropTargetForElements({
 			element: el,
@@ -109,6 +111,7 @@ it('should remove initiating event listener when an only draggable is removed', 
 
 	const [A] = getElements('div');
 	const unbindA = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
 			element: A,
@@ -138,12 +141,14 @@ it('should remove initiating event listener when the last draggable is removed',
 
 	const [A, B] = getElements('div');
 	const unbindA = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
 			element: A,
 		}),
 	);
 	const unbindB = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(B),
 		draggable({
 			element: B,
@@ -180,6 +185,7 @@ it('should bind event listeners needed for the drag only while dragging (drag ca
 
 	const [A] = getElements('div');
 	const unbindA = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
 			element: A,
@@ -193,6 +199,7 @@ it('should bind event listeners needed for the drag only while dragging (drag ca
 	expect(windowAddEventListener).toHaveBeenCalledTimes(mountWindowListenerCount);
 
 	// let's start a drag
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.dispatchEvent(new DragEvent('dragstart', { cancelable: true, bubbles: true }));
 	// @ts-expect-error
 	requestAnimationFrame.step();
@@ -233,6 +240,7 @@ it('should bind event listeners needed for the drag only while dragging (success
 
 	const [A] = getElements('div');
 	const unbindA = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
 			element: A,
@@ -252,6 +260,7 @@ it('should bind event listeners needed for the drag only while dragging (success
 	expect(windowAddEventListener).toHaveBeenCalledTimes(mountWindowListenerCount);
 
 	// let's start a drag
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.dispatchEvent(new DragEvent('dragstart', { cancelable: true, bubbles: true }));
 	// @ts-expect-error
 	requestAnimationFrame.step();
@@ -271,6 +280,7 @@ it('should bind event listeners needed for the drag only while dragging (success
 	expect(documentAddEventListener).toHaveBeenCalledTimes(mountDocumentListenerCount);
 
 	// drop on A
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.dispatchEvent(new DragEvent('drop', { cancelable: true, bubbles: true }));
 
 	expect(ordered).toEqual(['draggable:drop', 'dropTarget:drop']);
@@ -297,6 +307,7 @@ it('should keep dragging event listeners bound even if only draggable is removed
 
 	const [A] = getElements('div');
 	const unbindA = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
 			element: A,
@@ -319,6 +330,7 @@ it('should keep dragging event listeners bound even if only draggable is removed
 	// no dragging event listeners added
 
 	// let's start a drag
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.dispatchEvent(new DragEvent('dragstart', { cancelable: true, bubbles: true }));
 	// @ts-expect-error
 	requestAnimationFrame.step();
@@ -369,6 +381,7 @@ it('should keep dragging event listeners bound if only draggable is remounted mi
 
 	const [A] = getElements('div');
 	const unbindA1 = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
 			element: A,
@@ -391,6 +404,7 @@ it('should keep dragging event listeners bound if only draggable is remounted mi
 	// no dragging event listeners added
 
 	// let's start a drag
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.dispatchEvent(new DragEvent('dragstart', { cancelable: true, bubbles: true }));
 	// @ts-expect-error
 	requestAnimationFrame.step();
@@ -416,6 +430,7 @@ it('should keep dragging event listeners bound if only draggable is remounted mi
 	expect(windowRemoveEventListener).toHaveBeenCalledTimes(mountWindowListenerCount);
 
 	const unbindA2 = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
 			element: A,

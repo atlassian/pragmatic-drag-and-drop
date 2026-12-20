@@ -7,11 +7,14 @@ afterEach(reset);
 test('text selection drags should not trigger the external adapter', () => {
 	const [A] = getElements('div');
 	const [paragraph] = getElements('div');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	paragraph.textContent = 'Hello world';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(paragraph),
 		monitorForExternal({
 			onDragStart: () => ordered.push('a(external):start'),
@@ -19,6 +22,7 @@ test('text selection drags should not trigger the external adapter', () => {
 	);
 
 	nativeDrag.startTextSelectionDrag({
+		// @ts-expect-error - TS2322 - Value may be undefined.
 		element: paragraph,
 	});
 

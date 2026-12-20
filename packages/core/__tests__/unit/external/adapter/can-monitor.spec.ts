@@ -13,6 +13,7 @@ test.skip('monitor adding during the "drop" event should get the original items 
 	const ordered: string[] = [];
 
 	const cleanup1 = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		monitorForExternal({
 			onDragStart: () => ordered.push('monitor1:start'),
@@ -21,6 +22,7 @@ test.skip('monitor adding during the "drop" event should get the original items 
 			onDrop: () => ordered.push('monitor1:drop'),
 		}),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDrag: () => ordered.push('a:drag'),
 			onDragEnter: () => ordered.push('a:enter'),
@@ -37,6 +39,7 @@ test.skip('monitor adding during the "drop" event should get the original items 
 	ordered.length = 0;
 
 	// entering A
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 	expect(ordered).toEqual(['a:change', 'a:enter', 'monitor1:change']);
 	ordered.length = 0;

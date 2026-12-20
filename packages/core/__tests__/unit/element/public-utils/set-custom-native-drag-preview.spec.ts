@@ -29,8 +29,10 @@ describe('cleanup in `onDragStart`', () => {
 		const ordered: string[] = [];
 		let pointerToContainer: HTMLElement | null = null;
 		const cleanup = combine(
+			// @ts-expect-error - TS2345 - Value may be undefined.
 			appendToBody(A),
 			draggable({
+				// @ts-expect-error - TS2322 - Value may be undefined.
 				element: A,
 				onGenerateDragPreview({ nativeSetDragImage }) {
 					ordered.push('preview');
@@ -47,6 +49,7 @@ describe('cleanup in `onDragStart`', () => {
 			}),
 		);
 
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		fireEvent.dragStart(A);
 
 		expect(ordered).toEqual(['preview']);
@@ -67,8 +70,10 @@ describe('cleanup in `onDragStart`', () => {
 		const ordered: string[] = [];
 		let useCustomNativeDragPreview = true;
 		const cleanup = combine(
+			// @ts-expect-error - TS2345 - Value may be undefined.
 			appendToBody(A),
 			draggable({
+				// @ts-expect-error - TS2322 - Value may be undefined.
 				element: A,
 				onGenerateDragPreview({ nativeSetDragImage }) {
 					ordered.push('preview');
@@ -88,6 +93,7 @@ describe('cleanup in `onDragStart`', () => {
 			}),
 		);
 
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		fireEvent.dragStart(A);
 
 		expect(ordered).toEqual(['preview']);
@@ -106,6 +112,7 @@ describe('cleanup in `onDragStart`', () => {
 		// Start another drag, this time not using a custom drag preview
 		// Our old function should not be called again
 		useCustomNativeDragPreview = false;
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		userEvent.lift(A);
 		userEvent.cancel();
 		expect(ordered).toEqual(['preview', 'start', 'drop']);
@@ -131,8 +138,10 @@ it('should allow custom placement of the drag preview', async () => {
 	}
 	const previewOffset = { x: 1000, y: 2000 };
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview({ nativeSetDragImage }) {
 				ordered.push('preview');
@@ -151,6 +160,7 @@ it('should allow custom placement of the drag preview', async () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(A);
 
 	expect(ordered).toEqual(['preview']);
@@ -189,8 +199,10 @@ it('should use the default placement function when none is provided', async () =
 		};
 	}
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview({ nativeSetDragImage }) {
 				ordered.push('preview');
@@ -208,6 +220,7 @@ it('should use the default placement function when none is provided', async () =
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(A);
 
 	expect(ordered).toEqual(['preview']);
@@ -246,8 +259,10 @@ it('should call getOffset after a microtask (some frameworks render after a micr
 		};
 	}
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview({ nativeSetDragImage }) {
 				ordered.push('preview');
@@ -272,6 +287,7 @@ it('should call getOffset after a microtask (some frameworks render after a micr
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(A);
 
 	expect(ordered).toEqual(['preview', 'render']);

@@ -25,8 +25,10 @@ it('should position shift the drag preview off the users pointer (ltr)', async (
 		};
 	}
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview({ nativeSetDragImage }) {
 				ordered.push('preview');
@@ -48,6 +50,7 @@ it('should position shift the drag preview off the users pointer (ltr)', async (
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(A);
 
 	expect(ordered).toEqual(['preview']);
@@ -102,8 +105,10 @@ it('should position shift the drag preview off the users pointer (rtl)', async (
 		};
 	}
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview({ nativeSetDragImage }) {
 				ordered.push('preview');
@@ -125,6 +130,7 @@ it('should position shift the drag preview off the users pointer (rtl)', async (
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(A);
 
 	expect(ordered).toEqual(['preview']);

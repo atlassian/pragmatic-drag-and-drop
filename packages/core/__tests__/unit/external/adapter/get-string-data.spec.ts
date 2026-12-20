@@ -33,8 +33,10 @@ test('getData() should return null when nothing of that type is dragging', () =>
 	const bucket = getBucket();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: (args) => {
 				ordered.push('A:enter');
@@ -59,6 +61,7 @@ test('getData() should return null when nothing of that type is dragging', () =>
 
 	nativeDrag.startExternal({ items: [{ type: 'text/plain', data: 'hello' }] });
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 	nativeDrag.drop({
 		target: A,
@@ -79,8 +82,10 @@ test('getData() should return "" if "" is explicitly set', () => {
 	const bucket = getBucket();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: (args) => {
 				ordered.push('A:enter');
@@ -105,6 +110,7 @@ test('getData() should return "" if "" is explicitly set', () => {
 
 	nativeDrag.startExternal({ items: [{ type: 'text/plain', data: '' }] });
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 	nativeDrag.drop({
 		target: A,
@@ -123,8 +129,10 @@ test('getData() should return null if requesting the element adapter private key
 	const bucket = getBucket();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: (args) => {
 				ordered.push('A:enter');
@@ -149,6 +157,7 @@ test('getData() should return null if requesting the element adapter private key
 
 	nativeDrag.startExternal({ items: [{ type: 'text/plain', data: '' }] });
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 	nativeDrag.drop({
 		target: A,

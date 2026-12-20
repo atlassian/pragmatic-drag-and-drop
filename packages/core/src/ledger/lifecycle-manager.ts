@@ -45,6 +45,7 @@ function hasHierarchyChanged({
 	// not checking stickiness, data or dropEffect,
 	// just whether the hierarchy has changed
 	for (let i = 0; i < current.length; i++) {
+		// @ts-expect-error - TS2532 - Value may be undefined.
 		if (current[i].element !== next[i].element) {
 			return true;
 		}

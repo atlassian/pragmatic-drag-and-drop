@@ -27,8 +27,10 @@ test('do not start if the "dragstart" event is cancelled', () => {
 	const [element] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
@@ -46,6 +48,7 @@ test('do not start if the "dragstart" event is cancelled', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(element);
 
 	expect(ordered).toEqual(['cancelled']);
@@ -56,25 +59,31 @@ test('do not start if the "dragstart" event is cancelled', () => {
 test('do not start if an unmanaged element is being dragged (<div draggable="true">)', () => {
 	const [managed, parent] = getElements('div');
 	const [unmanaged] = getElements('div');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	unmanaged.draggable = true;
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(unmanaged),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(parent),
 		// this is needed so that our element adapter start event listeners will be added
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: managed,
 			onGenerateDragPreview: () => ordered.push('managed:preview'),
 		}),
 		monitorForElements({
 			onGenerateDragPreview: () => ordered.push('monitor:preview'),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		bind(unmanaged, {
 			type: 'dragstart',
 			listener: () => ordered.push('unmanaged:drag-start'),
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(unmanaged);
 
 	expect(ordered).toEqual(['unmanaged:drag-start']);
@@ -85,25 +94,31 @@ test('do not start if an unmanaged element is being dragged (<div draggable="tru
 test('do not start if an unmanaged element is being dragged (<a>)', () => {
 	const [managed, parent] = getElements('div');
 	const [unmanaged] = getElements('a');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	unmanaged.href = 'https://domevents.dev';
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(unmanaged),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(parent),
 		// this is needed so that our element adapter start event listeners will be added
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: managed,
 			onGenerateDragPreview: () => ordered.push('managed:preview'),
 		}),
 		monitorForElements({
 			onGenerateDragPreview: () => ordered.push('monitor:preview'),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		bind(unmanaged, {
 			type: 'dragstart',
 			listener: () => ordered.push('unmanaged:drag-start'),
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(unmanaged);
 
 	expect(ordered).toEqual(['unmanaged:drag-start']);
@@ -115,27 +130,33 @@ test('do not start if an unmanaged element is being dragged (<img>)', () => {
 	const [managed, parent] = getElements('div');
 	const [unmanaged] = getElements('img');
 	// a tiny transparent gif
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	unmanaged.src =
 		'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';
 
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(unmanaged),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(parent),
 		// this is needed so that our element adapter start event listeners will be added
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: managed,
 			onGenerateDragPreview: () => ordered.push('managed:preview'),
 		}),
 		monitorForElements({
 			onGenerateDragPreview: () => ordered.push('monitor:preview'),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		bind(unmanaged, {
 			type: 'dragstart',
 			listener: () => ordered.push('unmanaged:drag-start'),
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(unmanaged);
 
 	expect(ordered).toEqual(['unmanaged:drag-start']);
@@ -146,11 +167,14 @@ test('do not start if an unmanaged element is being dragged (<img>)', () => {
 test('do not start if a text selection is being dragged', () => {
 	const [element] = getElements('div');
 	const [paragraph] = getElements('p');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	paragraph.textContent = 'Hello world';
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
@@ -159,6 +183,7 @@ test('do not start if a text selection is being dragged', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2322 - Value may be undefined.
 	nativeDrag.startTextSelectionDrag({ element: paragraph });
 
 	expect(ordered).toEqual([]);
@@ -171,23 +196,30 @@ test('do not start if a text selection is being dragged', () => {
 // Ideally we unwind this in the future.
 test.skip('do not start if a text selection is being dragged [when the event.target is a draggable element]', () => {
 	const [child, parent] = getBubbleOrderedTree('div');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	child.prepend(document.createTextNode('child'));
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	parent.prepend(document.createTextNode('parent'));
 
 	// validating setup
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	expect(parent.outerHTML).toBe('<div>parent<div>child</div></div>');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	expect(parent.textContent).toBe('parentchild');
 
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(parent),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: child,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
 		monitorForElements({
 			onGenerateDragPreview: () => ordered.push('monitor:preview'),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		select(child),
 	);
 
@@ -199,11 +231,14 @@ test.skip('do not start if a text selection is being dragged [when the event.tar
 	addItemsToEvent({
 		event,
 		items: [
+			// @ts-expect-error - TS18048 - Value may be undefined.
 			{ type: 'text/plain', data: parent.textContent ?? '' },
+			// @ts-expect-error - TS18048 - Value may be undefined.
 			{ type: 'text/html', data: parent.outerHTML },
 		],
 	});
 
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	child.dispatchEvent(event);
 	// @ts-expect-error
 	requestAnimationFrame.step();
@@ -215,23 +250,28 @@ test.skip('do not start if a text selection is being dragged [when the event.tar
 
 test('do not start if an unmanaged element is being dragged (<div draggable="true">) [child of draggable]', () => {
 	const [unmanaged, managed] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	unmanaged.draggable = true;
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(managed),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: managed,
 			onGenerateDragPreview: () => ordered.push('managed:preview'),
 		}),
 		monitorForElements({
 			onGenerateDragPreview: () => ordered.push('monitor:preview'),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		bind(unmanaged, {
 			type: 'dragstart',
 			listener: () => ordered.push('unmanaged:drag-start'),
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(unmanaged);
 
 	expect(ordered).toEqual(['unmanaged:drag-start']);
@@ -242,26 +282,32 @@ test('do not start if an unmanaged element is being dragged (<div draggable="tru
 test('do not start if an unmanaged element is being dragged (<a>) [child of draggable]', () => {
 	const [managed] = getElements('div');
 	const [unmanaged] = getElements('a');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	unmanaged.href = 'https://domevents.dev';
+	// @ts-expect-error - TS18048/TS2345 - Value may be undefined.
 	managed.appendChild(unmanaged);
 
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(unmanaged),
 		// this is needed so that our element adapter start event listeners will be added
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: managed,
 			onGenerateDragPreview: () => ordered.push('managed:preview'),
 		}),
 		monitorForElements({
 			onGenerateDragPreview: () => ordered.push('monitor:preview'),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		bind(unmanaged, {
 			type: 'dragstart',
 			listener: () => ordered.push('unmanaged:drag-start'),
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(unmanaged);
 
 	expect(ordered).toEqual(['unmanaged:drag-start']);
@@ -272,28 +318,34 @@ test('do not start if an unmanaged element is being dragged (<a>) [child of drag
 test('do not start if an unmanaged element is being dragged (<img>) [child of draggable]', () => {
 	const [managed] = getElements('div');
 	const [unmanaged] = getElements('img');
+	// @ts-expect-error - TS18048/TS2345 - Value may be undefined.
 	managed.appendChild(unmanaged);
 	// a tiny transparent gif
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	unmanaged.src =
 		'data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==';
 
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(unmanaged),
 		// this is needed so that our element adapter start event listeners will be added
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: managed,
 			onGenerateDragPreview: () => ordered.push('managed:preview'),
 		}),
 		monitorForElements({
 			onGenerateDragPreview: () => ordered.push('monitor:preview'),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		bind(unmanaged, {
 			type: 'dragstart',
 			listener: () => ordered.push('unmanaged:drag-start'),
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(unmanaged);
 
 	expect(ordered).toEqual(['unmanaged:drag-start']);
@@ -304,12 +356,16 @@ test('do not start if an unmanaged element is being dragged (<img>) [child of dr
 test('do not start if a text selection is being dragged [child of draggable]', () => {
 	const [element] = getElements('div');
 	const [paragraph] = getElements('p');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	paragraph.textContent = 'Hello world';
+	// @ts-expect-error - TS18048/TS2345 - Value may be undefined.
 	element.appendChild(paragraph);
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
@@ -318,6 +374,7 @@ test('do not start if a text selection is being dragged [child of draggable]', (
 		}),
 	);
 
+	// @ts-expect-error - TS2322 - Value may be undefined.
 	nativeDrag.startTextSelectionDrag({ element: paragraph });
 
 	expect(ordered).toEqual([]);
@@ -328,13 +385,17 @@ test('do not start if a text selection is being dragged [child of draggable]', (
 test('a unmanaged child draggable should not start dragging if a managed parent is dragging', () => {
 	const [unmanagedChild, parent] = getBubbleOrderedTree();
 	const ordered: string[] = [];
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	unmanagedChild.draggable = true;
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(parent),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: parent,
 			onGenerateDragPreview: () => ordered.push('parent:preview'),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		bind(unmanagedChild, {
 			type: 'dragstart',
 			listener: () => ordered.push('child:start'),
@@ -342,6 +403,7 @@ test('a unmanaged child draggable should not start dragging if a managed parent 
 	);
 
 	// the closest draggable element will be marked as the `event.target` for the dragstart event
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(parent);
 
 	expect(ordered).toEqual(['parent:preview']);
@@ -353,13 +415,16 @@ test('an unmanaged "drop" event should not be cancelled', () => {
 	const [draggableEl, unmanagedDropTarget] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(draggableEl, unmanagedDropTarget),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: ({ location }) =>
 				ordered.push(`draggable:drop - drop targets: ${location.current.dropTargets.length}`),
 		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		bindAll(unmanagedDropTarget, [
 			{
 				type: 'dragover',
@@ -384,17 +449,21 @@ test('an unmanaged "drop" event should not be cancelled', () => {
 		]),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 
 	expect(ordered).toEqual(['draggable:start']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(unmanagedDropTarget);
 
 	expect(ordered).toEqual(['unmanaged:enter']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	const event = createEvent.drop(unmanagedDropTarget);
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(unmanagedDropTarget, event);
 
 	expect(event.defaultPrevented).toBe(false);

@@ -15,8 +15,10 @@ test('when dragging no files, getFiles() should return no files', () => {
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -46,6 +48,7 @@ test('when dragging no files, getFiles() should return no files', () => {
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);
@@ -69,8 +72,10 @@ test('when dragging one file, getFiles() should return the file', () => {
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -103,6 +108,7 @@ test('when dragging one file, getFiles() should return the file', () => {
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);
@@ -126,8 +132,10 @@ test('when dragging multiple files, getFiles() should return all files', () => {
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -163,6 +171,7 @@ test('when dragging multiple files, getFiles() should return all files', () => {
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);
@@ -186,8 +195,10 @@ test('when dragging multiple types of native data (including files), getFiles() 
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -224,6 +235,7 @@ test('when dragging multiple types of native data (including files), getFiles() 
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);

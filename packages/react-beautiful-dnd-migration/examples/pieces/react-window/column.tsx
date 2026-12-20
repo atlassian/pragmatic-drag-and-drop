@@ -140,6 +140,7 @@ export const Column: React.MemoExoticComponent<
 								const index = rubric.source.index;
 								const item = column.items[index];
 
+								/* @ts-expect-error - TS2322 - Type 'Item | undefined' is not assignable to type 'Item'. */
 								return <CardInner provided={provided} snapshot={snapshot} item={item} />;
 							}}
 						>

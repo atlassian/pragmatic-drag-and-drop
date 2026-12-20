@@ -73,6 +73,7 @@ function BoardExample() {
 									<Column
 										index={index}
 										droppableId={columnId}
+										/* @ts-expect-error - TS2322 - Type 'ColumnType | undefined' is not assignable to type 'ColumnType'. */
 										column={data.columnMap[columnId]}
 										key={columnId}
 									/>

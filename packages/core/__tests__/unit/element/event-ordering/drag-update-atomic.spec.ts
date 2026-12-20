@@ -25,13 +25,16 @@ triggers.forEach((trigger) => {
 	describe(`update trigger: ${trigger.name}`, () => {
 		test('scenario: [] -> [] should not update', () => {
 			const [draggableEl, A, B] = getElements('div');
+			// @ts-expect-error - TS18048/TS2345 - Value may be undefined.
 			A.appendChild(B);
 			const started: string[] = [];
 			const ordered: string[] = [];
 
 			const cleanup = combine(
+				// @ts-expect-error - TS2345 - Value may be undefined.
 				appendToBody(A, draggableEl),
 				draggable({
+					// @ts-expect-error - TS2322 - Value may be undefined.
 					element: draggableEl,
 					onDragStart: () => started.push('draggable:start'),
 					onDropTargetChange: () => ordered.push('draggable:update'),
@@ -41,6 +44,7 @@ triggers.forEach((trigger) => {
 					onDropTargetChange: () => ordered.push('monitor:update'),
 				}),
 				dropTargetForElements({
+					// @ts-expect-error - TS2322 - Value may be undefined.
 					element: A,
 					onDragStart: () => started.push('a:start'),
 					onDropTargetChange: () => ordered.push('a:update'),
@@ -48,6 +52,7 @@ triggers.forEach((trigger) => {
 					onDragLeave: () => ordered.push('a:leave'),
 				}),
 				dropTargetForElements({
+					// @ts-expect-error - TS2322 - Value may be undefined.
 					element: B,
 					onDragStart: () => started.push('b:start'),
 					onDropTargetChange: () => ordered.push('b:update'),
@@ -56,6 +61,7 @@ triggers.forEach((trigger) => {
 				}),
 			);
 
+			// @ts-expect-error - TS2345 - Value may be undefined.
 			fireEvent.dragStart(draggableEl);
 			// @ts-ignore
 			requestAnimationFrame.step();
@@ -76,13 +82,16 @@ triggers.forEach((trigger) => {
 
 		test('scenario: [B, A] -> [B, A] should not update', () => {
 			const [draggableEl, A, B] = getElements('div');
+			// @ts-expect-error - TS18048/TS2345 - Value may be undefined.
 			A.appendChild(B);
 			const started: string[] = [];
 			const ordered: string[] = [];
 
 			const cleanup = combine(
+				// @ts-expect-error - TS2345 - Value may be undefined.
 				appendToBody(A, draggableEl),
 				draggable({
+					// @ts-expect-error - TS2322 - Value may be undefined.
 					element: draggableEl,
 					onDragStart: () => started.push('draggable:start'),
 					onDropTargetChange: () => ordered.push('draggable:update'),
@@ -92,6 +101,7 @@ triggers.forEach((trigger) => {
 					onDropTargetChange: () => ordered.push('monitor:update'),
 				}),
 				dropTargetForElements({
+					// @ts-expect-error - TS2322 - Value may be undefined.
 					element: A,
 					onDragStart: () => started.push('a:start'),
 					onDropTargetChange: () => ordered.push('a:update'),
@@ -99,6 +109,7 @@ triggers.forEach((trigger) => {
 					onDragLeave: () => ordered.push('a:leave'),
 				}),
 				dropTargetForElements({
+					// @ts-expect-error - TS2322 - Value may be undefined.
 					element: B,
 					onDragStart: () => started.push('b:start'),
 					onDropTargetChange: () => ordered.push('b:update'),
@@ -107,6 +118,7 @@ triggers.forEach((trigger) => {
 				}),
 			);
 
+			// @ts-expect-error - TS2345 - Value may be undefined.
 			fireEvent.dragStart(draggableEl);
 			// @ts-ignore
 			requestAnimationFrame.step();
@@ -114,6 +126,7 @@ triggers.forEach((trigger) => {
 			// draggable does not start inside any drop target
 			expect(started).toEqual(['draggable:start', 'monitor:start']);
 
+			// @ts-expect-error - TS2345 - Value may be undefined.
 			trigger.fire(B);
 			expect(ordered).toEqual([
 				'draggable:update',
@@ -126,6 +139,7 @@ triggers.forEach((trigger) => {
 			// resetting
 			ordered.length = 0;
 
+			// @ts-expect-error - TS2345 - Value may be undefined.
 			trigger.fire(B);
 
 			// nothing has changed, so no update should be fired

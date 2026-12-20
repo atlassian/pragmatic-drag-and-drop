@@ -10,6 +10,7 @@
       "src/**/*.tsx",
     ],
     "compilerOptions": {
+        "noUncheckedIndexedAccess": true,
         "allowJs": false,
         "strict": true,
         "allowSyntheticDefaultImports": true,

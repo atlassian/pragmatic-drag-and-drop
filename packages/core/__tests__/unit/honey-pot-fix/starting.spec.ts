@@ -29,8 +29,10 @@ it('should mount at the last "pointermove" location', () => {
 	const [element] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('dropTarget:preview'),
 			onDragStart: () => ordered.push('dropTarget:start'),
@@ -39,6 +41,7 @@ it('should mount at the last "pointermove" location', () => {
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -47,10 +50,15 @@ it('should mount at the last "pointermove" location', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.down(element, { clientX: 10, clientY: 10 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.move(element, { clientX: 12, clientY: 12 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.move(element, { clientX: 14, clientY: 14 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.move(element, { clientX: 16, clientY: 16 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(element, { clientX: 10, clientY: 10 });
 
 	expect(findHoneyPot()).toBeFalsy();
@@ -71,6 +79,7 @@ it('should mount at the last "pointermove" location', () => {
 	expect(honeyPot.style.width).toEqual('2px');
 	expect(honeyPot.style.height).toEqual('2px');
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.drop(element);
 
 	cleanup();
@@ -80,8 +89,10 @@ it('should mount at the starting position if has been no latest "pointermove" (c
 	const [element] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('dropTarget:preview'),
 			onDragStart: () => ordered.push('dropTarget:start'),
@@ -90,6 +101,7 @@ it('should mount at the starting position if has been no latest "pointermove" (c
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -98,8 +110,11 @@ it('should mount at the starting position if has been no latest "pointermove" (c
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.down(element, { clientX: 10, clientY: 10 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.move(element, { clientX: 12, clientY: 12 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(element, { clientX: 10, clientY: 10 });
 
 	expect(findHoneyPot()).toBeFalsy();
@@ -121,15 +136,18 @@ it('should mount at the starting position if has been no latest "pointermove" (c
 		expect(honeyPot.style.height).toEqual('2px');
 	}
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.drop(element);
 
 	expect(ordered).toEqual(['draggable:drop', 'dropTarget:drop']);
 	ordered.length = 0;
 
 	// clearing honey pot fix
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.down(element);
 
 	// doing another drag without a "pointermove"
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(element, { clientX: 5, clientY: 5 });
 
 	expect(findHoneyPot()).toBeFalsy();
@@ -159,8 +177,10 @@ it('should clear the latest pointer move between interactions', () => {
 	const [element] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('dropTarget:preview'),
 			onDragStart: () => ordered.push('dropTarget:start'),
@@ -169,6 +189,7 @@ it('should clear the latest pointer move between interactions', () => {
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -177,6 +198,7 @@ it('should clear the latest pointer move between interactions', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(element, { clientX: 2, clientY: 3 });
 
 	expect(findHoneyPot()).toBeFalsy();
@@ -197,6 +219,7 @@ it('should clear the latest pointer move between interactions', () => {
 	expect(honeyPot.style.width).toEqual('2px');
 	expect(honeyPot.style.height).toEqual('2px');
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.drop(element);
 
 	cleanup();
@@ -206,8 +229,10 @@ it('should not go beyond the size of the window (backwards)', () => {
 	const [element] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('dropTarget:preview'),
 			onDragStart: () => ordered.push('dropTarget:start'),
@@ -216,6 +241,7 @@ it('should not go beyond the size of the window (backwards)', () => {
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -224,8 +250,11 @@ it('should not go beyond the size of the window (backwards)', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.down(element, { clientX: 2, clientY: 2 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.move(element, { clientX: 0, clientY: 0 });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(element, { clientX: 0, clientY: 0 });
 
 	expect(findHoneyPot()).toBeFalsy();
@@ -245,6 +274,7 @@ it('should not go beyond the size of the window (backwards)', () => {
 	expect(honeyPot.style.width).toEqual('2px');
 	expect(honeyPot.style.height).toEqual('2px');
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.drop(element);
 
 	cleanup();
@@ -258,8 +288,10 @@ it('should not go beyond the size of the window (forwards)', () => {
 	const [element] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('dropTarget:preview'),
 			onDragStart: () => ordered.push('dropTarget:start'),
@@ -268,6 +300,7 @@ it('should not go beyond the size of the window (forwards)', () => {
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -276,8 +309,11 @@ it('should not go beyond the size of the window (forwards)', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.down(element, { clientX: window.innerWidth, clientY: window.innerHeight });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	firePointer.move(element, { clientX: window.innerWidth, clientY: window.innerHeight });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(element, { clientX: window.innerWidth, clientY: window.innerHeight });
 
 	expect(findHoneyPot()).toBeFalsy();
@@ -298,6 +334,7 @@ it('should not go beyond the size of the window (forwards)', () => {
 	expect(honeyPot.style.width).toEqual('2px');
 	expect(honeyPot.style.height).toEqual('2px');
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.drop(element);
 
 	cleanup();

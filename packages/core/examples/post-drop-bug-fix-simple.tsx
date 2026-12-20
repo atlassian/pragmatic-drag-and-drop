@@ -155,7 +155,9 @@ function DropTest() {
 
 				// swapping
 				const newList = [...cards];
+				// @ts-expect-error - TS2322 - Value may be undefined.
 				newList[startIndex] = cards[finishIndex];
+				// @ts-expect-error - TS2322 - Value may be undefined.
 				newList[finishIndex] = cards[startIndex];
 
 				setCards(newList);

@@ -8,14 +8,17 @@ it('should cancel the drag', () => {
 	const [draggableEl] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(draggableEl),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('start'),
 			onDrop: () => ordered.push('drop'),
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 
 	expect(ordered).toEqual(['start']);
@@ -37,14 +40,17 @@ it('should cancel a drag if a "pointermove" occurs (should not happen during a d
 	const [draggableEl] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(draggableEl),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('start'),
 			onDrop: () => ordered.push('drop'),
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 
 	expect(ordered).toEqual(['start']);

@@ -10,14 +10,17 @@ it('should allow consecutive drag and drop operations', () => {
 	const [target] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(target),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: target,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: target,
 			onGenerateDragPreview: () => ordered.push('dropTarget:preview'),
 			onDragStart: () => ordered.push('dropTarget:start'),
@@ -31,7 +34,9 @@ it('should allow consecutive drag and drop operations', () => {
 	// [dropTarget] -> drop
 	for (let i = 0; i < 10; i++) {
 		ordered.push(`attempt ${i}`);
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		userEvent.lift(target);
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		userEvent.drop(target);
 		expect(ordered).toEqual([
 			`attempt ${i}`,
@@ -48,6 +53,7 @@ it('should allow consecutive drag and drop operations', () => {
 	// [dropTarget] -> cancel
 	for (let i = 0; i < 10; i++) {
 		ordered.push(`attempt ${i}`);
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		userEvent.lift(target);
 		userEvent.cancel();
 		expect(ordered).toEqual([
@@ -71,14 +77,17 @@ it('should allow consecutive drag and drop operations (with lift flushing)', () 
 	const [target] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(target),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: target,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: target,
 			onGenerateDragPreview: () => ordered.push('dropTarget:preview'),
 			onDragStart: () => ordered.push('dropTarget:start'),
@@ -93,7 +102,9 @@ it('should allow consecutive drag and drop operations (with lift flushing)', () 
 	for (let i = 0; i < 10; i++) {
 		ordered.push(`attempt ${i}`);
 		// not waiting for the lift to be completed, it will be flushed
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		fireEvent.dragStart(target);
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		userEvent.drop(target);
 		expect(ordered).toEqual([
 			`attempt ${i}`,
@@ -111,6 +122,7 @@ it('should allow consecutive drag and drop operations (with lift flushing)', () 
 	for (let i = 0; i < 10; i++) {
 		ordered.push(`attempt ${i}`);
 		// not waiting for the lift to be completed, it will be flushed
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		fireEvent.dragStart(target);
 		userEvent.cancel();
 		expect(ordered).toEqual([

@@ -147,23 +147,28 @@ it('should allow earlier registrations to scroll when a later registration has c
 	let isParentScrollingAllowed: boolean = true;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(grandParent),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('child:start'),
 			onDrop: () => ordered.push('child:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			onDragStart: () => ordered.push('parent:start'),
 			onDrop: () => ordered.push('parent:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			onDragStart: () => ordered.push('grandParent:start'),
 			onDrop: () => ordered.push('grandParent:drop'),
@@ -172,6 +177,7 @@ it('should allow earlier registrations to scroll when a later registration has c
 		// We are checking that blocking scrolling on `parent` does not stop `grandParent`
 		// from scrolling.
 		unsafeOverflowAutoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			getOverflow: () => ({
 				forTopEdge: {
@@ -182,6 +188,7 @@ it('should allow earlier registrations to scroll when a later registration has c
 			}),
 		}),
 		unsafeOverflowAutoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			canScroll: () => isParentScrollingAllowed,
 			getOverflow: () => ({
@@ -192,6 +199,7 @@ it('should allow earlier registrations to scroll when a later registration has c
 				},
 			}),
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(child),
 		bind(window, {
 			type: 'scroll',
@@ -211,18 +219,24 @@ it('should allow earlier registrations to scroll when a later registration has c
 			options: { capture: true },
 		}),
 	);
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	let unsetElementFromPoint = setElementFromPoint(child);
 
 	// Set some initial scroll on the scroll containers
 	// These are in the range where auto scrolling will occur on both
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollTop = 60;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollTop = 120;
 
 	// lifting the mid point
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(child, {
 		clientX:
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			grandParent.getBoundingClientRect().left + grandParent.getBoundingClientRect().width / 2,
 		clientY:
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			grandParent.getBoundingClientRect().top + grandParent.getBoundingClientRect().height / 2,
 	});
 
@@ -245,7 +259,9 @@ it('should allow earlier registrations to scroll when a later registration has c
 	expect(ordered).toEqual([]);
 
 	fireEvent.dragOver(document.body, {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientX: grandParent.getBoundingClientRect().left + grandParent.getBoundingClientRect().width,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientY: grandParent.getBoundingClientRect().top - 1,
 	});
 	unsetElementFromPoint();
@@ -283,23 +299,28 @@ it('should allow later registrations to scroll when an earlier registration has 
 	let isParentScrollingAllowed: boolean = true;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(grandParent),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('child:start'),
 			onDrop: () => ordered.push('child:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			onDragStart: () => ordered.push('parent:start'),
 			onDrop: () => ordered.push('parent:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			onDragStart: () => ordered.push('grandParent:start'),
 			onDrop: () => ordered.push('grandParent:drop'),
@@ -308,6 +329,7 @@ it('should allow later registrations to scroll when an earlier registration has 
 		// We are validating that blocking scrolling on `parent` should not stop
 		// the scrolling of `grandParent`.
 		unsafeOverflowAutoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			canScroll: () => isParentScrollingAllowed,
 			getOverflow: () => ({
@@ -319,6 +341,7 @@ it('should allow later registrations to scroll when an earlier registration has 
 			}),
 		}),
 		unsafeOverflowAutoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			getOverflow: () => ({
 				forTopEdge: {
@@ -328,6 +351,7 @@ it('should allow later registrations to scroll when an earlier registration has 
 				},
 			}),
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(child),
 		bind(window, {
 			type: 'scroll',
@@ -347,18 +371,24 @@ it('should allow later registrations to scroll when an earlier registration has 
 			options: { capture: true },
 		}),
 	);
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	let unsetElementFromPoint = setElementFromPoint(child);
 
 	// Set some initial scroll on the scroll containers
 	// These are in the range where auto scrolling will occur on both
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollTop = 60;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollTop = 120;
 
 	// lifting the mid point
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(child, {
 		clientX:
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			grandParent.getBoundingClientRect().left + grandParent.getBoundingClientRect().width / 2,
 		clientY:
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			grandParent.getBoundingClientRect().top + grandParent.getBoundingClientRect().height / 2,
 	});
 
@@ -381,7 +411,9 @@ it('should allow later registrations to scroll when an earlier registration has 
 	expect(ordered).toEqual([]);
 
 	fireEvent.dragOver(document.body, {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientX: grandParent.getBoundingClientRect().left + grandParent.getBoundingClientRect().width,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientY: grandParent.getBoundingClientRect().top - 1,
 	});
 	unsetElementFromPoint();

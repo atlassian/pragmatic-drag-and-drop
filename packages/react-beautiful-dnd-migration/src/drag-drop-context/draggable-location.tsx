@@ -114,13 +114,17 @@ export function getDraggableLocation(location: DragLocation): DraggableLocation 
 	const target = dropTargets[0];
 
 	// If the target is a draggable we can extract its index.
+	// @ts-expect-error - TS18048 - 'target' is possibly 'undefined'.
 	if (isDraggableData(target.data)) {
+		// @ts-expect-error - TS18048 - 'target' is possibly 'undefined'.
 		return getDraggableLocationFromDraggableData(target.data);
 	}
 
 	// If the target is a droppable, there is no index to extract.
 	// We default to the end of the droppable.
+	// @ts-expect-error - TS18048 - 'target' is possibly 'undefined'.
 	if (isDroppableData(target.data)) {
+		// @ts-expect-error - TS18048 - 'target' is possibly 'undefined'.
 		return getDraggableLocationFromDroppableData(target.data);
 	}
 

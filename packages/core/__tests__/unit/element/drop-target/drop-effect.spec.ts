@@ -12,14 +12,17 @@ test('[] -> none', () => {
 	const [draggableEl] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(draggableEl),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('preview'),
 		}),
 	);
 
 	const event = new DragEvent('dragstart', { bubbles: true, cancelable: true });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, event);
 
 	expect(ordered).toEqual(['preview']);
@@ -33,18 +36,22 @@ test('[A(default: move)] -> move', () => {
 	const [draggableEl, A] = getBubbleOrderedTree();
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('a:preview'),
 		}),
 	);
 
 	const event = new DragEvent('dragstart', { bubbles: true, cancelable: true });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, event);
 
 	expect(ordered).toEqual(['draggable:preview', 'a:preview']);
@@ -58,12 +65,15 @@ test('[A(copy)] -> copy', () => {
 	const [draggableEl, A] = getBubbleOrderedTree();
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('a:preview'),
 			getDropEffect: () => 'copy',
@@ -71,6 +81,7 @@ test('[A(copy)] -> copy', () => {
 	);
 
 	const event = new DragEvent('dragstart', { bubbles: true, cancelable: true });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, event);
 
 	expect(ordered).toEqual(['draggable:preview', 'a:preview']);
@@ -84,17 +95,21 @@ test('[B(link), A(copy)] -> link', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('a:preview'),
 			getDropEffect: () => 'copy',
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			onGenerateDragPreview: () => ordered.push('b:preview'),
 			getDropEffect: () => 'link',
@@ -102,6 +117,7 @@ test('[B(link), A(copy)] -> link', () => {
 	);
 
 	const event = new DragEvent('dragstart', { bubbles: true, cancelable: true });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, event);
 
 	expect(ordered).toEqual(['draggable:preview', 'b:preview', 'a:preview']);
@@ -115,23 +131,28 @@ test('[B(default: move), A(copy)] -> move', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('a:preview'),
 			getDropEffect: () => 'copy',
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			onGenerateDragPreview: () => ordered.push('b:preview'),
 		}),
 	);
 
 	const event = new DragEvent('dragstart', { bubbles: true, cancelable: true });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, event);
 
 	expect(ordered).toEqual(['draggable:preview', 'b:preview', 'a:preview']);
@@ -156,14 +177,17 @@ it('[B(link), A(copy)] => C[copy] -> copy', () => {
 	const [C] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A, C),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => ordered.push('a:start'),
 			onGenerateDragPreview: () => ordered.push('a:preview'),
@@ -173,6 +197,7 @@ it('[B(link), A(copy)] => C[copy] -> copy', () => {
 			onDragLeave: () => ordered.push('a:leave'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			onDragStart: () => ordered.push('b:start'),
 			onGenerateDragPreview: () => ordered.push('b:preview'),
@@ -182,6 +207,7 @@ it('[B(link), A(copy)] => C[copy] -> copy', () => {
 			onDragLeave: () => ordered.push('b:leave'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: C,
 			onDragStart: () => ordered.push('c:start'),
 			onGenerateDragPreview: () => ordered.push('c:preview'),
@@ -196,6 +222,7 @@ it('[B(link), A(copy)] => C[copy] -> copy', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, dragStart);
 
 	expect(ordered).toEqual(['draggable:preview', 'b:preview', 'a:preview']);
@@ -214,6 +241,7 @@ it('[B(link), A(copy)] => C[copy] -> copy', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(C, dragEnter);
 
 	// 'C' drop effect
@@ -236,12 +264,15 @@ it('[A(copy)] => A[link] -> link', () => {
 	const [draggableEl, A] = getBubbleOrderedTree();
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('a:preview'),
 			getDropEffect: getChangingEffects('copy', 'link'),
@@ -252,6 +283,7 @@ it('[A(copy)] => A[link] -> link', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, dragStart);
 
 	expect(ordered).toEqual(['draggable:preview', 'a:preview']);
@@ -266,6 +298,7 @@ it('[A(copy)] => A[link] -> link', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(A, dragOver);
 
 	expect(dragOver.dataTransfer?.dropEffect).toEqual('link');
@@ -277,17 +310,21 @@ it('[B(link), A(copy)] => [B(copy), A(link)] -> copy', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('a:preview'),
 			getDropEffect: () => 'move',
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			onGenerateDragPreview: () => ordered.push('b:preview'),
 			getDropEffect: getChangingEffects('copy', 'link'),
@@ -298,6 +335,7 @@ it('[B(link), A(copy)] => [B(copy), A(link)] -> copy', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, dragStart);
 
 	expect(ordered).toEqual(['draggable:preview', 'b:preview', 'a:preview']);
@@ -313,6 +351,7 @@ it('[B(link), A(copy)] => [B(copy), A(link)] -> copy', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(B, dragOver);
 
 	// second 'B' drop effect
@@ -325,23 +364,28 @@ test('[B(default: move), A(copy)] => [B(default: move), A(link)] -> move', () =>
 	const [draggableEl, B, A] = getBubbleOrderedTree();
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('a:preview'),
 			getDropEffect: getChangingEffects('copy', 'link'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			onGenerateDragPreview: () => ordered.push('b:preview'),
 		}),
 	);
 
 	const event = new DragEvent('dragstart', { bubbles: true, cancelable: true });
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, event);
 
 	expect(ordered).toEqual(['draggable:preview', 'b:preview', 'a:preview']);
@@ -352,6 +396,7 @@ test('[B(default: move), A(copy)] => [B(default: move), A(link)] -> move', () =>
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, dragOver);
 
 	expect(dragOver.dataTransfer?.dropEffect).toEqual('move');
@@ -363,14 +408,17 @@ test('A[copy] => "dragover" -> copy', () => {
 	const [draggableEl, A] = getBubbleOrderedTree();
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:change'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('a:preview'),
 			onDragStart: () => ordered.push('a:start'),
@@ -383,6 +431,7 @@ test('A[copy] => "dragover" -> copy', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, dragStart);
 
 	expect(dragStart.dataTransfer?.dropEffect).toEqual('copy');
@@ -400,6 +449,7 @@ test('A[copy] => "dragover" -> copy', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(A, dragOver);
 
 	expect(dragOver.dataTransfer?.dropEffect).toEqual('copy');
@@ -412,8 +462,10 @@ test('A[copy] => "drop" -> copy', () => {
 	const [draggableEl, A] = getBubbleOrderedTree();
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 			onDragStart: () => ordered.push('draggable:start'),
@@ -421,6 +473,7 @@ test('A[copy] => "drop" -> copy', () => {
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('a:preview'),
 			onDragStart: () => ordered.push('a:start'),
@@ -434,6 +487,7 @@ test('A[copy] => "drop" -> copy', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(draggableEl, dragStart);
 
 	expect(dragStart.dataTransfer?.dropEffect).toEqual('copy');
@@ -452,6 +506,7 @@ test('A[copy] => "drop" -> copy', () => {
 		bubbles: true,
 		cancelable: true,
 	});
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent(A, drop);
 
 	expect(drop.dataTransfer?.dropEffect).toEqual('copy');

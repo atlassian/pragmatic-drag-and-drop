@@ -21,6 +21,7 @@ export function reorder<Value>({
 
 	const result = Array.from(list);
 	const [removed] = result.splice(startIndex, 1);
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	result.splice(finishIndex, 0, removed);
 
 	return result;

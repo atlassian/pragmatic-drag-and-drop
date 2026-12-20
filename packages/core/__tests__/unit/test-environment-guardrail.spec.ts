@@ -15,8 +15,10 @@ it('should warn if a drag event is not setup correctly [element adapter]', () =>
 	const [A] = getElements('div');
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview() {
 				ordered.push('element:preview');
@@ -29,6 +31,7 @@ it('should warn if a drag event is not setup correctly [element adapter]', () =>
 	expect(warn).not.toHaveBeenCalled();
 
 	// Not using the DragEvent constructor
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.dispatchEvent(new Event('dragstart', { cancelable: true, bubbles: true }));
 
 	expect(warn).toHaveBeenCalled();
@@ -38,6 +41,7 @@ it('should warn if a drag event is not setup correctly [element adapter]', () =>
 	// validating setup
 	warn.mockClear();
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(A);
 	expect(ordered).toEqual(['element:preview', 'element:start']);
 	expect(warn).not.toHaveBeenCalled();
@@ -78,9 +82,11 @@ it('should warn if a drag event is not setup correctly [external adapter]', () =
 
 it('should warn if a drag event is not setup correctly [text selection adapter]', () => {
 	const [paragraph] = getElements('p');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	paragraph.textContent = 'Hello';
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(paragraph),
 		monitorForTextSelection({
 			onDragStart() {
@@ -91,6 +97,7 @@ it('should warn if a drag event is not setup correctly [text selection adapter]'
 	expect(warn).not.toHaveBeenCalled();
 
 	// Not using the DragEvent constructor
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	paragraph.dispatchEvent(new Event('dragstart', { cancelable: true, bubbles: true }));
 
 	expect(warn).toHaveBeenCalled();
@@ -100,6 +107,7 @@ it('should warn if a drag event is not setup correctly [text selection adapter]'
 	// validating setup
 	warn.mockClear();
 
+	// @ts-expect-error - TS2322 - Value may be undefined.
 	nativeDrag.startTextSelectionDrag({ element: paragraph });
 
 	expect(ordered).toEqual(['text-selection:start']);

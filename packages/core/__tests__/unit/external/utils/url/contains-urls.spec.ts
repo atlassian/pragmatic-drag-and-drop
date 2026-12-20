@@ -18,8 +18,10 @@ test('when dragging no urls, containsURLs() should return false', () => {
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -50,6 +52,7 @@ test('when dragging no urls, containsURLs() should return false', () => {
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);
@@ -76,8 +79,10 @@ test('when dragging urls, containsURLs() should return true', () => {
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -108,6 +113,7 @@ test('when dragging urls, containsURLs() should return true', () => {
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);
@@ -134,8 +140,10 @@ test('when dragging multiple types of native data (including urls), containsURLs
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -169,6 +177,7 @@ test('when dragging multiple types of native data (including urls), containsURLs
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);

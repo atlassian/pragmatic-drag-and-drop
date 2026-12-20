@@ -46,33 +46,41 @@ it('should scroll inner elements before outer elements [single axis]', () => {
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(grandParent),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('child:start'),
 			onDrop: () => ordered.push('child:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			onDragStart: () => ordered.push('parent:start'),
 			onDrop: () => ordered.push('parent:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			onDragStart: () => ordered.push('grandParent:start'),
 			onDrop: () => ordered.push('grandParent:drop'),
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(child),
 		bind(window, {
 			type: 'scroll',
@@ -95,13 +103,18 @@ it('should scroll inner elements before outer elements [single axis]', () => {
 
 	// Set some initial scroll on the scroll containers
 	// These are in the range where auto scrolling will occur on both
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollTop = 60;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollTop = 120;
 
 	// lifting the mid point of the top edge
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(child, {
 		clientX:
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			grandParent.getBoundingClientRect().left + grandParent.getBoundingClientRect().width / 2,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientY: grandParent.getBoundingClientRect().top,
 	});
 
@@ -118,6 +131,7 @@ it('should scroll inner elements before outer elements [single axis]', () => {
 
 	{
 		const hit = jest.fn();
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		while (parent.scrollTop > 0) {
 			hit();
 			advanceTimersToNextFrame();
@@ -131,6 +145,7 @@ it('should scroll inner elements before outer elements [single axis]', () => {
 	// Now it will scroll the grand parent until it's finished
 	{
 		const hit = jest.fn();
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		while (grandParent.scrollTop > 0) {
 			hit();
 			advanceTimersToNextFrame();
@@ -157,33 +172,41 @@ it('should scroll inner elements before outer elements [both axis at a time]', (
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(grandParent),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('child:start'),
 			onDrop: () => ordered.push('child:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			onDragStart: () => ordered.push('parent:start'),
 			onDrop: () => ordered.push('parent:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			onDragStart: () => ordered.push('grandParent:start'),
 			onDrop: () => ordered.push('grandParent:drop'),
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(child),
 		bind(window, {
 			type: 'scroll',
@@ -205,14 +228,21 @@ it('should scroll inner elements before outer elements [both axis at a time]', (
 	);
 
 	// Set some initial scroll on the scroll containers
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollTop = 60;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollLeft = 60;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollTop = 120;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollLeft = 120;
 
 	// lifting the shared top left corner
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(child, {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientX: grandParent.getBoundingClientRect().left,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientY: grandParent.getBoundingClientRect().top,
 	});
 
@@ -229,16 +259,21 @@ it('should scroll inner elements before outer elements [both axis at a time]', (
 
 	{
 		const hit = jest.fn();
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		while (parent.scrollTop > 0) {
 			hit();
 			const before = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: parent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: parent.scrollLeft,
 			};
 			advanceTimersToNextFrame();
 			stepScrollBy();
 			const after = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: parent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: parent.scrollLeft,
 			};
 
@@ -256,16 +291,21 @@ it('should scroll inner elements before outer elements [both axis at a time]', (
 	// Now it will scroll the grand parent until it's finished
 	{
 		const hit = jest.fn();
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		while (grandParent.scrollTop > 0) {
 			hit();
 			const before = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 			advanceTimersToNextFrame();
 			stepScrollBy();
 			const after = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 
@@ -296,33 +336,41 @@ it('should only scroll one scroll container per axis [case: inner is scrolling o
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(grandParent),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('child:start'),
 			onDrop: () => ordered.push('child:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			onDragStart: () => ordered.push('parent:start'),
 			onDrop: () => ordered.push('parent:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			onDragStart: () => ordered.push('grandParent:start'),
 			onDrop: () => ordered.push('grandParent:drop'),
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(child),
 		bind(window, {
 			type: 'scroll',
@@ -345,23 +393,31 @@ it('should only scroll one scroll container per axis [case: inner is scrolling o
 
 	// These values are more magic than I originally planned 😅
 	// Small amount of scroll on the parent (should finish first)
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollTop = 10;
 	// → No available scroll on the left
 	// Larger amount on the grand parent
 	// (due to lift point this will accelerate faster than parent)
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollTop = 80;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollLeft = 80;
 
 	const client: Position = {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		x: grandParent.getBoundingClientRect().left,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		y: grandParent.getBoundingClientRect().top,
 	};
 
 	// validating setup
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	expect(isWithin({ client, clientRect: parent.getBoundingClientRect() })).toBe(true);
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	expect(isWithin({ client, clientRect: grandParent.getBoundingClientRect() })).toBe(true);
 
 	// lifting the top left corner
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(child, {
 		clientX: client.x,
 		clientY: client.y,
@@ -381,24 +437,33 @@ it('should only scroll one scroll container per axis [case: inner is scrolling o
 	// scroll the parent until it cannot scroll any more
 	{
 		const hit = jest.fn();
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		while (parent.scrollTop > 0) {
 			hit();
 			const parentBefore = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: parent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: parent.scrollLeft,
 			};
 			const grandParentBefore = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 			advanceTimersToNextFrame();
 			stepScrollBy();
 			const parentAfter = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: parent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: parent.scrollLeft,
 			};
 			const grandParentAfter = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 
@@ -420,16 +485,21 @@ it('should only scroll one scroll container per axis [case: inner is scrolling o
 	// finish off scrolling the grand parent
 	{
 		const hit = jest.fn();
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		while (grandParent.scrollTop > 0 || grandParent.scrollLeft > 0) {
 			hit();
 			const grandParentBefore = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 			advanceTimersToNextFrame();
 			stepScrollBy();
 			const grandParentAfter = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 
@@ -462,33 +532,41 @@ it('should only scroll one scroll container per axis [case: inner is scrolling o
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(grandParent),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('child:start'),
 			onDrop: () => ordered.push('child:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			onDragStart: () => ordered.push('parent:start'),
 			onDrop: () => ordered.push('parent:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			onDragStart: () => ordered.push('grandParent:start'),
 			onDrop: () => ordered.push('grandParent:drop'),
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(child),
 		bind(window, {
 			type: 'scroll',
@@ -510,23 +588,31 @@ it('should only scroll one scroll container per axis [case: inner is scrolling o
 
 	// These values are more magic than I originally planned 😅
 	// Small amount of scroll on the parent (should finish first)
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollLeft = 10;
 	// → No available scroll on the top
 	// Larger amount on the grand parent
 	// (due to lift point this will accelerate faster than parent)
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollTop = 80;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollLeft = 80;
 
 	const client: Position = {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		x: grandParent.getBoundingClientRect().left,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		y: grandParent.getBoundingClientRect().top,
 	};
 
 	// validating setup
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	expect(isWithin({ client, clientRect: parent.getBoundingClientRect() })).toBe(true);
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	expect(isWithin({ client, clientRect: grandParent.getBoundingClientRect() })).toBe(true);
 
 	// lifting the top left corner
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(child, {
 		clientX: client.x,
 		clientY: client.y,
@@ -546,24 +632,33 @@ it('should only scroll one scroll container per axis [case: inner is scrolling o
 	// scroll the parent until it cannot scroll any more
 	{
 		const hit = jest.fn();
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		while (parent.scrollLeft > 0) {
 			hit();
 			const parentBefore = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: parent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: parent.scrollLeft,
 			};
 			const grandParentBefore = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 			advanceTimersToNextFrame();
 			stepScrollBy();
 			const parentAfter = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: parent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: parent.scrollLeft,
 			};
 			const grandParentAfter = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 
@@ -585,16 +680,21 @@ it('should only scroll one scroll container per axis [case: inner is scrolling o
 	// finish off scrolling the grand parent
 	{
 		const hit = jest.fn();
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		while (grandParent.scrollTop > 0 || grandParent.scrollLeft > 0) {
 			hit();
 			const grandParentBefore = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 			advanceTimersToNextFrame();
 			stepScrollBy();
 			const grandParentAfter = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollTop: grandParent.scrollTop,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				scrollLeft: grandParent.scrollLeft,
 			};
 
@@ -629,42 +729,52 @@ it('should ignore scroll containers that have `canScroll: () => false` [case: in
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(greatGrandParent),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => ordered.push('child:start'),
 			onDrop: () => ordered.push('child:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			onDragStart: () => ordered.push('parent:start'),
 			onDrop: () => ordered.push('parent:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			onDragStart: () => ordered.push('grandParent:start'),
 			onDrop: () => ordered.push('grandParent:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: greatGrandParent,
 			onDragStart: () => ordered.push('greatGrandParent:start'),
 			onDrop: () => ordered.push('greatGrandParent:drop'),
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			canScroll: () => false,
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: greatGrandParent,
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(child),
 		bind(window, {
 			type: 'scroll',
@@ -690,16 +800,24 @@ it('should ignore scroll containers that have `canScroll: () => false` [case: in
 		}),
 	);
 
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollLeft = 20;
 	// no scroll available on the top side of the parent
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollTop = 30;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollLeft = 30;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	greatGrandParent.scrollTop = 40;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	greatGrandParent.scrollLeft = 40;
 
 	// lifting the top left corner
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(child, {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientX: greatGrandParent.getBoundingClientRect().left,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientY: greatGrandParent.getBoundingClientRect().top,
 	});
 
@@ -723,29 +841,41 @@ it('should ignore scroll containers that have `canScroll: () => false` [case: in
 	// scroll the parent until it cannot scroll any more
 
 	const parentBefore = {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollTop: parent.scrollTop,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollLeft: parent.scrollLeft,
 	};
 	const grandParentBefore = {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollTop: grandParent.scrollTop,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollLeft: grandParent.scrollLeft,
 	};
 	const greatGrandParentBefore = {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollTop: greatGrandParent.scrollTop,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollLeft: greatGrandParent.scrollLeft,
 	};
 	advanceTimersToNextFrame();
 	stepScrollBy();
 	const parentAfter = {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollTop: parent.scrollTop,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollLeft: parent.scrollLeft,
 	};
 	const grandParentAfter = {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollTop: grandParent.scrollTop,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollLeft: grandParent.scrollLeft,
 	};
 	const greatGrandParentAfter = {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollTop: greatGrandParent.scrollTop,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		scrollLeft: greatGrandParent.scrollLeft,
 	};
 

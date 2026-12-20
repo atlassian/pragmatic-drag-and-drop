@@ -65,18 +65,22 @@ it('should scroll the window if it is scrollable', () => {
 	});
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
 		autoScrollWindowForElements(),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		bind(window, {
 			type: 'scroll',
@@ -92,6 +96,7 @@ it('should scroll the window if it is scrollable', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element, {
 		clientX: document.documentElement.clientLeft + document.documentElement.clientWidth / 2,
 		clientY: document.documentElement.clientLeft + document.documentElement.clientHeight,
@@ -150,17 +155,21 @@ it('should only scroll the window once, even if there are other registrations', 
 	const unregister2 = autoScrollWindowForElements();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		bind(window, {
 			type: 'scroll',
@@ -176,6 +185,7 @@ it('should only scroll the window once, even if there are other registrations', 
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element, {
 		clientX: document.documentElement.clientLeft + document.documentElement.clientWidth / 2,
 		clientY: document.documentElement.clientLeft + document.documentElement.clientHeight,
@@ -241,8 +251,10 @@ it('should only scroll the window if there are any registrations that have canSc
 	});
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
@@ -266,10 +278,12 @@ it('should only scroll the window if there are any registrations that have canSc
 			},
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		bind(window, {
 			type: 'scroll',
@@ -285,6 +299,7 @@ it('should only scroll the window if there are any registrations that have canSc
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element, {
 		clientX: document.documentElement.clientLeft + document.documentElement.clientWidth / 2,
 		clientY: document.documentElement.clientLeft + document.documentElement.clientHeight,
@@ -334,17 +349,21 @@ it('should not scroll the window if there are no active registrations', () => {
 	let unregisterAutoScrolling = autoScrollWindowForElements();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		bind(window, {
 			type: 'scroll',
@@ -360,6 +379,7 @@ it('should not scroll the window if there are no active registrations', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element, {
 		clientX: document.documentElement.clientLeft + document.documentElement.clientWidth / 2,
 		clientY: document.documentElement.clientLeft + document.documentElement.clientHeight,
@@ -418,8 +438,10 @@ it('should not scroll the window if no registrations are allowing scrolling', ()
 	let allowScrolling: boolean = true;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
@@ -435,10 +457,12 @@ it('should not scroll the window if no registrations are allowing scrolling', ()
 		}),
 
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		bind(window, {
 			type: 'scroll',
@@ -454,6 +478,7 @@ it('should not scroll the window if no registrations are allowing scrolling', ()
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element, {
 		clientX: document.documentElement.clientLeft + document.documentElement.clientWidth / 2,
 		clientY: document.documentElement.clientLeft + document.documentElement.clientHeight,
@@ -517,17 +542,21 @@ it('should scroll the window once, even if there are multiple registrations', ()
 		autoScrollWindowForElements(),
 		autoScrollWindowForElements(),
 
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		bind(window, {
 			type: 'scroll',
@@ -543,6 +572,7 @@ it('should scroll the window once, even if there are multiple registrations', ()
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element, {
 		clientX: document.documentElement.clientLeft + document.documentElement.clientWidth / 2,
 		clientY: document.documentElement.clientTop + document.documentElement.clientHeight,

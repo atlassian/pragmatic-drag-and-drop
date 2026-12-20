@@ -308,12 +308,16 @@ export function setupNestedScrollContainers(bubbleOrdered: BasicElementArgs[]): 
 		const parent = bubbleOrdered[i + 1];
 
 		invariant(
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			current.height >= parent.height,
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			`validation error: a child's height (${current.height}) was bigger than it's parent (${current.height})`,
 		);
 
 		invariant(
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			current.width >= parent.width,
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			`validation error: a child's width (${current.width}) was bigger than it's parent (${current.width})`,
 		);
 	}
@@ -333,30 +337,40 @@ export function setupNestedScrollContainers(bubbleOrdered: BasicElementArgs[]): 
 
 		// Establish parent relationship
 		if (parent) {
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			parent.element.appendChild(item.element);
 		}
 
 		// helpful for logging
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		item.element.id = item.args.id ?? `element-index-${i}-in-${items.length - 1}`;
 
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		Object.assign(item.element.style, {
 			// enabling scrolling in both directions if not the inner most
 			overflowX: isInnerMost ? undefined : 'auto',
 			overflowY: isInnerMost ? undefined : 'auto',
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			height: `${item.args.height}px`,
+			// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			width: `${item.args.width}px`,
 		});
 
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		item.element.getBoundingClientRect = () => {
 			// for simplicity, all elements are currently drawn from 0,0
 			const start: Position = {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				x: item.args.x ?? 0,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				y: item.args.y ?? 0,
 			};
 			const box = DOMRect.fromRect({
 				x: start.x,
 				y: start.y,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				width: item.args.width,
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				height: item.args.height,
 			});
 
@@ -392,12 +406,15 @@ export function setupNestedScrollContainers(bubbleOrdered: BasicElementArgs[]): 
 		// TODO: could find the maximum height of any child
 		const child: Item | undefined = items[i - 1];
 
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		Object.defineProperties(item.element, {
 			scrollHeight: {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				value: child ? child.args.height : item.args.height,
 				writable: false,
 			},
 			scrollWidth: {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				value: child ? child.args.width : item.args.width,
 				writable: false,
 			},
@@ -405,12 +422,15 @@ export function setupNestedScrollContainers(bubbleOrdered: BasicElementArgs[]): 
 
 		// Note: these only measure paddingBox, but we are
 		// not currently using borders so we are all good
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		Object.defineProperties(item.element, {
 			clientHeight: {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				value: item.args.height,
 				writable: false,
 			},
 			clientWidth: {
+				// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				value: item.args.width,
 				writable: false,
 			},
@@ -429,7 +449,9 @@ export function setupBasicScrollContainer({
 } = {}): { parentScrollContainer: HTMLElement; child: HTMLElement } {
 	const elements = setupNestedScrollContainers([child, scrollContainer]);
 	return {
+		// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		child: elements[0],
+		// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		parentScrollContainer: elements[1],
 	};
 }

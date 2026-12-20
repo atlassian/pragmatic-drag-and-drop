@@ -8,17 +8,21 @@ afterEach(reset);
 
 test('[A(sticky)] -> [] = [A]', () => {
 	const [draggableEl, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -28,6 +32,7 @@ test('[A(sticky)] -> [] = [A]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'a:start']);
 	ordered.length = 0;
@@ -42,18 +47,23 @@ test('[A(sticky)] -> [] = [A]', () => {
 
 test('[B(sticky), A(sticky)] -> [] = [B, A]', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -62,6 +72,7 @@ test('[B(sticky), A(sticky)] -> [] = [B, A]', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('b:start'),
@@ -71,6 +82,7 @@ test('[B(sticky), A(sticky)] -> [] = [B, A]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
@@ -84,19 +96,25 @@ test('[B(sticky), A(sticky)] -> [] = [B, A]', () => {
 
 test('[C, B(sticky), A(sticky)] -> [] = [B, A]', () => {
 	const [draggableEl, C, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	C.id = 'C';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -105,6 +123,7 @@ test('[C, B(sticky), A(sticky)] -> [] = [B, A]', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('b:start'),
@@ -113,6 +132,7 @@ test('[C, B(sticky), A(sticky)] -> [] = [B, A]', () => {
 			onDragEnter: () => ordered.push('b:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: C,
 			getIsSticky: () => false,
 			onDragStart: () => ordered.push('c:start'),
@@ -122,6 +142,7 @@ test('[C, B(sticky), A(sticky)] -> [] = [B, A]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'c:start', 'b:start', 'a:start']);
 	ordered.length = 0;
@@ -146,13 +167,16 @@ test('[A(sticky)] -> [B] = [B]', () => {
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A, B),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -161,6 +185,7 @@ test('[A(sticky)] -> [B] = [B]', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			onDragStart: () => ordered.push('b:start'),
 			onDropTargetChange: () => ordered.push('b:update'),
@@ -169,10 +194,12 @@ test('[A(sticky)] -> [B] = [B]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'a:start']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(B);
 
 	expect(ordered).toEqual(['draggable:update', 'a:update', 'a:leave', 'b:update', 'b:enter']);
@@ -182,18 +209,23 @@ test('[A(sticky)] -> [B] = [B]', () => {
 
 test('[B(sticky), A] -> [A] = [B, A]', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => ordered.push('a:start'),
 			onDropTargetChange: () => ordered.push('a:update'),
@@ -201,6 +233,7 @@ test('[B(sticky), A] -> [A] = [B, A]', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('b:start'),
@@ -210,10 +243,12 @@ test('[B(sticky), A] -> [A] = [B, A]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual([]);
@@ -223,18 +258,23 @@ test('[B(sticky), A] -> [A] = [B, A]', () => {
 
 test('[B, A(sticky)] -> [A] = [A]', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -243,6 +283,7 @@ test('[B, A(sticky)] -> [A] = [A]', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			onDragStart: () => ordered.push('b:start'),
 			onDropTargetChange: () => ordered.push('b:update'),
@@ -251,10 +292,12 @@ test('[B, A(sticky)] -> [A] = [A]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['draggable:update', 'b:update', 'b:leave', 'a:update']);
@@ -265,19 +308,25 @@ test('[B, A(sticky)] -> [A] = [A]', () => {
 test('[B(sticky), A] -> [X] = [X]', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
 	const [X] = getElements('div');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	X.id = 'X';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A, X),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -286,6 +335,7 @@ test('[B(sticky), A] -> [X] = [X]', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('b:start'),
@@ -294,6 +344,7 @@ test('[B(sticky), A] -> [X] = [X]', () => {
 			onDragEnter: () => ordered.push('b:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: X,
 			getIsSticky: () => false,
 			onDragStart: () => ordered.push('x:start'),
@@ -303,10 +354,12 @@ test('[B(sticky), A] -> [X] = [X]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(X);
 
 	expect(ordered).toEqual([
@@ -324,18 +377,23 @@ test('[B(sticky), A] -> [X] = [X]', () => {
 
 test('[B(sticky), A] -> [] = []', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => ordered.push('a:start'),
 			onDropTargetChange: () => ordered.push('a:update'),
@@ -343,6 +401,7 @@ test('[B(sticky), A] -> [] = []', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('b:start'),
@@ -352,6 +411,7 @@ test('[B(sticky), A] -> [] = []', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
@@ -365,19 +425,24 @@ test('[B(sticky), A] -> [] = []', () => {
 
 test('[B(sticky), A(sticky)] -> [X] = [X]', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const [X] = getElements('div');
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A, X),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => ordered.push('a:start'),
 			onDropTargetChange: () => ordered.push('a:update'),
@@ -385,6 +450,7 @@ test('[B(sticky), A(sticky)] -> [X] = [X]', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('b:start'),
@@ -393,6 +459,7 @@ test('[B(sticky), A(sticky)] -> [X] = [X]', () => {
 			onDragEnter: () => ordered.push('b:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: X,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('x:start'),
@@ -402,10 +469,12 @@ test('[B(sticky), A(sticky)] -> [X] = [X]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(X);
 
 	expect(ordered).toEqual([
@@ -427,13 +496,16 @@ it('A(sticky) -> [] (+ A not sticky) => []', () => {
 	let isASticky: boolean = true;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => isASticky,
 			onDragStart: () => ordered.push('a:start'),
@@ -443,6 +515,7 @@ it('A(sticky) -> [] (+ A not sticky) => []', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'a:start']);
 	ordered.length = 0;
@@ -457,19 +530,24 @@ it('A(sticky) -> [] (+ A not sticky) => []', () => {
 
 it('[B(sticky), A(sticky)] -> [] (+ B not sticky) => [A]', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 	let isBSticky: boolean = true;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -478,6 +556,7 @@ it('[B(sticky), A(sticky)] -> [] (+ B not sticky) => [A]', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => isBSticky,
 			onDragStart: () => ordered.push('b:start'),
@@ -487,6 +566,7 @@ it('[B(sticky), A(sticky)] -> [] (+ B not sticky) => [A]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
@@ -503,19 +583,24 @@ it('[B(sticky), A(sticky)] -> [] (+ B not sticky) => [A]', () => {
 
 it('[B(sticky), A(sticky)] -> [] (+ A not sticky) => []', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 	let isASticky: boolean = true;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => isASticky,
 			onDragStart: () => ordered.push('a:start'),
@@ -524,6 +609,7 @@ it('[B(sticky), A(sticky)] -> [] (+ A not sticky) => []', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('b:start'),
@@ -533,6 +619,7 @@ it('[B(sticky), A(sticky)] -> [] (+ A not sticky) => []', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
@@ -553,13 +640,16 @@ it('A(sticky) -> [] (+ A cannot drop) => []', () => {
 	let canDropOnA: boolean = true;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			canDrop: () => canDropOnA,
 			getIsSticky: () => true,
@@ -570,6 +660,7 @@ it('A(sticky) -> [] (+ A cannot drop) => []', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'a:start']);
 	ordered.length = 0;
@@ -584,19 +675,24 @@ it('A(sticky) -> [] (+ A cannot drop) => []', () => {
 
 it('[B(sticky), A(sticky)] -> [] (+ B cannot drop) => [A]', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 	let canDropOnB: boolean = true;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -605,6 +701,7 @@ it('[B(sticky), A(sticky)] -> [] (+ B cannot drop) => [A]', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			canDrop: () => canDropOnB,
@@ -615,6 +712,7 @@ it('[B(sticky), A(sticky)] -> [] (+ B cannot drop) => [A]', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
@@ -631,19 +729,24 @@ it('[B(sticky), A(sticky)] -> [] (+ B cannot drop) => [A]', () => {
 
 it('[B(sticky), A(sticky)] -> [] (+ A cannot drop) => []', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 	let canDropOnA: boolean = true;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			canDrop: () => canDropOnA,
@@ -653,6 +756,7 @@ it('[B(sticky), A(sticky)] -> [] (+ A cannot drop) => []', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('b:start'),
@@ -662,6 +766,7 @@ it('[B(sticky), A(sticky)] -> [] (+ A cannot drop) => []', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
@@ -681,14 +786,17 @@ it('A(sticky) -> [] (+ A unmounted) => []', () => {
 	const ordered: string[] = [];
 
 	const cleanupA = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 	);
 	const cleanupDropTarget = dropTargetForElements({
+		// @ts-expect-error - TS2322 - Value may be undefined.
 		element: A,
 		getIsSticky: () => true,
 		onDragStart: () => ordered.push('a:start'),
@@ -697,6 +805,7 @@ it('A(sticky) -> [] (+ A unmounted) => []', () => {
 		onDragEnter: () => ordered.push('a:enter'),
 	});
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'a:start']);
 	ordered.length = 0;
@@ -715,18 +824,23 @@ it('A(sticky) -> [] (+ A unmounted) => []', () => {
 
 it('[B(sticky), A(sticky)] -> [] (+ B unmounted) => [A]', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -736,6 +850,7 @@ it('[B(sticky), A(sticky)] -> [] (+ B unmounted) => [A]', () => {
 		}),
 	);
 	const cleanupBDropTarget = dropTargetForElements({
+		// @ts-expect-error - TS2322 - Value may be undefined.
 		element: B,
 		getIsSticky: () => true,
 		onDragStart: () => ordered.push('b:start'),
@@ -744,6 +859,7 @@ it('[B(sticky), A(sticky)] -> [] (+ B unmounted) => [A]', () => {
 		onDragEnter: () => ordered.push('b:enter'),
 	});
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
@@ -760,18 +876,23 @@ it('[B(sticky), A(sticky)] -> [] (+ B unmounted) => [A]', () => {
 
 it('[B(sticky), A(sticky)] -> [] (+ A unmounted) => []', () => {
 	const [draggableEl, B, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	B.id = 'B';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('b:start'),
@@ -781,6 +902,7 @@ it('[B(sticky), A(sticky)] -> [] (+ A unmounted) => []', () => {
 		}),
 	);
 	const cleanupDropTargetA = dropTargetForElements({
+		// @ts-expect-error - TS2322 - Value may be undefined.
 		element: A,
 		getIsSticky: () => true,
 		onDragStart: () => ordered.push('a:start'),
@@ -789,6 +911,7 @@ it('[B(sticky), A(sticky)] -> [] (+ A unmounted) => []', () => {
 		onDragEnter: () => ordered.push('a:enter'),
 	});
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'b:start', 'a:start']);
 	ordered.length = 0;
@@ -809,13 +932,16 @@ it('should not recalculate the latest data for sticky records', () => {
 	let count: number = 0;
 
 	const cleanupA = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: () => ordered.push('a:start'),
@@ -829,6 +955,7 @@ it('should not recalculate the latest data for sticky records', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 
 	expect(ordered).toEqual(['getData(0)', 'draggable:start', 'a:start']);
@@ -844,17 +971,21 @@ it('should not recalculate the latest data for sticky records', () => {
 
 it('should ensure drop target record has `isActiveDueToStickiness` set correctly', () => {
 	const [draggableEl, A] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.id = 'A';
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: () => true,
 			onDragStart: (args) =>
@@ -867,6 +998,7 @@ it('should ensure drop target record has `isActiveDueToStickiness` set correctly
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'a:start[isActiveDueToStickiness=false]']);
 	ordered.length = 0;
@@ -886,11 +1018,13 @@ it('should ensure drop target record has `isActiveDueToStickiness` set correctly
 	ordered.length = 0;
 
 	// re-entering A
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 	// no 'enter' events fired - already in A before due to stickiness
 	expect(ordered).toEqual([]);
 
 	// A drag inside of A
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragOver(A);
 	// @ts-ignore
 	requestAnimationFrame.step();
@@ -906,14 +1040,18 @@ it('should collect stickiness when needed', () => {
 	const getIsASticky = jest.fn(() => true);
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(B),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDropTargetChange: () => ordered.push('draggable:update'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			getIsSticky: getIsASticky,
 			onDragStart: () => ordered.push('a:start'),
@@ -923,6 +1061,7 @@ it('should collect stickiness when needed', () => {
 			onDragEnter: () => ordered.push('a:enter'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: B,
 			onDragStart: () => ordered.push('b:start'),
 			onDropTargetChange: () => ordered.push('b:update'),
@@ -932,6 +1071,7 @@ it('should collect stickiness when needed', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(draggableEl);
 	expect(ordered).toEqual(['draggable:start', 'a:start']);
 	// no need to check stickiness
@@ -940,6 +1080,7 @@ it('should collect stickiness when needed', () => {
 
 	// continuing to drag over A
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragOver(A);
 	// @ts-expect-error
 	requestAnimationFrame.step();
@@ -972,6 +1113,7 @@ it('should collect stickiness when needed', () => {
 
 	// Moving over B
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragOver(B);
 	// already over
 	expect(ordered).toEqual(['draggable:update', 'a:update', 'a:leave', 'b:update', 'b:enter']);

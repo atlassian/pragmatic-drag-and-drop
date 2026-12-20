@@ -652,16 +652,20 @@ it('should dampen the acceleration of auto scrolling [entering into a new drop t
 		width: 100,
 		height: 100,
 	});
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	original.getBoundingClientRect = () => originalRect;
 
 	const ordered: string[] = [];
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	let unsetElementFromPoint = setElementFromPoint(original);
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(original),
 		appendToBody(parentScrollContainer),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: original,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
@@ -691,6 +695,7 @@ it('should dampen the acceleration of auto scrolling [entering into a new drop t
 	parentScrollContainer.scrollTop = initialScrollTop;
 
 	// lifting in center of original
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(original, {
 		clientX: originalRect.left + originalRect.width / 2,
 		clientY: originalRect.top + originalRect.height / 2,
@@ -1168,14 +1173,18 @@ it('should not reset time dampening if window scrolling is re-registered (in the
 	});
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDragEnter: () => ordered.push('dropTarget:enter'),
@@ -1199,6 +1208,7 @@ it('should not reset time dampening if window scrolling is re-registered (in the
 	const initialScrollTop = document.documentElement.scrollTop;
 	let unbindAutoScrolling = autoScrollWindowForElements();
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element, {
 		clientX: document.documentElement.clientLeft + document.documentElement.clientWidth / 2,
 		clientY: document.documentElement.clientLeft + document.documentElement.clientHeight,
@@ -1479,14 +1489,18 @@ it('should reset time dampening if a window scrolling is re-registered in a futu
 	});
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDragEnter: () => ordered.push('dropTarget:enter'),
@@ -1510,6 +1524,7 @@ it('should reset time dampening if a window scrolling is re-registered in a futu
 	const initialScrollTop = document.documentElement.scrollTop;
 	let unbindAutoScrolling = autoScrollWindowForElements();
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element, {
 		clientX: document.documentElement.clientLeft + document.documentElement.clientWidth / 2,
 		clientY: document.documentElement.clientLeft + document.documentElement.clientHeight,
@@ -1591,14 +1606,18 @@ it('should reset time dampening if a window scrolling is re-enabled in a future 
 	});
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDragEnter: () => ordered.push('dropTarget:enter'),
@@ -1624,6 +1643,7 @@ it('should reset time dampening if a window scrolling is re-enabled in a future 
 
 	const initialScrollTop = document.documentElement.scrollTop;
 
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element, {
 		clientX: document.documentElement.clientLeft + document.documentElement.clientWidth / 2,
 		clientY: document.documentElement.clientLeft + document.documentElement.clientHeight,
@@ -1974,13 +1994,16 @@ it('should apply time dampening for window scrolling', () => {
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('draggable:start'),
 			onDrop: () => ordered.push('draggable:drop'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: element,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDragEnter: () => ordered.push('dropTarget:enter'),
@@ -1988,6 +2011,7 @@ it('should apply time dampening for window scrolling', () => {
 			onDrop: () => ordered.push('dropTarget:drop'),
 		}),
 		autoScrollWindowForElements(),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(element),
 		bind(window, {
 			type: 'scroll',
@@ -2016,6 +2040,7 @@ it('should apply time dampening for window scrolling', () => {
 	expect(initialScrollLeft).toBe(0);
 
 	// starting a drag
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(element);
 
 	expect(ordered).toEqual(['draggable:start', 'dropTarget:start']);

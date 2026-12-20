@@ -16,8 +16,10 @@ test(`scenario: dragging no media`, () => {
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 		}),
 		monitorForExternal({
@@ -42,8 +44,10 @@ for (const type of assortedNativeMediaTypes) {
 			const ordered: string[] = [];
 
 			const cleanup = combine(
+				// @ts-expect-error - TS2345 - Value may be undefined.
 				appendToBody(A),
 				dropTargetForExternal({
+					// @ts-expect-error - TS2322 - Value may be undefined.
 					element: A,
 				}),
 				monitorForExternal({
@@ -71,8 +75,10 @@ for (const type of assortedNativeMediaTypes) {
 			const types: string[] = [];
 			const ordered: string[] = [];
 			const cleanup = combine(
+				// @ts-expect-error - TS2345 - Value may be undefined.
 				appendToBody(A),
 				dropTargetForExternal({
+					// @ts-expect-error - TS2322 - Value may be undefined.
 					element: A,
 				}),
 				monitorForExternal({
@@ -103,8 +109,10 @@ test('scenario: multiple media types', () => {
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 		}),
 		monitorForExternal({
@@ -132,8 +140,10 @@ test('there should be no initial drop targets', () => {
 	const [A] = getBubbleOrderedTree();
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 		}),

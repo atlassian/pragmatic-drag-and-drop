@@ -13,8 +13,10 @@ it('should not treat two monitors as equal that share the same arguments', () =>
 		onGenerateDragPreview: () => ordered.push('monitor:preview'),
 	};
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
@@ -22,6 +24,7 @@ it('should not treat two monitors as equal that share the same arguments', () =>
 		monitorForElements(args),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(A);
 
 	expect(ordered).toEqual(['draggable:preview', 'monitor:preview', 'monitor:preview']);

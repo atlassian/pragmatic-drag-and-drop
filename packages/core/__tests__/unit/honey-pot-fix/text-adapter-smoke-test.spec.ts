@@ -15,11 +15,14 @@ afterEach(reset);
 
 it('should work between multiple drag operations (success)', () => {
 	const [child, parent] = getBubbleOrderedTree('div');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	child.textContent = 'Hello world';
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(parent),
 		dropTargetForTextSelection({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: parent,
 			onDragStart: () => ordered.push('dropTarget:start'),
 			onDragEnter: () => ordered.push('dropTarget:enter'),
@@ -33,15 +36,19 @@ it('should work between multiple drag operations (success)', () => {
 			x: i + 3,
 			y: i + 4,
 		};
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		firePointer.down(child, { clientX: i + 1, clientY: i + 2 });
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		firePointer.move(child, { clientX: move.x, clientY: move.y });
 
+		// @ts-expect-error - TS2322 - Value may be undefined.
 		nativeDrag.startTextSelectionDrag({ element: child });
 
 		expect(findHoneyPot()).toBeTruthy();
 		expect(ordered).toEqual(['dropTarget:start']);
 		ordered.length = 0;
 
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		fireEvent.drop(parent);
 
 		expect(ordered).toEqual(['dropTarget:drop']);

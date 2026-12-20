@@ -1,5 +1,13 @@
 # @atlaskit/pragmatic-drag-and-drop-react-beautiful-dnd-migration
 
+## 3.5.2
+
+### Patch Changes
+
+- [`0c73d39e9b2b2`](https://bitbucket.org/atlassian/atlassian-frontend-monorepo/commits/0c73d39e9b2b2) -
+  Enable noUncheckedIndexedAccess in 125 Platform workspaces.
+- Updated dependencies
+
 ## 3.5.1
 
 ### Patch Changes

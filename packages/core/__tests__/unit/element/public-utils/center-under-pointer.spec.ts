@@ -33,8 +33,10 @@ it('should position the center of the drag preview user the users pointer', asyn
 		};
 	}
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview({ nativeSetDragImage }) {
 				ordered.push('preview');
@@ -53,6 +55,7 @@ it('should position the center of the drag preview user the users pointer', asyn
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(A);
 
 	expect(ordered).toEqual(['preview']);

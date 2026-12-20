@@ -1,5 +1,12 @@
 # @atlaskit/pragmatic-drag-and-drop-auto-scroll
 
+## 3.2.3
+
+### Patch Changes
+
+- [`0c73d39e9b2b2`](https://bitbucket.org/atlassian/atlassian-frontend-monorepo/commits/0c73d39e9b2b2) -
+  Enable noUncheckedIndexedAccess in 125 Platform workspaces.
+
 ## 3.2.2
 
 ### Patch Changes

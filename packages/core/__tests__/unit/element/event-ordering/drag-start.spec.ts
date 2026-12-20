@@ -15,19 +15,23 @@ test('should notify the source draggable, drop targets in bubble order, then mon
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(parent),
 		monitorForElements({
 			onDragStart: () => ordered.push('monitor1'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: parent,
 			onDragStart: () => ordered.push('parent:start'),
 		}),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: draggableEl,
 			onDragStart: () => ordered.push('draggable'),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: child,
 			onDragStart: () => ordered.push('child:start'),
 		}),
@@ -36,6 +40,7 @@ test('should notify the source draggable, drop targets in bubble order, then mon
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragStart(draggableEl);
 
 	// dragStart fires after an animation frame

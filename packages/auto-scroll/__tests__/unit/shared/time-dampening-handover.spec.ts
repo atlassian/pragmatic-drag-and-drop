@@ -185,6 +185,7 @@ it('should dampen the acceleration of auto scrolling [new drag] - up', () => {
 	next.forEach((action) => {
 		const before = parentScrollContainer.scrollTop;
 		// okay, let's leave the drop target
+		// @ts-expect-error - TS2722 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		action();
 		// The next frame will be scrolled by the over flow auto scroller
 		advanceTimersToNextFrame();

@@ -7,11 +7,14 @@ afterEach(reset);
 
 test('a text selection drag should not trigger the element adapter', () => {
 	const [element] = getBubbleOrderedTree();
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	element.textContent = 'Hello world';
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(element),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element,
 			onGenerateDragPreview: () => ordered.push('draggable:preview'),
 		}),
@@ -23,6 +26,7 @@ test('a text selection drag should not trigger the element adapter', () => {
 		}),
 	);
 
+	// @ts-expect-error - TS2322 - Value may be undefined.
 	nativeDrag.startTextSelectionDrag({ element });
 
 	expect(ordered).toEqual(['text-monitor:preview']);

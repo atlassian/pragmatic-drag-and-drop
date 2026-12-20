@@ -133,6 +133,7 @@ cases.forEach(({ id, control }) => {
 		clearRenderMocks();
 
 		// start a drag
+		// @ts-expect-error - TS2322 - Type 'HTMLElement | undefined' is not assignable to type 'HTMLElement'.
 		const handle: HTMLElement = getAllByTestId('drag-handle')[0];
 		setElementFromPoint(handle);
 		simpleLift(control, handle);
@@ -168,6 +169,7 @@ cases.forEach(({ id, control }) => {
 		} else if (control === mouse) {
 			extractClosestEdge.mockReturnValue('bottom');
 			act(() => {
+				// @ts-expect-error - TS2345 - Argument of type 'HTMLElement | undefined' is not assignable to parameter of type 'Document | Element | Node | Window'.
 				fireEvent.dragOver(getAllByTestId('drag-handle')[1]);
 				/**
 				 * Stepping an animation frame to trigger the update from pdnd core.

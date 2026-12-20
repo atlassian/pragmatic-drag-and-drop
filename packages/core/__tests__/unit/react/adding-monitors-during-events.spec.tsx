@@ -14,6 +14,7 @@ afterEach(reset);
 
 test('no double calls for created in effects', () => {
 	const [container] = getElements('div');
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	const cleanup = appendToBody(container);
 	const ordered: string[] = [];
 
@@ -62,6 +63,7 @@ test('no double calls for created in effects', () => {
 		return <div ref={ref}>Drag me</div>;
 	}
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	const root = createRoot(container);
 	act(() => {
 		root.render(<App />);
@@ -71,6 +73,7 @@ test('no double calls for created in effects', () => {
 	expect(ordered).toEqual(['render:isDragging=false', 'effect:isDragging=false']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	const draggableElement = container.querySelector('[draggable="true"]');
 	if (!(draggableElement instanceof HTMLElement)) {
 		throw new Error('unable to find draggable element');
@@ -98,6 +101,7 @@ test('no double calls for created in effects', () => {
 
 test('no double calls for created in flushed effects', () => {
 	const [container] = getElements('div');
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	const cleanup = appendToBody(container);
 	const ordered: string[] = [];
 
@@ -147,6 +151,7 @@ test('no double calls for created in flushed effects', () => {
 		return <div ref={ref}>Drag me</div>;
 	}
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	const root = createRoot(container);
 	act(() => {
 		root.render(<App />);
@@ -156,6 +161,7 @@ test('no double calls for created in flushed effects', () => {
 	expect(ordered).toEqual(['render:isDragging=false', 'effect:isDragging=false']);
 	ordered.length = 0;
 
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	const draggableElement = container.querySelector('[draggable="true"]');
 	if (!(draggableElement instanceof HTMLElement)) {
 		throw new Error('unable to find draggable element');

@@ -434,6 +434,7 @@ describe('provided placeholder element', () => {
 		);
 
 		expect(callsForColumnA).toHaveLength(1);
+		// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 		expect(callsForColumnA[0][0]).not.toHaveProperty('placeholder', null);
 
 		mouse.cancel(handle);
@@ -458,6 +459,7 @@ describe('provided placeholder element', () => {
 		);
 
 		expect(callsForColumnA).toHaveLength(1);
+		// @ts-expect-error - TS2532 - Object is possibly 'undefined'.
 		expect(callsForColumnA[0][0]).toHaveProperty('placeholder', null);
 
 		mouse.cancel(handle);

@@ -10,8 +10,10 @@ it('should allow the ability to add multiple urls to a drag', () => {
 	const ordered: string[] = [];
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onGenerateDragPreview: () => ordered.push('preview'),
 			getInitialDataForExternal: () => ({
@@ -25,6 +27,7 @@ it('should allow the ability to add multiple urls to a drag', () => {
 
 	const event = new DragEvent('dragstart', { bubbles: true });
 
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	A.dispatchEvent(event);
 
 	expect(ordered).toEqual(['preview']);

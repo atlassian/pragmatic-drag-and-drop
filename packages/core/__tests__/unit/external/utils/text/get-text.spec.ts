@@ -15,8 +15,10 @@ test('when dragging no text, getText() should return null', () => {
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -47,6 +49,7 @@ test('when dragging no text, getText() should return null', () => {
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);
@@ -70,8 +73,10 @@ test('when dragging text, getText() should return the text', () => {
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -101,6 +106,7 @@ test('when dragging text, getText() should return the text', () => {
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);
@@ -124,8 +130,10 @@ test('when dragging multiple types of native data (including text), getText() sh
 	const ordered: string[] = [];
 	const payloads: ExternalEventBasePayload[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		dropTargetForExternal({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragEnter: () => ordered.push('A:enter'),
 			onDrop: () => ordered.push('A:drop'),
@@ -159,6 +167,7 @@ test('when dragging multiple types of native data (including text), getText() sh
 	ordered.length = 0;
 	payloads.length = 0;
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	fireEvent.dragEnter(A);
 
 	expect(ordered).toEqual(['A:enter']);

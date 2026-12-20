@@ -6,9 +6,11 @@ afterEach(reset);
 
 it('should not end an text selection drag when dragging out of the window', () => {
 	const [paragraph] = getElements('p');
+	// @ts-expect-error - TS18048 - Value may be undefined.
 	paragraph.textContent = 'Hello world';
 	const ordered: string[] = [];
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(paragraph),
 		monitorForTextSelection({
 			onDragStart() {
@@ -22,6 +24,7 @@ it('should not end an text selection drag when dragging out of the window', () =
 
 	// First enter event is into A
 	nativeDrag.startTextSelectionDrag({
+		// @ts-expect-error - TS2322 - Value may be undefined.
 		element: paragraph,
 	});
 

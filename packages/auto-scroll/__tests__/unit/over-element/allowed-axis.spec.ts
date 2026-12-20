@@ -169,66 +169,89 @@ it('should scroll on available parent axis if child axis are not allowed', () =>
 	let grandParentAxisScroll: AxisScroll;
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		appendToBody(grandParent),
 		draggable({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => events.push({ type: 'draggable:start' }),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: child,
 			onDragStart: () => events.push({ type: 'dropTarget:start' }),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			onDragStart: () => events.push({ type: 'parent:start' }),
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			onDragStart: () => events.push({ type: 'grandParent:start' }),
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: parent,
 			getAllowedAxis: () => parentAllowedAxis,
 		}),
 		autoScrollForElements({
+			// @ts-expect-error - TS2322 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 			element: grandParent,
 			getAllowedAxis: () => grandParentAllowedAxis,
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		setElementFromPoint(child),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		bind(parent, {
 			type: 'scroll',
 			listener: (event) => {
 				events.push({
 					type: 'parent:scroll',
+					// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 					...hasAxisScrolled(parent, parentAxisScroll),
 				});
+				// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				parentAxisScroll = getAxisScroll(parent);
 			},
 		}),
+		// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		bind(grandParent, {
 			type: 'scroll',
 			listener: (event) => {
 				events.push({
 					type: 'grandParent:scroll',
+					// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 					...hasAxisScrolled(grandParent, grandParentAxisScroll),
 				});
+				// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 				grandParentAxisScroll = getAxisScroll(grandParent);
 			},
 		}),
 	);
 
 	// Set some initial scroll on the scroll containers
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollTop = 60;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parent.scrollLeft = 60;
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	parentAxisScroll = getAxisScroll(parent);
 
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollTop = 120;
+	// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParent.scrollLeft = 120;
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	grandParentAxisScroll = getAxisScroll(grandParent);
 
 	// Lifting the shared top left corner
+	// @ts-expect-error - TS2345 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 	userEvent.lift(child, {
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientX: grandParent.getBoundingClientRect().left,
+		// @ts-expect-error - TS18048 - Checked indexed access can be undefined under noUncheckedIndexedAccess.
 		clientY: grandParent.getBoundingClientRect().top,
 	});
 

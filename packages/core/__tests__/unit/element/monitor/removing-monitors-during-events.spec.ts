@@ -13,8 +13,10 @@ it('should not call a monitor that is removed during an event (draggable removin
 	const [A] = getElements('div');
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => {
 				ordered.push('draggable:start');
@@ -29,6 +31,7 @@ it('should not call a monitor that is removed during an event (draggable removin
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(A);
 
 	expect(ordered).toEqual(['draggable:start', 'monitor:cleanup']);
@@ -42,14 +45,17 @@ it('should not call a monitor that is removed during an event (drop target remov
 	const [A] = getElements('div');
 
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => {
 				ordered.push('draggable:start');
 			},
 		}),
 		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => {
 				ordered.push('A:start');
@@ -64,6 +70,7 @@ it('should not call a monitor that is removed during an event (drop target remov
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(A);
 
 	expect(ordered).toEqual(['draggable:start', 'A:start', 'monitor:cleanup']);
@@ -92,8 +99,10 @@ it('should not call a monitor that is removed during an event (monitor removing 
 		}),
 	);
 	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
 		appendToBody(A),
 		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
 			element: A,
 			onDragStart: () => {
 				ordered.push('draggable:start');
@@ -101,6 +110,7 @@ it('should not call a monitor that is removed during an event (monitor removing 
 		}),
 	);
 
+	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.lift(A);
 
 	expect(ordered).toEqual(['draggable:start', 'monitor1:start', 'monitor2:cleanup']);

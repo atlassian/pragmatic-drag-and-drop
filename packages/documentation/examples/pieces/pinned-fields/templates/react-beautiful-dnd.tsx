@@ -5,7 +5,6 @@ import type {
 	DraggableProps,
 	DroppableProps,
 	OnDragEndResponder,
-	// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 } from 'react-beautiful-dnd';
 
 import { reorder } from '@atlaskit/pragmatic-drag-and-drop/utils/reorder';

@@ -24,7 +24,7 @@ import Logo from './logo';
 type State = { type: 'idle' } | { type: 'preview'; container: HTMLElement } | { type: 'dragging' };
 
 const baseStyles = xcss({
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-values, @atlaskit/ui-styling-standard/no-imported-style-values
+	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-imported-style-values
 	transition: `opacity ${durations.medium}ms ${easeInOut}`,
 });
 

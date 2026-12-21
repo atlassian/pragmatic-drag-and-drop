@@ -80,7 +80,6 @@ function ErrorBoundaryInner({ children, dragController }: ErrorBoundaryProps) {
  * Cancels drags when errors occur.
  */
 // We have to use a class component to create an error boundary
-// eslint-disable-next-line @repo/internal/react/no-class-components
 export class ErrorBoundary extends React.Component<ErrorBoundaryProps> {
 	componentDidCatch(err: Error): void {
 		if (err instanceof RbdInvariant) {

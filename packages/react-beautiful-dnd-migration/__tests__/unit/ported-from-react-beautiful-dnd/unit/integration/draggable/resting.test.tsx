@@ -4,7 +4,6 @@
 import React from 'react';
 
 import { render } from '@testing-library/react';
-// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DraggableRubric } from 'react-beautiful-dnd';
 
 import App, { type Item, type RenderItem } from '../_utils/app';

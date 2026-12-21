@@ -50,12 +50,9 @@ export const log: Log =
 						return;
 					}
 
-					// eslint-disable-next-line no-console
 					console[type](...getFormattedMessage(message));
 				};
 			})();
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export const warning: (message: string) => void = log.bind(null, 'warn');
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export const error: (message: string) => void = log.bind(null, 'error');

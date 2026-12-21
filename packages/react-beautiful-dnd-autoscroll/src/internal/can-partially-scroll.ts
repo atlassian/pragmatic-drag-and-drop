@@ -18,7 +18,6 @@ const smallestSigned = apply((value: number) => {
 	return value > 0 ? 1 : -1;
 });
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export const canPartiallyScroll = ({
 	max: rawMax,
 	current,

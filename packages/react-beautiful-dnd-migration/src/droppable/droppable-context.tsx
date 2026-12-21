@@ -1,6 +1,5 @@
 import { createContext, useContext, type Provider } from 'react';
 
-// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { Direction, DroppableMode } from 'react-beautiful-dnd';
 
 import { rbdInvariant } from '../drag-drop-context/rbd-invariant';
@@ -22,7 +21,6 @@ export const DroppableContextProvider: Provider<DroppableContextProps | null> =
 /**
  * Intended for use by `<Draggable>` instances.
  */
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export function useDroppableContext(): DroppableContextProps {
 	const value = useContext(DroppableContext);
 	rbdInvariant(value, 'Missing <Droppable /> parent');

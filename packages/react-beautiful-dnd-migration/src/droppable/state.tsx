@@ -1,4 +1,3 @@
-// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DragStart, DragUpdate, DroppableId } from 'react-beautiful-dnd';
 
 import type { Action } from '../internal-types';
@@ -20,7 +19,6 @@ export const idleState: DroppableState = {
 	isDraggingOver: false,
 };
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export function reducer(state: DroppableState, action: DroppableAction): DroppableState {
 	if (action.type === 'DRAG_START') {
 		const { droppableId, start } = action.payload;

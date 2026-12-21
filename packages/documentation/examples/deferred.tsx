@@ -1,4 +1,3 @@
-/* eslint-disable import/dynamic-import-chunkname */
 /**
  * @jsxRuntime classic
  * @jsx jsx

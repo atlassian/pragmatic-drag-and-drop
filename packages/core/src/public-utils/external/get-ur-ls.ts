@@ -2,7 +2,6 @@ import { URLMediaType } from '../../util/media-types/url-media-type';
 import type { ContainsSource } from './native-types';
 import { firefoxURLType } from './url';
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export function getURLs({ source }: ContainsSource): string[] {
 	const standard: string | null = source.getStringData(URLMediaType);
 

@@ -6,7 +6,6 @@ import React, { useCallback, useMemo, useState } from 'react';
 
 // eslint-disable-next-line @atlaskit/ui-styling-standard/use-compiled -- Ignored via go/DSP-18766
 import { css, jsx } from '@emotion/react';
-// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DropResult } from 'react-beautiful-dnd';
 
 import Button from '@atlaskit/button/default/button';

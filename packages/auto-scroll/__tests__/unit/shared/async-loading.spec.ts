@@ -77,7 +77,6 @@ it('should start auto scrolling if imported after a drag has started', async () 
 	expect(ordered).toEqual([]);
 
 	// Okay, let's load in our auto scroller
-	// eslint-disable-next-line import/dynamic-import-chunkname
 	const { autoScrollForElements } = await import('../../../src/entry-point/element');
 
 	const unbindAutoScrolling = autoScrollForElements({

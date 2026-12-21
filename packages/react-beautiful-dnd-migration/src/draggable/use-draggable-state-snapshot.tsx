@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 
-// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DraggableStateSnapshot, DroppableId, MovementMode } from 'react-beautiful-dnd';
 
 export function useDraggableStateSnapshot({

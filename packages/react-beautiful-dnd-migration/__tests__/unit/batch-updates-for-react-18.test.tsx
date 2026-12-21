@@ -10,7 +10,6 @@ async function setupMocks({
 	jest.setMock('react-dom', { version, unstable_batchedUpdates });
 
 	// Chunk name doesn't make sense in a test
-	// eslint-disable-next-line import/dynamic-import-chunkname
 	const { batchUpdatesForReact16 } = await import('../../src/utils/batch-updates-for-react-16');
 	return batchUpdatesForReact16;
 }

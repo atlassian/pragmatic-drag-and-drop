@@ -23,7 +23,6 @@ export const interactiveTagNames: TagNameMap = {
 	audio: true,
 };
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export function isAnInteractiveElement(parent: Element, current: Element | null): boolean {
 	if (current == null) {
 		return false;

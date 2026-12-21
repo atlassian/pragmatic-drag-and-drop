@@ -1,6 +1,5 @@
 export type { Colors, DragDropContextProps } from '../drag-drop-context/types';
 
-// eslint-disable-next-line import/no-extraneous-dependencies
 export type {
 	Announce,
 	DragDropContext,

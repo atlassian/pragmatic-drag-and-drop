@@ -1,4 +1,4 @@
-/* eslint-disable @atlaskit/design-system/no-deprecated-imports, react/no-deprecated -- Preserve existing legacy tree example while focus-ring usage is reviewed separately. */
+/* eslint-disable @atlaskit/design-system/no-deprecated-imports -- Preserve existing legacy tree example while focus-ring usage is reviewed separately. */
 /**
  * @jsxRuntime classic
  * @jsx jsx
@@ -24,7 +24,6 @@ import Button from '@atlaskit/button/button';
 import { DropdownItem } from '@atlaskit/dropdown-menu/dropdown-item';
 import { DropdownItemGroup } from '@atlaskit/dropdown-menu/dropdown-item-group';
 import { DropdownMenu } from '@atlaskit/dropdown-menu/dropdown-menu';
-// eslint-disable-next-line @atlaskit/design-system/no-banned-imports
 import mergeRefs from '@atlaskit/ds-lib/merge-refs';
 import FocusRing from '@atlaskit/focus-ring/focus-ring';
 import ChevronDownIcon from '@atlaskit/icon/core/chevron-down';
@@ -314,9 +313,7 @@ const TreeItem: NamedExoticComponent<{
 					setCustomNativeDragPreview({
 						getOffset: pointerOutsideOfPreview({ x: '16px', y: '8px' }),
 						render: ({ container }) => {
-							// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 							ReactDOM.render(<Preview item={item} />, container);
-							// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 							return () => ReactDOM.unmountComponentAtNode(container);
 						},
 						nativeSetDragImage,
@@ -444,9 +441,7 @@ const TreeItem: NamedExoticComponent<{
 							<Icon item={item} />
 							<span css={labelStyles}>Item {item.id}</span>
 							<small css={idStyles}>
-								{/* eslint-disable-next-line @atlaskit/design-system/no-html-code */}
 								{item.isDraft ? <code>Draft</code> : null}
-								{/* eslint-disable-next-line @atlaskit/design-system/no-html-code */}
 								<code css={debugStyles}>({mode})</code>
 							</small>
 						</span>

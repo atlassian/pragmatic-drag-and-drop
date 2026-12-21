@@ -4,7 +4,6 @@ import type {
 	DragUpdate,
 	DropResult,
 	ResponderProvided,
-	// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 } from 'react-beautiful-dnd';
 
 import { warning } from '../dev-warning';
@@ -60,7 +59,6 @@ export const defaultMessage = {
 type EventName = keyof typeof defaultMessage;
 type EventData<Event extends EventName> = Parameters<(typeof defaultMessage)[Event]>[0];
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export function getDefaultMessage<Event extends EventName>(
 	event: Event,
 	data: EventData<Event>,
@@ -125,7 +123,6 @@ export function getProvided<Event extends EventName>(
 	return { provided, getMessage };
 }
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export const defaultDragHandleUsageInstructions: string = `
   Press space bar to start a drag.
   When dragging you can use the arrow keys to move the item around and escape to cancel.

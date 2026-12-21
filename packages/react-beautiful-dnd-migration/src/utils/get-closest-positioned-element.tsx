@@ -1,4 +1,3 @@
-// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DroppableMode } from 'react-beautiful-dnd';
 
 /**

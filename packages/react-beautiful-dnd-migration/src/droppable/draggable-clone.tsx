@@ -10,7 +10,6 @@ import type {
 	DroppableId,
 	MovementMode,
 	NotDraggingStyle,
-	// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 } from 'react-beautiful-dnd';
 
 import { monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';

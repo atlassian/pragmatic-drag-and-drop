@@ -13,12 +13,10 @@ export type Edge = EdgeRaw;
 // using a symbol so we can guarantee a key with a unique value
 export const uniqueKey: any = Symbol('closestEdge');
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-re-exports -- Disabled via Volt Codemod. Do not add more exports to this file.
 /**
  * @deprecated Import `attachClosestEdge` from `@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge` instead.
  */
 export { attachClosestEdge } from './attach-closest-edge';
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-re-exports -- Disabled via Volt Codemod. Do not add more exports to this file.
 /**
  * @deprecated Import `extractClosestEdge` from `@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/extract-closest-edge` instead.
  */

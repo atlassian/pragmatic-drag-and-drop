@@ -9,7 +9,6 @@ import type {
 } from '../internal-types';
 
 // Payload for the text selection being dragged
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-re-exports
 export type { TextSelectionDragPayload } from '../internal-types';
 
 export // The `onGenerateDragPreview` does not make sense to publish for text selection

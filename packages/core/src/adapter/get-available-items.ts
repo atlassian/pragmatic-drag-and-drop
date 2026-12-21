@@ -1,6 +1,5 @@
 import { isAnAvailableType } from './is-an-available-type';
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export function getAvailableItems(dataTransfer: DataTransfer): DataTransferItem[] {
 	// item.kind is 'string' | 'file'
 	// For 'string' item.type is the mimeType (eg 'text/plain')

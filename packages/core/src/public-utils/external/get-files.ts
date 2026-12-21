@@ -1,7 +1,6 @@
 import type { ContainsSource } from './native-types';
 
 /** Obtain an array of the dragged `File`s */
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export function getFiles({ source }: ContainsSource): File[] {
 	return (
 		source.items

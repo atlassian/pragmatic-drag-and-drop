@@ -68,10 +68,8 @@ it('should return the second top most item if the top item is the honey pot', ()
 	// actual test
 	expect(getElementFromPointWithoutHoneypot({ x: 2, y: 2 })).toBe(element);
 	// Enabling direct usage of `elementsFromPoint`
-	// eslint-disable-next-line no-restricted-syntax
 	expect(document.elementsFromPoint(2, 2)).toEqual(path);
 	// Enabling direct usage of `elementFromPoint`
-	// eslint-disable-next-line no-restricted-syntax
 	expect(document.elementFromPoint(2, 2)).toBe(honeyPot);
 
 	cleanup();

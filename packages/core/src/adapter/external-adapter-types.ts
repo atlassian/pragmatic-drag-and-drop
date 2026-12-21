@@ -9,7 +9,6 @@ import type {
 } from '../internal-types';
 
 // The data that is being dragged
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-re-exports
 export type { NativeMediaType, ExternalDragPayload } from '../internal-types';
 
 export /**

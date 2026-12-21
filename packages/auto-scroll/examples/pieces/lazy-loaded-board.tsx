@@ -50,7 +50,6 @@ function Column({ column }: { column: TColumn }) {
 				operation = new AbortController();
 
 				const { autoScrollForElements, autoScrollWindowForElements } =
-					// eslint-disable-next-line import/dynamic-import-chunkname
 					await import('../../src/entry-point/element');
 
 				console.log('scroller loaded');
@@ -150,7 +149,6 @@ export function Board(): React.JSX.Element {
 
 					// Note: for example simplicity we are not handling errors
 					const { autoScrollForElements, autoScrollWindowForElements } =
-						// eslint-disable-next-line import/dynamic-import-chunkname
 						await import('../../src/entry-point/element');
 
 					if (operation.signal.aborted) {
@@ -196,7 +194,6 @@ export function Board(): React.JSX.Element {
 			<Inline space="space.050">
 				<Box>Auto scrolling:</Box>
 				<Box xcss={loadingStyles[state]}>
-					{/* eslint-disable-next-line @atlaskit/design-system/no-html-code */}
 					<code>{state}</code>
 				</Box>
 			</Inline>

@@ -45,7 +45,6 @@ async function probeSkipHoneyPot({
 			// `document.elementsFromPoint` is restricted because direct usage is
 			// not honey-pot aware. This test intentionally reaches for the
 			// underlying API to mirror the PDND skip logic exactly.
-			// eslint-disable-next-line no-restricted-syntax
 			const stack = document.elementsFromPoint(x, y);
 			const top = stack[0] ?? null;
 			const second = stack[1] ?? null;

@@ -28,7 +28,6 @@ export const TreeContext: Context<TreeContextValue> = createContext<TreeContextV
 	registerTreeItem: () => {},
 });
 
-// oxlint-disable-next-line eslint/no-redeclare
 export type DependencyContext = {
 	DropIndicator: typeof DropIndicator;
 	attachInstruction: typeof attachInstruction;

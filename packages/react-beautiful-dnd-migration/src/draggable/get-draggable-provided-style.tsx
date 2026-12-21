@@ -1,4 +1,3 @@
-// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 import type { DraggingStyle, NotDraggingStyle } from 'react-beautiful-dnd';
 
 import type { DraggableDimensions } from '../hooks/use-captured-dimensions';
@@ -54,7 +53,6 @@ function getDraggingStyle({
  * Returns the styles which should be provided to the draggable via the
  * `draggableProps` API.
  */
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export function getDraggableProvidedStyle({
 	draggableDimensions,
 	draggableState,

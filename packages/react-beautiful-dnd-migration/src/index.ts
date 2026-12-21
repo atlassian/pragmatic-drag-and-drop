@@ -9,7 +9,6 @@ export { resetServerContext } from './reset-server-context';
  * Reason: The eslint rule is incorrectly reporting that `react-beautiful-dnd`
  * is required as a dependency, when only its types are being exported.
  */
-// eslint-disable-next-line import/no-extraneous-dependencies
 export type {
 	Announce,
 	Axis,

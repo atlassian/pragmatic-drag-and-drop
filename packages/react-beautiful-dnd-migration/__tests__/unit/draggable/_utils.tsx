@@ -5,7 +5,6 @@ import type {
 	DraggableProvided,
 	DraggableRubric,
 	DraggableStateSnapshot,
-	// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 } from 'react-beautiful-dnd';
 
 import { DragDropContext, Draggable, Droppable } from '../../../src';

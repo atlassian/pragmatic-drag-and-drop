@@ -12,7 +12,6 @@ import type {
 	DragUpdate,
 	DroppableId,
 	MovementMode,
-	// eslint-disable-next-line @atlaskit/platform/no-unsafe-react-apis -- React 19 migration compatibility
 } from 'react-beautiful-dnd';
 
 import { isSameLocation } from '../drag-drop-context/draggable-location';
@@ -294,7 +293,6 @@ function startDrag(
 	return nextState;
 }
 
-// eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports
 export function reducer(state: DraggableState, action: DraggableAction): DraggableState {
 	if (action.type === 'START_POINTER_DRAG') {
 		return startDrag(state, {

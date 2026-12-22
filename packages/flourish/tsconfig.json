@@ -1,8 +1,45 @@
 {
   "extends": "../../tsconfig.json",
+  "include": [
+    "./src/**/*.ts",
+    "./src/**/*.tsx",
+    "**/docs/**/*",
+    "**/__tests__/**/*",
+    "**/vr-tests/**/*",
+    "**/__perf__/**/*",
+    "**/*.test.*",
+    "**/test.*",
+    "**/test-*",
+    "**/examples.ts",
+    "**/examples.tsx",
+    "**/examples/*.ts",
+    "**/examples/*.tsx",
+    "**/examples/**/*.ts",
+    "**/examples/**/*.tsx",
+    "**/storybook/**/*",
+    "**/constellation/**/*",
+    ".storybook/*",
+    "./__fixtures__/**/*",
+    "./__generated__/**/*",
+    "./mocks/**/*",
+    "./__mocks__/**/*",
+    "**/mock.*",
+    "**/codemods/**/*.ts",
+    "**/codemods/**/*.tsx",
+    "**/stories.ts",
+    "**/stories.tsx",
+    "**/stories/*.ts",
+    "**/stories/*.tsx",
+    "**/stories/**/*.ts",
+    "**/stories/**/*.tsx"
+  ],
+  "exclude": [],
   "compilerOptions": {
+    "composite": true,
+    "outDir": "../../../tsDist/@atlaskit__pragmatic-drag-and-drop-flourish/app",
+    "isolatedDeclarations": true,
+    "noUncheckedIndexedAccess": true,
     "disableReferencedProjectLoad": true,
-    "disableSolutionSearching": true,
-    "noUncheckedIndexedAccess": true
+    "disableSolutionSearching": true
   }
 }

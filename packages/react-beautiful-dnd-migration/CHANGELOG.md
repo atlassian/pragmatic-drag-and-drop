@@ -1,5 +1,12 @@
 # @atlaskit/pragmatic-drag-and-drop-react-beautiful-dnd-migration
 
+## 3.5.3
+
+### Patch Changes
+
+- [`0bfd90248ce9a`](https://bitbucket.org/atlassian/atlassian-frontend-monorepo/commits/0bfd90248ce9a) -
+  Remove unused lint disable directives.
+
 ## 3.5.2
 
 ### Patch Changes

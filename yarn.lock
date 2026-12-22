@@ -2193,6 +2193,13 @@
   dependencies:
     csstype "^3.2.3"
 
+"@compiled/react@^2.0.1":
+  version "2.0.1"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@compiled/react/-/@compiled/react-2.0.1.tgz#52512f9892d1095e23b84bb49966bf3f67b8943b"
+  integrity sha512-Iiu2Hr8wcrjxY+5c/uxsEqLbQuN9Ps/X6eIf/Vk8XEx7O/2o2AKdRiU10VbXR8f/9OgShleGpjvlNksGh+9iuA==
+  dependencies:
+    csstype "^3.2.4"
+
 "@csstools/css-parser-algorithms@^2.3.1":
   version "2.7.1"
   resolved "https://packages.atlassian.com/api/npm/npm-remote/@csstools/css-parser-algorithms/-/css-parser-algorithms-2.7.1.tgz#6d93a8f7d8aeb7cd9ed0868f946e46f021b6aa70"
@@ -3582,6 +3589,11 @@ csstype@^3.2.3:
   version "3.2.3"
   resolved "https://packages.atlassian.com/api/npm/npm-remote/csstype/-/csstype-3.2.3.tgz#ec48c0f3e993e50648c86da559e2610995cf989a"
   integrity sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==
+
+csstype@^3.2.4:
+  version "3.2.4"
+  resolved "https://packages.atlassian.com/api/npm/npm-remote/csstype/-/csstype-3.2.4.tgz#e3c565add00793c36f089cc14b70d04d784daa19"
+  integrity sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==
 
 data-urls@^3.0.2:
   version "3.0.2"

@@ -44,8 +44,7 @@ const fieldStyles = css({
 	position: 'relative',
 	cursor: 'grab',
 
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-selectors -- Ignored via go/DSP-18766
-	':hover': {
+	'&:hover': {
 		borderColor: token('color.border.bold'),
 	},
 });

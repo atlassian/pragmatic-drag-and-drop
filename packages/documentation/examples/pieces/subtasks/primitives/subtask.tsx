@@ -61,8 +61,7 @@ const subtaskLabelStyles = css({
 	overflow: 'hidden',
 	whiteSpace: 'nowrap',
 	color: token('color.text'),
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-selectors -- Ignored via go/DSP-18766
-	':hover': {
+	'&:hover': {
 		color: token('color.text'),
 	},
 });
@@ -72,8 +71,7 @@ export type SubtaskAppearance = 'default' | 'overlay' | 'disabled';
 const subtaskAppearanceStyles: Record<SubtaskAppearance, SerializedStyles> = {
 	default: css({
 		'--subtask-hover': 0,
-		// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-selectors -- Ignored via go/DSP-18766
-		':hover': {
+		'&:hover': {
 			background: token('color.background.neutral.subtle.hovered'),
 			'--subtask-drag-handle-icon-display': 'inline-flex',
 			'--subtask-hover': 1,

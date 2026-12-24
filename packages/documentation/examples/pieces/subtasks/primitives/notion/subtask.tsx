@@ -63,8 +63,7 @@ const dragHandleButtonStyles = css({
 	borderRadius: 3,
 	background: token('color.background.neutral.subtle'),
 	cursor: 'pointer',
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-selectors -- Ignored via go/DSP-18766
-	':hover': {
+	'&:hover': {
 		background: token('color.background.neutral.subtle.hovered'),
 	},
 });

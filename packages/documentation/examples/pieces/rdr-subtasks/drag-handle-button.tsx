@@ -21,17 +21,14 @@ const dragHandleButtonStyles = css({
 	borderRadius: token('radius.small', '3px'),
 	opacity: 'var(--action-opacity)',
 	color: token('color.icon.subtle'),
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-selectors -- Ignored via go/DSP-18766
-	':focus-visible': {
+	'&:focus-visible': {
 		opacity: 1,
 	},
 	cursor: 'grab',
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-selectors -- Ignored via go/DSP-18766
-	':hover': {
+	'&:hover': {
 		backgroundColor: token('color.background.neutral.subtle.hovered'),
 	},
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-selectors -- Ignored via go/DSP-18766
-	':active': {
+	'&:active': {
 		backgroundColor: token('color.background.neutral.subtle.pressed'),
 	},
 });

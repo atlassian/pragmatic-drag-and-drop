@@ -72,8 +72,7 @@ export type SubtaskAppearance = 'default' | 'overlay' | 'disabled';
 
 const subtaskAppearanceStyles: Record<SubtaskAppearance, SerializedStyles> = {
 	default: css({
-		// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-selectors -- Ignored via go/DSP-18766
-		':hover': {
+		'&:hover': {
 			background: token('color.background.neutral.subtle.hovered'),
 			'--subtask-drag-handle-icon-display': 'inline-flex',
 		},

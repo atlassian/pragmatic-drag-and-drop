@@ -30,9 +30,7 @@ const dropIndicatorStyles = css({
 		height: terminalRadius * 2,
 		background: token('color.border.selected'),
 		position: 'absolute',
-		// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-values -- Ignored via go/DSP-18766
 		left: -terminalRadius * 2,
-		// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-values -- Ignored via go/DSP-18766
 		top: -terminalRadius + lineThickness / 2,
 		borderRadius: token('radius.full'),
 	},

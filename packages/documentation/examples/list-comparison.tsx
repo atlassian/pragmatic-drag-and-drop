@@ -267,8 +267,8 @@ function SubSectionHeader({ title, description }: { title: ReactNode; descriptio
 	);
 }
 
-const containerStyles = css({
-	paddingInline: token('space.400'),
+const containerStyles = xcss({
+	paddingInline: 'space.400',
 });
 
 const singleColumnLayoutStyles = css({

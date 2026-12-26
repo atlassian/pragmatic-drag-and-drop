@@ -21,7 +21,7 @@ import invariant from 'tiny-invariant';
 
 import Avatar from '@atlaskit/avatar/avatar';
 import Badge from '@atlaskit/badge/badge';
-import Button from '@atlaskit/button/button';
+import IconButton from '@atlaskit/button/icon/button';
 import { DropdownItem } from '@atlaskit/dropdown-menu/dropdown-item';
 import { DropdownItemGroup } from '@atlaskit/dropdown-menu/dropdown-item-group';
 import { DropdownMenu } from '@atlaskit/dropdown-menu/dropdown-menu';
@@ -213,15 +213,14 @@ const CardPrimitive = forwardRef<HTMLDivElement, CardPrimitiveProps>(function Ca
 					<Box xcss={actionStyles} style={{ marginInline: -8, marginBlock: -4 }}>
 						<DropdownMenu
 							trigger={({ triggerRef, ...triggerProps }) => (
-								<Button
+								<IconButton
 									ref={
 										actionMenuTriggerRef
 											? mergeRefs([triggerRef, actionMenuTriggerRef])
 											: triggerRef
 									}
-									iconBefore={
-										<MoreIcon spacing="spacious" color="currentColor" label={`Move ${name}`} />
-									}
+									icon={MoreIcon}
+									label="Move"
 									appearance="subtle"
 									{...triggerProps}
 								/>

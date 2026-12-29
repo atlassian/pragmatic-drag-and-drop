@@ -1,3 +1,5 @@
+import { treeItemInstructionKey } from './internal/unique-keys';
+
 export type ItemMode = 'standard' | 'expanded' | 'last-in-group';
 
 export type Instruction =
@@ -28,7 +30,7 @@ export type Instruction =
 	  };
 
 // using a symbol so we can guarantee a key with a unique value
-export const uniqueKey: any = Symbol('tree-item-instruction');
+export const uniqueKey: any = treeItemInstructionKey;
 
 // eslint-disable-next-line @atlaskit/volt-strict-mode/no-re-exports -- Disabled via Volt Codemod. Do not add more exports to this file.
 export { attachInstruction } from './attach-instruction';

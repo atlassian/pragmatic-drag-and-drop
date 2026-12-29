@@ -1,4 +1,4 @@
-import { uniqueKey } from './list-item';
+import { listItemInstructionKey as uniqueKey } from './internal/unique-keys';
 import type { Instruction } from './list-item';
 
 /**

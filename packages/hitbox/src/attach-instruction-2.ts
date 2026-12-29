@@ -1,7 +1,8 @@
 import type { Input, Position } from '@atlaskit/pragmatic-drag-and-drop/internal-types';
 
 import { stable } from './internal/stable';
-import { axisLookup, reorder, uniqueKey } from './list-item';
+import { listItemInstructionKey as uniqueKey } from './internal/unique-keys';
+import { axisLookup, reorder } from './list-item';
 import type { Availability, Axis, AxisDefinition, Instruction, Operation } from './list-item';
 
 function reorderAndCombine({

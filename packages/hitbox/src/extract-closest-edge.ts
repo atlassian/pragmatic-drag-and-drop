@@ -1,4 +1,4 @@
-import { uniqueKey } from './closest-edge';
+import { closestEdgeKey as uniqueKey } from './internal/unique-keys';
 import type { Edge } from './types';
 
 /**

@@ -304,3 +304,67 @@ it('should not impact user data', () => {
 
 	expect(updated.message).toEqual('hello');
 });
+
+it('should not emit self-reparent for a root last-in-group item with fractional borderBox.left', () => {
+	const [element] = getElements();
+	const fractionalRect = getRect({
+		top: 0,
+		bottom: 100,
+		left: 100.4,
+		right: 200.4,
+	});
+	// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
+	element.getBoundingClientRect = () => fractionalRect;
+
+	const result = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element,
+				mode: 'last-in-group',
+				input: getDefaultInput({
+					clientX: 100,
+					clientY: 90,
+				}),
+				currentLevel: 0,
+				indentPerLevel: 20,
+			},
+		),
+	);
+
+	expect(result).toEqual({
+		type: 'reorder-below',
+		currentLevel: 0,
+		indentPerLevel: 20,
+	});
+});
+
+it('should not emit invalid reparent when indentPerLevel <= 0', () => {
+	const [element] = getElements();
+	// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
+	element.getBoundingClientRect = () => rect;
+
+	const result = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element,
+				mode: 'last-in-group',
+				input: getDefaultInput({
+					clientX: rect.left - 5,
+					clientY: rect.bottom,
+				}),
+				currentLevel: 2,
+				indentPerLevel: 0,
+			},
+		),
+	);
+
+	expect(result).toEqual({
+		type: 'reorder-below',
+		currentLevel: 2,
+		indentPerLevel: 0,
+	});
+});

@@ -76,8 +76,8 @@ function getInstruction({
 
 	const visibleInset = indentPerLevel * currentLevel;
 
-	// Before the left edge of the visible item
-	if (client.x < borderBox.left + visibleInset) {
+	// Before the left edge of the visible item (only possible when nested with a positive indent)
+	if (currentLevel > 0 && indentPerLevel > 0 && client.x < borderBox.left + visibleInset) {
 		// Above the center: `reorder-above`
 		if (client.y < center.y) {
 			return { type: 'reorder-above', indentPerLevel, currentLevel };
@@ -88,8 +88,8 @@ function getInstruction({
 		const rawLevel = (client.x - borderBox.left) / indentPerLevel;
 		// We can get sub pixel negative numbers as getBoundingClientRect gives sub-pixel accuracy,
 		// where as clientX is rounded to the nearest pixel.
-		// Using Math.max() ensures we can never get a negative level
-		const desiredLevel = Math.max(Math.floor(rawLevel), 0);
+		// Clamping between 0 and `currentLevel - 1` ensures we always reparent to a valid ancestor level.
+		const desiredLevel = Math.min(Math.max(Math.floor(rawLevel), 0), currentLevel - 1);
 		return {
 			type: 'reparent',
 			desiredLevel,

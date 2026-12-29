@@ -139,9 +139,12 @@ export function attachInstruction(
 		return result;
 	})();
 
-	// We cannot attach an instruction - all values passed where `false` or no values passed
+	// We cannot attach an instruction - all values passed were `"not-available"` or no values passed
 	if (!operation) {
-		return userData;
+		return {
+			...userData,
+			[uniqueKey]: null,
+		};
 	}
 
 	const instruction: Instruction = {

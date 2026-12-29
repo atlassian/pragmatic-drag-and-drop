@@ -1,5 +1,6 @@
 import { attachInstruction } from '../../src/attach-instruction-2';
 import { extractInstruction } from '../../src/extract-instruction-2';
+import { isShallowEqual } from '../../src/internal/isShallowEqual';
 import type { Instruction, Operation } from '../../src/list-item';
 import { between, getDefaultInput, getElements, getRect } from './_util';
 
@@ -441,5 +442,42 @@ axis.forEach((axis) => {
 
 			expect(updated.message).toEqual('hello');
 		});
+
+		it('should overwrite a stale attached instruction with null when all operations are not-available', () => {
+			const [element] = getElements();
+			// @ts-expect-error - TS18048 - 'element' is possibly 'undefined'.
+			element.getBoundingClientRect = () => rect;
+
+			const withInstruction = attachInstruction(
+				{},
+				{
+					// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+					element,
+					axis,
+					input: presetInputs.center,
+					operations: { 'reorder-after': 'available' },
+				},
+			);
+			expect(extractInstruction(withInstruction)).not.toBe(null);
+
+			const cleared = attachInstruction(withInstruction, {
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element,
+				axis,
+				input: presetInputs.center,
+				operations: {
+					'reorder-after': 'not-available',
+					'reorder-before': 'not-available',
+					combine: 'not-available',
+				},
+			});
+
+			expect(extractInstruction(cleared)).toBe(null);
+		});
 	});
+});
+
+it('isShallowEqual should return false for objects with different keys whose values are undefined', () => {
+	expect(isShallowEqual({ a: undefined }, { b: undefined })).toBe(false);
+	expect(isShallowEqual({ a: undefined }, { a: undefined })).toBe(true);
 });

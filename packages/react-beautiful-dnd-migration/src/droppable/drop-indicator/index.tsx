@@ -109,12 +109,12 @@ function getDynamicStyles({
 	};
 }
 
-const dropIndicatorData = {
-	[customAttributes.dropIndicator]: '',
-};
-
 export const DropIndicator = ({ direction, mode }: DropIndicatorProps): React.JSX.Element => {
 	const { colors, contextId, getDragState } = useDragDropContext();
+
+	const dropIndicatorData = {
+		[customAttributes.dropIndicator]: contextId,
+	};
 
 	const ref = useRef<HTMLDivElement>(null);
 

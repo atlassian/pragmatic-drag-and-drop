@@ -228,7 +228,7 @@ export function DraggableClone({
 							 * The drop indicator might not exist if the current target
 							 * is null
 							 */
-							const dropIndicator = findDropIndicator();
+							const dropIndicator = findDropIndicator(contextId);
 							const dropIndicatorRect = dropIndicator
 								? dropIndicator.getBoundingClientRect()
 								: null;

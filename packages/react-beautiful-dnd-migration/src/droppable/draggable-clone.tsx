@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useReducer } from 'react';
+import React, { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { createPortal } from 'react-dom';
 
 import type {
@@ -150,6 +150,12 @@ export function DraggableClone({
 
 	const [state, dispatch] = useReducer(reducer, idleState);
 
+	const stateRef = useRef(state);
+	stateRef.current = state;
+
+	const draggableDimensionsRef = useRef(draggableDimensions);
+	draggableDimensionsRef.current = draggableDimensions;
+
 	const monitorForLifecycle = useMonitorForLifecycle();
 
 	useEffect(() => {
@@ -181,11 +187,12 @@ export function DraggableClone({
 					}
 				},
 				onPendingDragUpdate({ update, droppable }) {
-					if (state.type !== 'dragging') {
+					const currentState = stateRef.current;
+					if (currentState.type !== 'dragging') {
 						return;
 					}
 
-					if (state.draggableId !== update.draggableId) {
+					if (currentState.draggableId !== update.draggableId) {
 						return;
 					}
 
@@ -237,7 +244,7 @@ export function DraggableClone({
 								type: 'UPDATE_KEYBOARD_PREVIEW',
 								payload: {
 									update,
-									draggableDimensions,
+									draggableDimensions: draggableDimensionsRef.current,
 									droppable,
 									placeholderRect,
 									dropIndicatorRect,
@@ -247,11 +254,12 @@ export function DraggableClone({
 					}
 				},
 				onBeforeDragEnd({ draggableId }) {
-					if (state.type !== 'dragging') {
+					const currentState = stateRef.current;
+					if (currentState.type !== 'dragging') {
 						return;
 					}
 
-					if (draggableId !== state.draggableId) {
+					if (draggableId !== currentState.draggableId) {
 						return;
 					}
 
@@ -276,7 +284,7 @@ export function DraggableClone({
 				},
 			}),
 		);
-	}, [droppableId, contextId, monitorForLifecycle, state, draggableDimensions, getDragState]);
+	}, [droppableId, contextId, monitorForLifecycle, getDragState]);
 
 	if (state.type !== 'dragging') {
 		return null;

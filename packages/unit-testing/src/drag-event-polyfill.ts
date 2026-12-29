@@ -16,14 +16,6 @@
 
 	// Let's create what we need for DragEvent's!
 
-	if (window.DataTransferItemList) {
-		throw new Error(`Unexpected global found: "DataTransferItemList"`);
-	}
-
-	if (window.DataTransfer) {
-		throw new Error(`Unexpected global found: "DataTransfer"`);
-	}
-
 	// Note: window.FileList will be created by jsdom
 
 	// Using this so we can quickly look up an items
@@ -51,7 +43,8 @@
 	 * - `list.length` for free (could create a getter)
 	 * - indexed lookup (`list[0]`) for free (otherwise need a Proxy)
 	 */
-	window.DataTransferItemList = class DataTransferItemList extends Array {
+	if (!window.DataTransferItemList) {
+		window.DataTransferItemList = class DataTransferItemList extends Array {
 		/**
 		 * https://html.spec.whatwg.org/multipage/dnd.html#dom-datatransferitemlist-add
 		 */
@@ -83,7 +76,7 @@
 				typeof stringMimeType === 'string'
 			) {
 				// `type` gets converted to lowercase according to the spec
-				const type = stringMimeType.toLocaleLowerCase();
+				const type = stringMimeType.toLowerCase();
 				// Throws if adding data to a type that already has data
 				const exists = this.some((item) => item.kind === 'string' && item.type === type);
 				if (exists) {
@@ -130,7 +123,8 @@
 		clear(): void {
 			this.length = 0;
 		}
-	};
+		};
+	}
 
 	/**
 	 * Get the full media type, adjusting for shorthand lookup values.
@@ -140,7 +134,7 @@
 		format: string;
 		convertToURL: boolean;
 	} {
-		const lower = formatOrShorthand.toLocaleLowerCase();
+		const lower = formatOrShorthand.toLowerCase();
 
 		// shorthands
 
@@ -158,7 +152,8 @@
 	/**
 	 * https://html.spec.whatwg.org/multipage/dnd.html#the-datatransfer-interface
 	 */
-	window.DataTransfer = class {
+	if (!window.DataTransfer) {
+		window.DataTransfer = class {
 		dropEffect: DataTransfer['dropEffect'];
 		effectAllowed: DataTransfer['effectAllowed'];
 		items: DataTransferItemList;
@@ -308,7 +303,8 @@
 		setDragImage() {
 			// doesn't do anything for our polyfill
 		}
-	};
+		};
+	}
 
 	window.DragEvent = class DragEvent extends MouseEvent {
 		private _pageX: number;

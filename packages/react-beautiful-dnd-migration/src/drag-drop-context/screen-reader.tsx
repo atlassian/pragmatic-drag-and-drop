@@ -95,17 +95,21 @@ export function getProvided<Event extends EventName>(
 		 * announced. This may or may not be the default message.
 		 */
 		announce(message: string) {
-			if (process.env.NODE_ENV !== 'production') {
-				if (userMessage) {
-					warning('Announcement already made. Not making a second announcement');
-				}
-
-				if (hasExpired) {
+			if (hasExpired) {
+				if (process.env.NODE_ENV !== 'production') {
 					warning(`
             Announcements cannot be made asynchronously.
             Default message has already been announced.
           `);
 				}
+				return;
+			}
+
+			if (userMessage !== null) {
+				if (process.env.NODE_ENV !== 'production') {
+					warning('Announcement already made. Not making a second announcement');
+				}
+				return;
 			}
 
 			userMessage = message;

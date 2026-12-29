@@ -818,3 +818,95 @@ it('should not scroll the window if a scroll container absorbed all the scroll a
 
 	cleanup();
 });
+
+it('should not leak element into WindowGetFeedbackArgs callbacks', () => {
+	const [element] = getBubbleOrderedTree();
+	let receivedFeedback: Record<string, unknown> | null = null;
+
+	Object.defineProperties(document.documentElement, {
+		scrollHeight: {
+			value: document.documentElement.clientHeight * 10,
+			writable: false,
+			configurable: true,
+		},
+	});
+
+	const cleanup = combine(
+		// @ts-expect-error - TS2345
+		appendToBody(element),
+		draggable({
+			// @ts-expect-error - TS2322
+			element,
+		}),
+		autoScrollWindowForElements({
+			canScroll(args) {
+				receivedFeedback = args as Record<string, unknown>;
+				return true;
+			},
+		}),
+		// @ts-expect-error - TS2345
+		setElementFromPoint(element),
+	);
+
+	// @ts-expect-error - TS2345
+	userEvent.lift(element, {
+		clientX: document.documentElement.clientWidth / 2,
+		clientY: document.documentElement.clientHeight,
+	});
+
+	advanceTimersToNextFrame();
+	advanceTimersToNextFrame();
+
+	expect(receivedFeedback).not.toBeNull();
+	expect('element' in (receivedFeedback as Record<string, unknown>)).toBe(false);
+
+	cleanup();
+});
+
+it('should continue to subsequent window auto-scroll entries when an earlier entry produces no scroll', () => {
+	const [element] = getBubbleOrderedTree();
+
+	Object.defineProperties(document.documentElement, {
+		scrollHeight: {
+			value: document.documentElement.clientHeight * 10,
+			writable: false,
+			configurable: true,
+		},
+	});
+
+	const cleanup = combine(
+		// @ts-expect-error - TS2345
+		appendToBody(element),
+		draggable({
+			// @ts-expect-error - TS2322
+			element,
+		}),
+		// First entry only allows horizontal scrolling, so bottom-edge hover produces 0 scroll
+		autoScrollWindowForElements({
+			getAllowedAxis: () => 'horizontal',
+		}),
+		// Second entry allows vertical scrolling and should still run
+		autoScrollWindowForElements({
+			getAllowedAxis: () => 'vertical',
+		}),
+		// @ts-expect-error - TS2345
+		setElementFromPoint(element),
+	);
+
+	// @ts-expect-error - TS2345
+	userEvent.lift(element, {
+		clientX: document.documentElement.clientWidth / 2,
+		clientY: document.documentElement.clientHeight,
+	});
+
+	advanceTimersToNextFrame();
+
+	const before = document.documentElement.scrollTop;
+	advanceTimersToNextFrame();
+	stepScrollBy();
+	const after = document.documentElement.scrollTop;
+
+	expect(after).toBeGreaterThan(before);
+
+	cleanup();
+});

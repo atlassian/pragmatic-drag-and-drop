@@ -12,7 +12,12 @@ export function reorder<Value>({
 	startIndex: number;
 	finishIndex: number;
 }): Value[] {
-	if (startIndex === -1 || finishIndex === -1) {
+	if (
+		startIndex < 0 ||
+		startIndex >= list.length ||
+		finishIndex < 0 ||
+		startIndex === finishIndex
+	) {
 		// Making this function consistently return a new array reference.
 		// This is consistent with .toSorted() which always returns a new array
 		// even when it does not do anything
@@ -20,9 +25,8 @@ export function reorder<Value>({
 	}
 
 	const result = Array.from(list);
-	const [removed] = result.splice(startIndex, 1);
-	// @ts-expect-error - TS2345 - Value may be undefined.
-	result.splice(finishIndex, 0, removed);
+	const removed = result.splice(startIndex, 1);
+	result.splice(finishIndex, 0, ...removed);
 
 	return result;
 }

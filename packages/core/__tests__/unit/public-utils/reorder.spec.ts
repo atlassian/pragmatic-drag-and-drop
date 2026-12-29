@@ -103,3 +103,46 @@ it('should return a new array reference (invalid index)', () => {
 	// validating we got the result we expected
 	expect(result).toEqual(['A', 'B']);
 });
+
+it('should not insert undefined for out-of-bounds startIndex or empty list', () => {
+	const original: string[] = ['A', 'B'];
+
+	const outOfBounds = reorder({
+		list: original,
+		startIndex: 5,
+		finishIndex: 0,
+	});
+	expect(outOfBounds).not.toBe(original);
+	expect(outOfBounds).toStrictEqual(['A', 'B']);
+	expect(outOfBounds).toHaveLength(2);
+
+	const empty: string[] = [];
+	const emptyResult = reorder({
+		list: empty,
+		startIndex: 0,
+		finishIndex: 0,
+	});
+	expect(emptyResult).not.toBe(empty);
+	expect(emptyResult).toStrictEqual([]);
+	expect(emptyResult).toHaveLength(0);
+});
+
+it('should return a shallow copy unchanged for negative indices below -1', () => {
+	const original: string[] = ['A', 'B'];
+
+	const negativeStart = reorder({
+		list: original,
+		startIndex: -2,
+		finishIndex: 1,
+	});
+	expect(negativeStart).not.toBe(original);
+	expect(negativeStart).toStrictEqual(['A', 'B']);
+
+	const negativeFinish = reorder({
+		list: original,
+		startIndex: 0,
+		finishIndex: -2,
+	});
+	expect(negativeFinish).not.toBe(original);
+	expect(negativeFinish).toStrictEqual(['A', 'B']);
+});

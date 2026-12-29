@@ -312,3 +312,45 @@ it('should call getOffset after a microtask (some frameworks render after a micr
 
 	cleanup();
 });
+
+it('should still remove the preview container from document.body if unmount throws', () => {
+	const [A] = getElements('div');
+	let pointerToContainer: HTMLElement | null = null;
+
+	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
+		appendToBody(A),
+		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
+			element: A,
+			onGenerateDragPreview({ nativeSetDragImage }) {
+				setCustomNativeDragPreview({
+					render({ container }) {
+						pointerToContainer = container;
+						const preview = document.createElement('div');
+						container.appendChild(preview);
+						return () => {
+							throw new Error('unmount boom');
+						};
+					},
+					nativeSetDragImage,
+				});
+			},
+		}),
+	);
+
+	// @ts-expect-error - TS2345 - Value may be undefined.
+	fireEvent.dragStart(A);
+	expect(pointerToContainer).not.toBeNull();
+	expect(document.body.contains(pointerToContainer)).toBe(true);
+
+	expect(() => {
+		// @ts-expect-error - raf-stub
+		requestAnimationFrame.step();
+	}).toThrow('unmount boom');
+
+	// Even though unmount() threw, container must still be removed from document.body
+	expect(document.body.contains(pointerToContainer)).toBe(false);
+
+	cleanup();
+});

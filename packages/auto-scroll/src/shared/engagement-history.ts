@@ -27,18 +27,20 @@ export function clearUnusedEngagements(fn: () => void): void {
 	// make sure previous engagement requests don't linger
 	requested.clear();
 
-	// perform the required work
-	fn();
+	try {
+		// perform the required work
+		fn();
+	} finally {
+		// if engagements where not requested, purge it
+		ledger.forEach((_, element) => {
+			if (!requested.has(element)) {
+				ledger.delete(element);
+			}
+		});
 
-	// if engagements where not requested, purge it
-	ledger.forEach((_, element) => {
-		if (!requested.has(element)) {
-			ledger.delete(element);
-		}
-	});
-
-	// cleaning up after ourselves
-	requested.clear();
+		// cleaning up after ourselves
+		requested.clear();
+	}
 }
 
 // eslint-disable-next-line @atlaskit/volt-strict-mode/no-multiple-exports

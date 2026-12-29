@@ -268,24 +268,44 @@ export function makeHoneyPotFix(): {
 	}) => void;
 } {
 	let latestPointerMove: Position | null = null;
-	function bindEvents(): CleanupFn {
-		// For sanity, only collecting this value from when events are first bound.
-		// This prevents the case where a super old "pointermove" could be used
-		// from a prior interaction.
-		latestPointerMove = null;
+	let bindCount = 0;
+	let unbindPointerMove: CleanupFn | null = null;
 
-		return bind(window, {
-			type: 'pointermove',
-			listener(event) {
-				latestPointerMove = {
-					x: event.clientX,
-					y: event.clientY,
-				};
-			},
-			// listening for pointer move in capture phase
-			// so we are less likely to be impacted by events being stopped.
-			options: { capture: true },
-		});
+	function bindEvents(): CleanupFn {
+		if (bindCount === 0) {
+			// For sanity, only collecting this value from when events are first bound.
+			// This prevents the case where a super old "pointermove" could be used
+			// from a prior interaction.
+			latestPointerMove = null;
+
+			unbindPointerMove = bind(window, {
+				type: 'pointermove',
+				listener(event) {
+					latestPointerMove = {
+						x: event.clientX,
+						y: event.clientY,
+					};
+				},
+				// listening for pointer move in capture phase
+				// so we are less likely to be impacted by events being stopped.
+				options: { capture: true },
+			});
+		}
+		bindCount++;
+
+		let isUnbound = false;
+		return function unbind() {
+			if (isUnbound) {
+				return;
+			}
+			isUnbound = true;
+			bindCount--;
+			if (bindCount === 0) {
+				unbindPointerMove?.();
+				unbindPointerMove = null;
+				latestPointerMove = null;
+			}
+		};
 	}
 
 	function getOnPostDispatch() {

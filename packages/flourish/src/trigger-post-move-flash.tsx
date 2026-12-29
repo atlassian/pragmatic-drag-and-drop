@@ -8,7 +8,19 @@ import { token } from '@atlaskit/tokens';
  * in order to highlight where the element has moved to.
  */
 export function triggerPostMoveFlash(element: HTMLElement): void {
-	element.animate([{ backgroundColor: token('color.background.selected') }, {}], {
+	if (typeof element.animate !== 'function') {
+		return;
+	}
+
+	if (
+		typeof window !== 'undefined' &&
+		typeof window.matchMedia === 'function' &&
+		window.matchMedia('(prefers-reduced-motion: reduce)').matches
+	) {
+		return;
+	}
+
+	element.animate([{ backgroundColor: token('color.background.selected', '#E9F2FF') }, {}], {
 		duration: durations.large,
 		/**
 		 * This is equivalent to the browser default, but we are making it

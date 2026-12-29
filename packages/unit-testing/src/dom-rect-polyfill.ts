@@ -14,23 +14,30 @@
 		y: number;
 		width: number;
 		height: number;
-		top: number;
-		right: number;
-		bottom: number;
-		left: number;
 
 		constructor(x = 0, y = 0, width = 0, height = 0) {
 			this.x = x;
 			this.y = y;
 			this.width = width;
 			this.height = height;
+		}
 
-			// Computed values.
-			// See https://developer.mozilla.org/en-US/docs/Web/API/DOMRect
-			this.top = height < 0 ? y + height : y;
-			this.right = width < 0 ? x : x + width;
-			this.bottom = height < 0 ? y : y + height;
-			this.left = width < 0 ? x + width : x;
+		// Computed values.
+		// See https://developer.mozilla.org/en-US/docs/Web/API/DOMRect
+		get top(): number {
+			return this.height < 0 ? this.y + this.height : this.y;
+		}
+
+		get right(): number {
+			return this.width < 0 ? this.x : this.x + this.width;
+		}
+
+		get bottom(): number {
+			return this.height < 0 ? this.y : this.y + this.height;
+		}
+
+		get left(): number {
+			return this.width < 0 ? this.x + this.width : this.x;
 		}
 
 		static fromRect(rectangle: DOMRectInit | undefined) {
@@ -38,7 +45,16 @@
 		}
 
 		toJSON() {
-			return this;
+			return {
+				x: this.x,
+				y: this.y,
+				width: this.width,
+				height: this.height,
+				top: this.top,
+				right: this.right,
+				bottom: this.bottom,
+				left: this.left,
+			};
 		}
 	}
 

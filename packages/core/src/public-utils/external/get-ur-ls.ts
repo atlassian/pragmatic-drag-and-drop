@@ -8,14 +8,14 @@ export function getURLs({ source }: ContainsSource): string[] {
 	if (standard != null) {
 		return (
 			standard
-				// You can have multiple urls split by CR+LF (EOL)
+				// You can have multiple urls split by CR+LF (EOL) or LF
 				// - CR: Carriage Return '\r'
 				// - LF: Line Feed '\n'
 				// - EOL: End of Line '\r\n'
-				.split('\r\n')
+				.split(/\r?\n/)
 				// a uri-list can have comment lines starting with '#'
-				// so we need to remove those
-				.filter((piece) => !piece.startsWith('#'))
+				// and trailing/empty lines (RFC 2483), so remove those
+				.filter((piece) => piece.length > 0 && !piece.startsWith('#'))
 		);
 	}
 
@@ -29,10 +29,10 @@ export function getURLs({ source }: ContainsSource): string[] {
 				// it's use `\n` and not `\r\n`, but based on testing and some
 				// Github code searches it seems like `\n` is correct.
 				// https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/Recommended_drag_types#dragging_links
-				.split('\n')
+				.split(/\r?\n/)
 				// Every second line is the title of the url previous url.
-				// We are ignoring the page titles in this helper
-				.filter((_, index) => index % 2 === 0)
+				// We are ignoring the page titles and any trailing empty line in this helper
+				.filter((piece, index) => index % 2 === 0 && piece.length > 0)
 		);
 	}
 

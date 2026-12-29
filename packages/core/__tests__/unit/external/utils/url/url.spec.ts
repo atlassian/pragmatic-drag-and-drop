@@ -101,6 +101,21 @@ const scenarios: Scenario[] = [
 		uriValue: 'https://atlassian.design/components/avatar/examples#circle',
 		expectedGetURLValue: ['https://atlassian.design/components/avatar/examples#circle'],
 	},
+	{
+		description: 'single url with trailing CRLF (RFC 2483)',
+		uriValue: 'https://atlassian.design/\r\n',
+		expectedGetURLValue: ['https://atlassian.design/'],
+	},
+	{
+		description: 'multiple urls separated by LF only',
+		uriValue: 'https://atlassian.design/\nhttps://domevents.dev/\n',
+		expectedGetURLValue: ['https://atlassian.design/', 'https://domevents.dev/'],
+	},
+	{
+		description: 'urls with empty lines and comments',
+		uriValue: '# comment\r\n\r\nhttps://atlassian.design/\r\n\r\n',
+		expectedGetURLValue: ['https://atlassian.design/'],
+	},
 ];
 
 scenarios.forEach((scenario) => {

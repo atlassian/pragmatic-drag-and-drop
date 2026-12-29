@@ -274,3 +274,27 @@ test('setData("url", data) should convert the format to lower "text/uri-list"', 
 		done();
 	});
 });
+
+test('new DragEvent(type, { dataTransfer }) should preserve eventInitDict.dataTransfer', () => {
+	const dataTransfer = new DataTransfer();
+	dataTransfer.setData('text/plain', 'Hello');
+
+	const event = new DragEvent('drop', { dataTransfer });
+	expect(event.dataTransfer).toBe(dataTransfer);
+	expect(event.dataTransfer?.getData('text/plain')).toBe('Hello');
+});
+
+test('DataTransferItemList.add() should throw DOMException with name "NotSupportedError"', () => {
+	const dataTransfer = new DataTransfer();
+	dataTransfer.items.add('first', 'text/plain');
+
+	let thrown: unknown = null;
+	try {
+		dataTransfer.items.add('second', 'text/plain');
+	} catch (err) {
+		thrown = err;
+	}
+
+	expect(thrown).toBeInstanceOf(DOMException);
+	expect((thrown as DOMException).name).toBe('NotSupportedError');
+});

@@ -149,3 +149,54 @@ it('should recollect data and dropEffect during a drag', () => {
 
 	cleanup();
 });
+
+it('should pass the current self record to continuing drop targets in onDropTargetChange', () => {
+	const [draggableEl, child, parent] = getBubbleOrderedTree();
+	let callCount = 0;
+	let observedSelf: unknown = null;
+	let observedCurrentRecord: unknown = null;
+
+	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
+		appendToBody(parent),
+		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
+			element: draggableEl,
+		}),
+		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
+			element: child,
+		}),
+		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
+			element: parent,
+			getData: () => ({ count: callCount }),
+			getDropEffect: () => (callCount === 0 ? 'move' : 'copy'),
+			onDropTargetChange: ({ self, location }) => {
+				observedSelf = self;
+				observedCurrentRecord = location.current.dropTargets.find(
+					(record) => record.element === parent,
+				);
+			},
+		}),
+	);
+
+	// Initial lift over [child, parent] -> parent gets count: 0, dropEffect: 'move'
+	// @ts-expect-error - TS2345 - Value may be undefined.
+	userEvent.lift(draggableEl);
+
+	// Move from [child, parent] to [parent] (child left, parent continues)
+	callCount = 1;
+	// @ts-expect-error - TS2345 - Value may be undefined.
+	fireEvent.dragEnter(parent);
+
+	expect(observedCurrentRecord).toEqual({
+		element: parent,
+		data: { count: 1 },
+		dropEffect: 'copy',
+		isActiveDueToStickiness: false,
+	});
+	expect(observedSelf).toEqual(observedCurrentRecord);
+
+	cleanup();
+});

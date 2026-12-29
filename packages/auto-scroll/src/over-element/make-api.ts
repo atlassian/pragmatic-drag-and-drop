@@ -61,9 +61,11 @@ export function makeApi<DragType extends AllDragTypes>({
 
 		elementRegistry.set(args.element, args);
 
-		const cleanup = combine(addScrollableAttribute(args.element), () =>
-			elementRegistry.delete(args.element),
-		);
+		const cleanup = combine(addScrollableAttribute(args.element), () => {
+			if (elementRegistry.get(args.element) === args) {
+				elementRegistry.delete(args.element);
+			}
+		});
 
 		return once(cleanup);
 	}

@@ -51,14 +51,6 @@ function tryScrollElements<DragType extends AllDragTypes>({
 		return available;
 	}
 
-	const container = findEntry(element);
-
-	// cannot find registration, this is bad.
-	// fail and just exit
-	if (!container) {
-		return available;
-	}
-
 	function continueSearchUp() {
 		return tryScrollElements({
 			target: element?.parentElement ?? null,
@@ -68,6 +60,14 @@ function tryScrollElements<DragType extends AllDragTypes>({
 			input,
 			available,
 		});
+	}
+
+	const container = findEntry(element);
+
+	// The element may be registered for a different adapter (e.g. external vs element);
+	// skip it and continue searching ancestor scroll containers.
+	if (!container) {
+		return continueSearchUp();
 	}
 
 	const feedback: ElementGetFeedbackArgs<DragType> = {

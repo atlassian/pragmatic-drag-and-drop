@@ -111,6 +111,13 @@ const lineStartFrom: { [TKey in LineType]: ({ indent }: { indent: string }) => s
 	'no-terminal': ({ indent }) => indent,
 };
 
+function normalizeCssSize(value: CSSSize): CSSSize {
+	// Per CSS Values and Units, adding unitless `0` to a `<length>` inside `calc()`
+	// (e.g. `calc(0 + var(--stroke-width))`) is invalid CSS and causes the browser
+	// to discard the entire declaration.
+	return value.trim() === '0' ? '0px' : value;
+}
+
 export function Line({
 	edge,
 	gap = '0px',
@@ -127,6 +134,8 @@ export function Line({
 	type?: LineType;
 }): JSX.Element {
 	const orientation = edgeToOrientationMap[edge];
+	const normalizedGap = normalizeCssSize(gap);
+	const normalizedIndent = normalizeCssSize(indent);
 
 	return (
 		<div
@@ -138,12 +147,12 @@ export function Line({
 					'--stroke-width': strokeWidth,
 
 					// Shift line and terminal on the main access to account for gaps between items
-					'--main-axis-offset': `calc(-0.5 * (${gap} + var(--stroke-width)))`,
+					'--main-axis-offset': `calc(-0.5 * (${normalizedGap} + var(--stroke-width)))`,
 
 					// ## Line
 
 					// If there is a terminal, we want the line to start from next to it
-					'--line-main-axis-start': lineStartFrom[type]({ indent }),
+					'--line-main-axis-start': lineStartFrom[type]({ indent: normalizedIndent }),
 
 					// ## Terminal
 

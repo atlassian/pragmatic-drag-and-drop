@@ -1,4 +1,5 @@
 import { fireEvent } from '@testing-library/dom';
+import { bind } from 'bind-event-listener';
 
 import { draggable, dropTargetForElements } from '../../../../src/adapter/element-adapter';
 import { combine } from '../../../../src/public-utils/combine';
@@ -225,6 +226,52 @@ test('scenario:start flushed by a (throttled) drag', () => {
 	// @ts-expect-error - TS2345 - Value may be undefined.
 	userEvent.drop(A);
 	expect(ordered).toEqual(['draggable:drop', 'a:drop']);
+
+	cleanup();
+});
+
+test('scenario:start flushed once even if onDragStart throws', () => {
+	const [draggableEl, A] = getBubbleOrderedTree();
+	let startCount = 0;
+	const errors: Error[] = [];
+
+	const cleanup = combine(
+		bind(window, {
+			type: 'error',
+			listener(event: ErrorEvent) {
+				event.preventDefault();
+				errors.push(event.error);
+			},
+		}),
+		// @ts-expect-error - TS2345 - Value may be undefined.
+		appendToBody(A),
+		dropTargetForElements({
+			// @ts-expect-error - TS2322 - Value may be undefined.
+			element: A,
+		}),
+		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
+			element: draggableEl,
+			onDragStart: () => {
+				startCount++;
+				throw new Error('onDragStart error');
+			},
+		}),
+	);
+
+	// start a lift (onDragStart is scheduled for next animation frame)
+	// @ts-expect-error - TS2345 - Value may be undefined.
+	fireEvent.dragStart(draggableEl);
+
+	// Leaving A flushes onDragStart synchronously, which throws
+	fireEvent.dragEnter(document.body);
+	expect(startCount).toBe(1);
+	expect(errors).toHaveLength(1);
+
+	// Subsequent drop must NOT invoke onDragStart a second time
+	// @ts-expect-error - TS2345 - Value may be undefined.
+	userEvent.drop(A);
+	expect(startCount).toBe(1);
 
 	cleanup();
 });

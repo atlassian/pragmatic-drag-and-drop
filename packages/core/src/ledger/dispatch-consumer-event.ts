@@ -24,9 +24,10 @@ const dragStart = (() => {
 	}
 	function flush() {
 		if (scheduled) {
-			cancelAnimationFrame(scheduled.frameId);
-			scheduled.fn();
+			const { frameId, fn } = scheduled;
 			scheduled = null;
+			cancelAnimationFrame(frameId);
+			fn();
 		}
 	}
 

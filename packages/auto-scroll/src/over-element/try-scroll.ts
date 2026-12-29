@@ -115,7 +115,11 @@ function tryScrollElements<DragType extends AllDragTypes>({
 
 	// Only scroll if there is something to scroll
 	if (scroll.top !== 0 || scroll.left !== 0) {
-		element.scrollBy(scroll);
+		element.scrollBy({
+			top: scroll.top,
+			left: scroll.left,
+			behavior: 'instant' as ScrollBehavior,
+		});
 	}
 
 	return continueSearchUp();
@@ -179,7 +183,11 @@ function tryScrollWindow<DragType extends AllDragTypes>({
 
 		// only trigger a scroll if we are actually scrolling
 		if (scroll.top !== 0 || scroll.left !== 0) {
-			element.scrollBy(scroll);
+			element.scrollBy({
+				top: scroll.top,
+				left: scroll.left,
+				behavior: 'instant' as ScrollBehavior,
+			});
 		}
 
 		// We only want the window to scroll once

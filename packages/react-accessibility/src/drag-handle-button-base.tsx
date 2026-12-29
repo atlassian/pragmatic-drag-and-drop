@@ -4,7 +4,13 @@
  * @jsx jsx
  */
 
-import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
+import {
+	forwardRef,
+	type ForwardRefExoticComponent,
+	type RefAttributes,
+	useEffect,
+	useState,
+} from 'react';
 
 // eslint-disable-next-line @atlaskit/ui-styling-standard/use-compiled -- Ignored via go/DSP-18766
 import { css, jsx, type SerializedStyles } from '@emotion/react';
@@ -92,6 +98,13 @@ export const DragHandleButtonBase: ForwardRefExoticComponent<
 	ref,
 ) {
 	const appearance = isSelected ? 'selected' : appearanceProp;
+	const [isSafariBrowser, setIsSafariBrowser] = useState(false);
+
+	useEffect(() => {
+		if (isSafari()) {
+			setIsSafariBrowser(true);
+		}
+	}, []);
 
 	return (
 		<FocusRing>
@@ -101,8 +114,8 @@ export const DragHandleButtonBase: ForwardRefExoticComponent<
 				data-testid={testId}
 				type={type}
 				// Safari does not focus a button on a click. As in `Pressable`, a `tabIndex` lets the click
-				// focus the handle, as in Chrome.
-				tabIndex={isSafari() ? 0 : undefined}
+				// focus the handle, as in Chrome. Applied in an effect to avoid SSR hydration mismatches.
+				tabIndex={isSafariBrowser ? 0 : undefined}
 				{...buttonProps}
 			>
 				{children}

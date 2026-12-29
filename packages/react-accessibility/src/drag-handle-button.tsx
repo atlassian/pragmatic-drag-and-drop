@@ -24,7 +24,7 @@ export const DragHandleButton: React.ForwardRefExoticComponent<
 ) {
 	return (
 		<DragHandleButtonBase ref={ref} {...buttonProps}>
-			<DragHandleVerticalIcon spacing="spacious" label={label} size="small" />
+			<DragHandleVerticalIcon color="currentColor" spacing="spacious" label={label} size="small" />
 		</DragHandleButtonBase>
 	);
 });

@@ -1,4 +1,5 @@
 import type { AllDragTypes, CleanupFn } from '../internal-types';
+import { once } from '../public-utils/once';
 
 type Entry<TypeKey extends AllDragTypes['type']> = {
 	typeKey: TypeKey;
@@ -44,7 +45,7 @@ export function register<TypeKey extends AllDragTypes['type']>(args: {
 }): CleanupFn {
 	const entry: Entry<TypeKey> = registerUsage(args);
 
-	return function unregister() {
+	return once(function unregister() {
 		entry.usageCount--;
 
 		if (entry.usageCount > 0) {
@@ -52,6 +53,8 @@ export function register<TypeKey extends AllDragTypes['type']>(args: {
 		}
 		// Only a single usage left, remove it
 		entry.unmount();
-		ledger.delete(args.typeKey);
-	};
+		if (ledger.get(args.typeKey) === entry) {
+			ledger.delete(args.typeKey);
+		}
+	});
 }

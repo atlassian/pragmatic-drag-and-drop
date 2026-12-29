@@ -31,7 +31,7 @@ const getPlaceholder = (container: HTMLElement) => {
 	return el;
 };
 
-const extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+let extractClosestEdge: jest.SpyInstance;
 
 function dragAndDrop({
 	handle,
@@ -57,7 +57,11 @@ function dragAndDrop({
 }
 
 beforeEach(() => {
-	extractClosestEdge.mockReturnValue(null);
+	extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge').mockReturnValue(null);
+});
+
+afterEach(() => {
+	extractClosestEdge.mockRestore();
 });
 
 describe('drop destination', () => {
@@ -65,10 +69,7 @@ describe('drop destination', () => {
 		it('should capture and report a11y violations', async () => {
 			const { container } = render(<Board />);
 
-			await expect(container).toBeAccessible({
-				// eslint-disable-next-line @atlassian/a11y/no-violation-count
-				violationCount: 1,
-			});
+			await expect(container).toBeAccessible();
 		});
 
 		it('should not move if dropped on backward edge', () => {

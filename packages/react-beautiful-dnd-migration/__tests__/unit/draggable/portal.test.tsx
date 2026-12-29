@@ -22,7 +22,15 @@ import {
 	simpleLift,
 } from '../ported-from-react-beautiful-dnd/unit/integration/_utils/controls';
 
-const extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+let extractClosestEdge: jest.SpyInstance;
+
+beforeEach(() => {
+	extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+});
+
+afterEach(() => {
+	extractClosestEdge.mockRestore();
+});
 
 // This file exposes one or more accessibility violations. Testing is currently skipped but violations need to
 // be fixed in a timely manner or result in escalation. Once all violations have been fixed, you can remove

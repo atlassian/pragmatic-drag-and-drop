@@ -24,15 +24,23 @@ function getRect({ x = 0, y = 0, width = 0, height = 0 }: DOMRectInit): DOMRect 
 	};
 }
 
-jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
-	this: HTMLElement,
-) {
-	return getRect({
-		x: 0,
-		y: 0,
-		width: parseFloat(this.style.width),
-		height: parseFloat(this.style.height),
-	});
+let getBoundingClientRectSpy: jest.SpyInstance;
+
+beforeEach(() => {
+	getBoundingClientRectSpy = jest
+		.spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+		.mockImplementation(function (this: HTMLElement) {
+			return getRect({
+				x: 0,
+				y: 0,
+				width: parseFloat(this.style.width),
+				height: parseFloat(this.style.height),
+			});
+		});
+});
+
+afterEach(() => {
+	getBoundingClientRectSpy.mockRestore();
 });
 
 it('should use dimensions changed in onBeforeCapture', () => {

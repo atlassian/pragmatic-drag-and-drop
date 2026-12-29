@@ -2193,10 +2193,10 @@
   dependencies:
     csstype "^3.2.3"
 
-"@compiled/react@^2.0.1":
-  version "2.0.1"
-  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@compiled/react/-/@compiled/react-2.0.1.tgz#52512f9892d1095e23b84bb49966bf3f67b8943b"
-  integrity sha512-Iiu2Hr8wcrjxY+5c/uxsEqLbQuN9Ps/X6eIf/Vk8XEx7O/2o2AKdRiU10VbXR8f/9OgShleGpjvlNksGh+9iuA==
+"@compiled/react@^2.1.0":
+  version "2.1.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@compiled/react/-/@compiled/react-2.1.0.tgz#57ee75a820e0b6650000936d619cf13e01fd5e4f"
+  integrity sha512-sdCpcMVZhiQKjz1RHMUY2sbMJUZkh3tawtA/y5Lnw060Hhxdjn8xJc3Vz9CFSOdPCG46t+6kKM3BjhY4JnM84g==
   dependencies:
     csstype "^3.2.4"
 

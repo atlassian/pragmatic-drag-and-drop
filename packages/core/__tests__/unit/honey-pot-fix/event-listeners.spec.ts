@@ -7,10 +7,10 @@ import { findHoneyPot } from './_util';
 
 afterEach(reset);
 
-const windowAddEventListener = jest.spyOn(window, 'addEventListener');
-const documentAddEventListener = jest.spyOn(document, 'addEventListener');
-const windowRemoveEventListener = jest.spyOn(window, 'removeEventListener');
-const documentRemoveEventListener = jest.spyOn(document, 'removeEventListener');
+let windowAddEventListener: jest.SpyInstance;
+let documentAddEventListener: jest.SpyInstance;
+let windowRemoveEventListener: jest.SpyInstance;
+let documentRemoveEventListener: jest.SpyInstance;
 
 function clearMocks() {
 	windowAddEventListener.mockClear();
@@ -19,7 +19,19 @@ function clearMocks() {
 	documentRemoveEventListener.mockClear();
 }
 
-beforeEach(() => clearMocks());
+beforeEach(() => {
+	windowAddEventListener = jest.spyOn(window, 'addEventListener');
+	documentAddEventListener = jest.spyOn(document, 'addEventListener');
+	windowRemoveEventListener = jest.spyOn(window, 'removeEventListener');
+	documentRemoveEventListener = jest.spyOn(document, 'removeEventListener');
+});
+
+afterEach(() => {
+	windowAddEventListener.mockRestore();
+	documentAddEventListener.mockRestore();
+	windowRemoveEventListener.mockRestore();
+	documentRemoveEventListener.mockRestore();
+});
 
 it('should cleanup event listeners when finished [not dropping on honey pot]', () => {
 	const [element] = getElements('div');

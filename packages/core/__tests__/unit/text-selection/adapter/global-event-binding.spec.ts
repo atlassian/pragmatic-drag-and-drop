@@ -5,14 +5,19 @@
 import { combine } from '../../../../src/public-utils/combine';
 import { appendToBody, firePointer, getElements, nativeDrag, reset } from '../../_util';
 
-let windowAddEventListener = jest.spyOn(window, 'addEventListener');
-let removeWindowEventListener = jest.spyOn(window, 'removeEventListener');
+let windowAddEventListener: jest.SpyInstance;
+let removeWindowEventListener: jest.SpyInstance;
 
 jest.resetModules();
 
+beforeEach(() => {
+	windowAddEventListener = jest.spyOn(window, 'addEventListener');
+	removeWindowEventListener = jest.spyOn(window, 'removeEventListener');
+});
+
 afterEach(() => {
-	windowAddEventListener.mockClear();
-	removeWindowEventListener.mockClear();
+	windowAddEventListener.mockRestore();
+	removeWindowEventListener.mockRestore();
 	jest.resetModules();
 });
 

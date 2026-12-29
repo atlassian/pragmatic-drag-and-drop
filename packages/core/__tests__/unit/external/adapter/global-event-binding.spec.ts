@@ -7,8 +7,8 @@ import { skipAutoA11yFile } from '@atlassian/a11y-jest-testing/skip-file-decorat
 import { combine } from '../../../../src/public-utils/combine';
 import { appendToBody, getElements, nativeDrag, reset, userEvent } from '../../_util';
 
-let addEventListener = jest.spyOn(window, 'addEventListener');
-let removeEventListener = jest.spyOn(window, 'removeEventListener');
+let addEventListener: jest.SpyInstance;
+let removeEventListener: jest.SpyInstance;
 
 jest.resetModules();
 
@@ -17,9 +17,14 @@ jest.resetModules();
 // the next line and associated import. For more information, see go/afm-a11y-tooling:jest
 skipAutoA11yFile();
 
+beforeEach(() => {
+	addEventListener = jest.spyOn(window, 'addEventListener');
+	removeEventListener = jest.spyOn(window, 'removeEventListener');
+});
+
 afterEach(() => {
-	addEventListener.mockClear();
-	removeEventListener.mockClear();
+	addEventListener.mockRestore();
+	removeEventListener.mockRestore();
 	jest.resetModules();
 });
 

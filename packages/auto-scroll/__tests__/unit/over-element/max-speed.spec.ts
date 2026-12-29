@@ -21,7 +21,7 @@ replaceRaf();
 
 const startTime = 0;
 let currentTime: number = startTime;
-jest.spyOn(Date, 'now').mockImplementation(() => currentTime);
+let dateNowSpy: jest.SpyInstance;
 
 beforeEach(reset);
 
@@ -29,6 +29,11 @@ beforeEach(() => {
 	// @ts-expect-error: raf-stub
 	requestAnimationFrame.reset();
 	currentTime = startTime;
+	dateNowSpy = jest.spyOn(Date, 'now').mockImplementation(() => currentTime);
+});
+
+afterEach(() => {
+	dateNowSpy.mockRestore();
 });
 
 function stepFrame({ frameDuration }: { frameDuration: number }) {

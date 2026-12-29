@@ -39,7 +39,7 @@ function List({ direction, onDragEnd }: { direction: Direction; onDragEnd: OnDra
 	);
 }
 
-const extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+let extractClosestEdge: jest.SpyInstance;
 
 describe('<Droppable /> closest edge behavior', () => {
 	beforeAll(() => {
@@ -47,7 +47,11 @@ describe('<Droppable /> closest edge behavior', () => {
 	});
 
 	beforeEach(() => {
-		extractClosestEdge.mockReset();
+		extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+	});
+
+	afterEach(() => {
+		extractClosestEdge.mockRestore();
 	});
 
 	const cases = [

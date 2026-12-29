@@ -14,11 +14,15 @@ import { isDragging } from '../../_utils/helpers';
 
 HTMLElement.prototype.scrollIntoView = jest.fn();
 
-const error = jest.spyOn(console, 'error').mockImplementation(() => {});
+let error: jest.SpyInstance;
+
+beforeEach(() => {
+	error = jest.spyOn(console, 'error').mockImplementation(() => {});
+});
 
 afterEach(() => {
 	mouse.cancel(document.body);
-	error.mockClear();
+	error.mockRestore();
 });
 
 /**

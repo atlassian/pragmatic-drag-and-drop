@@ -32,10 +32,7 @@ controls.forEach(({ controlId, control }) => {
 				it('should capture and report a11y violations', async () => {
 					const { container } = render(<Example />);
 
-					await expect(container).toBeAccessible({
-						// eslint-disable-next-line @atlassian/a11y/no-violation-count
-						violationCount: 1,
-					});
+					await expect(container).toBeAccessible();
 				});
 
 				it('should focus the drag handle with matching id after the drag starts', async () => {

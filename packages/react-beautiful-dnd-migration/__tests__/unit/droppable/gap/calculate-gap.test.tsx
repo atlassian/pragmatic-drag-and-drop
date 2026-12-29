@@ -50,16 +50,25 @@ const rectMap: Record<string, DOMRect> = {
 	'1': DOMRect.fromRect({ x: 0, y: 60, width: 100, height: 40 }),
 };
 
-// @ts-expect-error - TS2345 - Argument of type '(this: HTMLElement) => DOMRect | undefined' is not assignable to parameter of type '() => DOMRect'.
-jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
-	this: HTMLElement,
-) {
-	const testId = this.getAttribute('data-testid');
-	invariant(typeof testId === 'string');
-	return rectMap[testId];
+let getBoundingClientRectSpy: jest.SpyInstance;
+let getComputedStyle: jest.SpyInstance;
+
+beforeEach(() => {
+	getBoundingClientRectSpy = jest
+		.spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+		// @ts-expect-error - TS2345 - Argument of type '(this: HTMLElement) => DOMRect | undefined' is not assignable to parameter of type '() => DOMRect'.
+		.mockImplementation(function (this: HTMLElement) {
+			const testId = this.getAttribute('data-testid');
+			invariant(typeof testId === 'string');
+			return rectMap[testId];
+		});
+	getComputedStyle = jest.spyOn(window, 'getComputedStyle');
 });
 
-const getComputedStyle = jest.spyOn(window, 'getComputedStyle');
+afterEach(() => {
+	getBoundingClientRectSpy.mockRestore();
+	getComputedStyle.mockRestore();
+});
 
 describe('calculateGap()', () => {
 	it('should return the distance between elements', () => {

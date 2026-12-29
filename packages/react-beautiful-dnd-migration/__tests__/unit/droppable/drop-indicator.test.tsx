@@ -22,7 +22,15 @@ import {
 } from '../ported-from-react-beautiful-dnd/unit/integration/_utils/controls';
 import { isDragging } from '../ported-from-react-beautiful-dnd/unit/integration/_utils/helpers';
 
-const extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+let extractClosestEdge: jest.SpyInstance;
+
+beforeEach(() => {
+	extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+});
+
+afterEach(() => {
+	extractClosestEdge.mockRestore();
+});
 
 /**
  * This mock is required because jest does not implement `scrollIntoView`.

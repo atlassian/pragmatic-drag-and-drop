@@ -8,12 +8,14 @@ import type { DroppableProvided } from 'react-beautiful-dnd';
 
 import { DragDropContext, Droppable } from '../../../../../../src';
 
-jest.spyOn(console, 'error').mockImplementation(() => {});
+let consoleErrorSpy: jest.SpyInstance;
 
-afterAll(() => {
-	// @ts-expect-error
-	// eslint-disable-next-line no-console
-	console.error.mockReset();
+beforeEach(() => {
+	consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+});
+
+afterEach(() => {
+	consoleErrorSpy.mockRestore();
 });
 
 it('should throw if consumer has not provided a ref', () => {

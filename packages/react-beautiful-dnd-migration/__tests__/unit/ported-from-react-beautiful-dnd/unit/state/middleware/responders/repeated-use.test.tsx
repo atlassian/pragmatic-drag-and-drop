@@ -14,7 +14,15 @@ import { mouse } from '../../../integration/_utils/controls';
 
 jest.useFakeTimers();
 
-const extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+let extractClosestEdge: jest.SpyInstance;
+
+beforeEach(() => {
+	extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+});
+
+afterEach(() => {
+	extractClosestEdge.mockRestore();
+});
 
 function App(props: Partial<DragDropContextProps>) {
 	return (

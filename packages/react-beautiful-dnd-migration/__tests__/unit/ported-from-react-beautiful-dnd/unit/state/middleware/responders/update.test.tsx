@@ -12,7 +12,7 @@ import { setElementFromPoint } from '../../../../../_util';
 import { mouse } from '../../../integration/_utils/controls';
 import { isDragging } from '../../../integration/_utils/helpers';
 
-const extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+let extractClosestEdge: jest.SpyInstance;
 
 describe('onDragUpdate()', () => {
 	const items = Array.from({ length: 2 }, (_, index) => ({
@@ -52,9 +52,14 @@ describe('onDragUpdate()', () => {
 		);
 	}
 
+	beforeEach(() => {
+		extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+	});
+
 	afterEach(() => {
 		mouse.cancel(document.body);
 		onDragUpdate.mockClear();
+		extractClosestEdge.mockRestore();
 	});
 
 	it('should capture and report a11y violations', async () => {

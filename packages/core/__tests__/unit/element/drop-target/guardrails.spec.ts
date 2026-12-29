@@ -2,11 +2,15 @@ import { dropTargetForExternal } from '../../../../src/adapter/drop-target-for-e
 import { dropTargetForElements } from '../../../../src/adapter/element-adapter';
 import { getElements, reset } from '../../_util';
 
-const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+let warn: jest.SpyInstance;
 
 beforeEach(() => {
-	warn.mockClear();
+	warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
 	reset();
+});
+
+afterEach(() => {
+	warn.mockRestore();
 });
 
 it('should warn if registering two drop targets of the same type on an element', () => {

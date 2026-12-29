@@ -18,7 +18,15 @@ import { mouse } from '../../../integration/_utils/controls';
 // the next line and associated import. For more information, see go/afm-a11y-tooling:jest
 skipAutoA11yFile();
 
-const extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+let extractClosestEdge: jest.SpyInstance;
+
+beforeEach(() => {
+	extractClosestEdge = jest.spyOn(closestEdge, 'extractClosestEdge');
+});
+
+afterEach(() => {
+	extractClosestEdge.mockRestore();
+});
 
 function App(props: Partial<DragDropContextProps>) {
 	return (

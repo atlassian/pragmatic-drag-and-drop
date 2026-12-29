@@ -4,11 +4,15 @@ import { monitorForTextSelection } from '../../src/adapter/monitor-for-text-sele
 import { combine } from '../../src/public-utils/combine';
 import { appendToBody, getElements, nativeDrag, reset, userEvent } from './_util';
 
-const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+let warn: jest.SpyInstance;
 
 beforeEach(() => {
-	warn.mockClear();
+	warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
 	reset();
+});
+
+afterEach(() => {
+	warn.mockRestore();
 });
 
 it('should warn if a drag event is not setup correctly [element adapter]', () => {

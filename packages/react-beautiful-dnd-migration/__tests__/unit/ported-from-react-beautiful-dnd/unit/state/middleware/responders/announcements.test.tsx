@@ -19,7 +19,7 @@ skipAutoA11yFile();
 
 const { getDefaultMessage } = screenReader;
 
-const announce = jest.spyOn(liveRegion, 'announce');
+let announce: jest.SpyInstance;
 
 beforeAll(() => {
 	/**
@@ -117,7 +117,11 @@ cases.forEach((current: Case) => {
 		current.description ? `: ${current.description}` : ''
 	}`, () => {
 		beforeEach(() => {
-			announce.mockClear();
+			announce = jest.spyOn(liveRegion, 'announce');
+		});
+
+		afterEach(() => {
+			announce.mockRestore();
 		});
 
 		it('should announce with the default message if no responder is provided', () => {

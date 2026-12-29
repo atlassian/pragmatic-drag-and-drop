@@ -355,10 +355,7 @@ describe('keyboard dragging', () => {
 		it('should capture and report a11y violations', async () => {
 			const { container } = render(<VirtualBoardExample />);
 
-			await expect(container).toBeAccessible({
-				// eslint-disable-next-line @atlassian/a11y/no-violation-count
-				violationCount: 1,
-			});
+			await expect(container).toBeAccessible();
 		});
 
 		it('should allow moving down after lifting', () => {

@@ -37,13 +37,24 @@ function List() {
 	);
 }
 
-const autoScrollerStart = jest.spyOn(autoScroller, 'start');
-const autoScrollerUpdateInput = jest.spyOn(autoScroller, 'updateInput');
-const autoScrollerStop = jest.spyOn(autoScroller, 'stop');
+let autoScrollerStart: jest.SpyInstance;
+let autoScrollerUpdateInput: jest.SpyInstance;
+let autoScrollerStop: jest.SpyInstance;
 
 replaceRaf();
 
 describe('integration with @atlaskit/pragmatic-drag-and-drop-react-beautiful-dnd-autoscroll', () => {
+	beforeEach(() => {
+		autoScrollerStart = jest.spyOn(autoScroller, 'start');
+		autoScrollerUpdateInput = jest.spyOn(autoScroller, 'updateInput');
+		autoScrollerStop = jest.spyOn(autoScroller, 'stop');
+	});
+
+	afterEach(() => {
+		autoScrollerStart.mockRestore();
+		autoScrollerUpdateInput.mockRestore();
+		autoScrollerStop.mockRestore();
+	});
 	it('should capture and report a11y violations', async () => {
 		const { container } = render(<List />);
 

@@ -6,23 +6,30 @@ import { combine } from '../../../src/public-utils/combine';
 import { appendToBody, getElements } from '../_util';
 
 // The initiating "dragstart" event listener is added to the `document` for the element event listener
-const documentAddEventListener = jest.spyOn(document, 'addEventListener');
-const documentRemoveEventListener = jest.spyOn(document, 'removeEventListener');
+let documentAddEventListener: jest.SpyInstance;
+let documentRemoveEventListener: jest.SpyInstance;
 
 // Event listeners for the drag are added to the window
-const windowAddEventListener = jest.spyOn(window, 'addEventListener');
-const windowRemoveEventListener = jest.spyOn(window, 'removeEventListener');
+let windowAddEventListener: jest.SpyInstance;
+let windowRemoveEventListener: jest.SpyInstance;
 
 jest.resetModules();
 
 const mountWindowListenerCount = 1;
 const mountDocumentListenerCount = 1;
 
+beforeEach(() => {
+	documentAddEventListener = jest.spyOn(document, 'addEventListener');
+	documentRemoveEventListener = jest.spyOn(document, 'removeEventListener');
+	windowAddEventListener = jest.spyOn(window, 'addEventListener');
+	windowRemoveEventListener = jest.spyOn(window, 'removeEventListener');
+});
+
 afterEach(() => {
-	windowAddEventListener.mockClear();
-	windowRemoveEventListener.mockClear();
-	documentAddEventListener.mockClear();
-	documentRemoveEventListener.mockClear();
+	windowAddEventListener.mockRestore();
+	windowRemoveEventListener.mockRestore();
+	documentAddEventListener.mockRestore();
+	documentRemoveEventListener.mockRestore();
 	jest.resetModules();
 });
 

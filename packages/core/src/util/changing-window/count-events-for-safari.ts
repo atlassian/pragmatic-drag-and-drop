@@ -1,5 +1,6 @@
 import { bindAll } from 'bind-event-listener';
 
+import { getBindingsForBrokenDrags } from '../detect-broken-drag';
 import { isSafari } from '../is-safari';
 
 /* For "dragenter" events, the browser should set `relatedTarget` to the previous element.
@@ -108,7 +109,7 @@ export const symbols: {
 			{
 				type: 'dragleave',
 				listener: (event) => {
-					state.enterCount--;
+					state.enterCount = Math.max(0, state.enterCount - 1);
 					if (state.isOverWindow && state.enterCount === 0) {
 						// Patching the `event` object as it is shared with all event listeners
 						// The `event` object is shared with all event listeners for the event
@@ -117,6 +118,7 @@ export const symbols: {
 					}
 				},
 			},
+			...getBindingsForBrokenDrags({ onDragEnd: resetState }),
 		],
 		// using `capture: true` so that adding event listeners
 		// in bubble phase will have the correct symbols

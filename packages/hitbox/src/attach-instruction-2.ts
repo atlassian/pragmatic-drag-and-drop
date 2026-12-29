@@ -149,7 +149,7 @@ export function attachInstruction(
 		blocked: operations[operation] === 'blocked',
 		axis: axisValue,
 	};
-	const memoized: Instruction = memoizeInstruction(instruction);
+	const memoized: Instruction = memoizeInstruction(element, instruction);
 
 	return {
 		...userData,

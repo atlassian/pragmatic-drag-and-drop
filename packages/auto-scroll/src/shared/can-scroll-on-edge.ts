@@ -1,5 +1,14 @@
 import type { Edge } from '../internal-types';
 
+function isAxisScrollable(element: Element, axis: 'x' | 'y'): boolean {
+	if (typeof window === 'undefined' || typeof window.getComputedStyle !== 'function') {
+		return true;
+	}
+	const style = window.getComputedStyle(element);
+	const overflow = axis === 'x' ? style.overflowX : style.overflowY;
+	return overflow !== 'hidden' && overflow !== 'clip';
+}
+
 export const canScrollOnEdge: {
 	[key in Edge]: (element: Element) => boolean;
 } = {
@@ -11,11 +20,15 @@ export const canScrollOnEdge: {
 	// 🦊 Firefox 115.0: no fractional units
 
 	// we have some scroll we can move backwards into
-	top: (element) => element.scrollTop > 0,
+	top: (element) => isAxisScrollable(element, 'y') && element.scrollTop > 0,
 	// We have some scroll we can move forward into
-	right: (element) => Math.ceil(element.scrollLeft) + element.clientWidth < element.scrollWidth,
+	right: (element) =>
+		isAxisScrollable(element, 'x') &&
+		Math.ceil(element.scrollLeft) + element.clientWidth < element.scrollWidth,
 	// We have some scroll we can move forwards into
-	bottom: (element) => Math.ceil(element.scrollTop) + element.clientHeight < element.scrollHeight,
+	bottom: (element) =>
+		isAxisScrollable(element, 'y') &&
+		Math.ceil(element.scrollTop) + element.clientHeight < element.scrollHeight,
 	// we have some scroll we can move back into.
-	left: (element) => element.scrollLeft > 0,
+	left: (element) => isAxisScrollable(element, 'x') && element.scrollLeft > 0,
 };

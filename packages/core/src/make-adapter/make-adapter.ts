@@ -45,17 +45,22 @@ export function makeAdapter<DragType extends AllDragTypes>({
 		eventName: EventName;
 		payload: EventPayloadMap<DragType>[EventName];
 	}) {
-		// 1. forward the event to source
-		dispatchEventToSource?.(args);
+		try {
+			// 1. forward the event to source
+			dispatchEventToSource?.(args);
 
-		// 2. forward the event to relevant dropTargets
-		dropTargetAPI.dispatchEvent(args);
+			// 2. forward the event to relevant dropTargets
+			dropTargetAPI.dispatchEvent(args);
 
-		// 3. forward event to monitors
-		monitorAPI.dispatchEvent(args);
-
-		// 4. post consumer dispatch (used for honey pot fix)
-		onPostDispatch?.(args);
+			// 3. forward event to monitors
+			monitorAPI.dispatchEvent(args);
+		} finally {
+			if (args.eventName === 'onDrop') {
+				monitorAPI.clear();
+			}
+			// 4. post consumer dispatch (used for honey pot fix)
+			onPostDispatch?.(args);
+		}
 	}
 
 	function start({ event, dragType }: { event: DragEvent; dragType: DragType }) {

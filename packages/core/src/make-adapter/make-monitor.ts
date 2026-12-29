@@ -21,6 +21,7 @@ export function makeMonitor<DragType extends AllDragTypes>(): {
 		payload: EventPayloadMap<DragType>[EventName];
 	}) => void;
 	monitorForConsumers: (args: MonitorArgs<DragType>) => CleanupFn;
+	clear: () => void;
 } {
 	const registry = new Set<MonitorArgs<DragType>>();
 
@@ -87,22 +88,30 @@ export function makeMonitor<DragType extends AllDragTypes>(): {
 			return;
 		}
 
-		// Creating an array from the set _before_ iterating
-		// This is so that monitors added during the current event will not be called.
-		// This behaviour matches native EventTargets where an event listener
-		// cannot add another event listener during an active event to the same
-		// event target in the same event (for us we have a single global event target)
-		const active: MonitorArgs<DragType>[] = Array.from(dragging.active);
-		for (const monitor of active) {
-			// A monitor can be removed by another monitor during an event.
-			// We need to check that the monitor is still registered before calling it
-			if (dragging.active.has(monitor)) {
-				// @ts-expect-error: I cannot get this type working!
-				monitor[eventName]?.(payload);
+		try {
+			// Creating an array from the set _before_ iterating
+			// This is so that monitors added during the current event will not be called.
+			// This behaviour matches native EventTargets where an event listener
+			// cannot add another event listener during an active event to the same
+			// event target in the same event (for us we have a single global event target)
+			const active: MonitorArgs<DragType>[] = Array.from(dragging.active);
+			for (const monitor of active) {
+				// A monitor can be removed by another monitor during an event.
+				// We need to check that the monitor is still registered before calling it
+				if (dragging.active.has(monitor)) {
+					// @ts-expect-error: I cannot get this type working!
+					monitor[eventName]?.(payload);
+				}
+			}
+		} finally {
+			if (eventName === 'onDrop') {
+				clear();
 			}
 		}
+	}
 
-		if (eventName === 'onDrop') {
+	function clear() {
+		if (dragging) {
 			dragging.active.clear();
 			dragging = null;
 		}
@@ -111,5 +120,6 @@ export function makeMonitor<DragType extends AllDragTypes>(): {
 	return {
 		dispatchEvent,
 		monitorForConsumers,
+		clear,
 	};
 }

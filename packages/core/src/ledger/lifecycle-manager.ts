@@ -152,12 +152,14 @@ function start<DragType extends AllDragTypes>({
 			updateState({ dropTargets: [], input: state.current.input });
 		}
 
-		dispatch.drop({
-			current: state.current,
-			updatedSourcePayload: null,
-		});
-
-		finish();
+		try {
+			dispatch.drop({
+				current: state.current,
+				updatedSourcePayload: null,
+			});
+		} finally {
+			finish();
+		}
 	}
 
 	function finish() {
@@ -286,15 +288,17 @@ function start<DragType extends AllDragTypes>({
 					// applying the latest drop effect to the event
 					setDropEffectOnEvent({ event, current: state.current.dropTargets });
 
-					dispatch.drop({
-						current: state.current,
-						// When dropping something native, we need to extract the latest
-						// `.items` from the "drop" event as it is now accessible
-						updatedSourcePayload:
-							dragType.type === 'external' ? dragType.getDropPayload(event) : null,
-					});
-
-					finish();
+					try {
+						dispatch.drop({
+							current: state.current,
+							// When dropping something native, we need to extract the latest
+							// `.items` from the "drop" event as it is now accessible
+							updatedSourcePayload:
+								dragType.type === 'external' ? dragType.getDropPayload(event) : null,
+						});
+					} finally {
+						finish();
+					}
 				},
 			},
 			{

@@ -19,9 +19,11 @@
     "./create-auto-scroller": "./src/createAutoScroller.tsx"
   },
   "dependencies": {
-    "@atlaskit/pragmatic-drag-and-drop": "^4.0.0",
     "@babel/runtime": "^7.0.0",
     "css-box-model": "^1.2.0"
+  },
+  "peerDependencies": {
+    "@atlaskit/pragmatic-drag-and-drop": "^4.0.0"
   },
   "devDependencies": {
     "@emotion/react": "^11.7.1",

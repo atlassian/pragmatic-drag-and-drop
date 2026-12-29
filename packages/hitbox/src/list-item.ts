@@ -13,7 +13,9 @@ export type Instruction = {
 }[Operation];
 
 // using a symbol so we can guarantee a key with a unique value
-export const uniqueKey: any = Symbol('list-item-instruction');
+export const uniqueKey: any = Symbol.for(
+	'@atlaskit/pragmatic-drag-and-drop-hitbox/list-item-instruction',
+);
 
 export const axisLookup = {
 	vertical: {

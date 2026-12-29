@@ -11,7 +11,7 @@ export type Edge = EdgeRaw;
  * @deprecated This implementation detail will be removed in a future release.
  */
 // using a symbol so we can guarantee a key with a unique value
-export const uniqueKey: any = Symbol('closestEdge');
+export const uniqueKey: any = Symbol.for('@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge');
 
 /**
  * @deprecated Import `attachClosestEdge` from `@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge` instead.

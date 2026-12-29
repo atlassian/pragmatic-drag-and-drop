@@ -12,11 +12,19 @@ type WhileDragging = {
 } | null;
 
 const scrollElement = (element: Element, change: Position) => {
-	element.scrollBy(change.x, change.y);
+	element.scrollBy({
+		left: change.x,
+		top: change.y,
+		behavior: 'instant',
+	});
 };
 
 const scrollWindow = (change: Position) => {
-	window.scrollBy(change.x, change.y);
+	window.scrollBy({
+		left: change.x,
+		top: change.y,
+		behavior: 'instant',
+	});
 };
 
 export const createAutoScroller = (): {
@@ -62,6 +70,10 @@ export const createAutoScroller = (): {
 		input: Input;
 		behavior?: ScrollBehavior;
 	}): void => {
+		if (dragging) {
+			stop();
+		}
+
 		const dragStartTime: number = Date.now();
 
 		dragging = {

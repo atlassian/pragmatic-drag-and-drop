@@ -36,7 +36,7 @@ export function makeDropTarget<DragType extends AllDragTypes>({
 
 	function dropTargetForConsumers(args: DropTargetArgs<DragType>) {
 		// Guardrail: warn if the draggable element is already registered
-		if (process.env.NODE_ENV !== 'production') {
+		if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 			const existing = registry.get(args.element);
 			if (existing) {
 				// eslint-disable-next-line no-console

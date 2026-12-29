@@ -51,7 +51,7 @@ export const adapter: {
 					// Including this code on "test" and "development" environments:
 					// - Browser tests commonly run against "development" builds
 					// - Unit tests commonly run in "test"
-					if (process.env.NODE_ENV !== 'production') {
+					if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 						// eslint-disable-next-line no-console
 						console.warn(
 							`

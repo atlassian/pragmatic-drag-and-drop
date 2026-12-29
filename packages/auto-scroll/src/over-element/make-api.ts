@@ -31,7 +31,7 @@ export function makeApi<DragType extends AllDragTypes>({
 		// I thought of adding the warning as I think it would be a more common pitfall
 		// to accidentally register auto scrolling on the wrong element
 		// If requested, we could provide a mechanism to opt out of this warning
-		if (process.env.NODE_ENV !== 'production') {
+		if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 			const { overflowX, overflowY }: CSSStyleDeclaration = window.getComputedStyle(args.element);
 			const isScrollable =
 				overflowX === 'auto' ||
@@ -48,7 +48,7 @@ export function makeApi<DragType extends AllDragTypes>({
 		}
 
 		// Warn if there is an existing registration
-		if (process.env.NODE_ENV !== 'production') {
+		if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 			const existing = elementRegistry.get(args.element);
 			if (existing) {
 				// eslint-disable-next-line no-console

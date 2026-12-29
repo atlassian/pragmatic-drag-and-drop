@@ -89,3 +89,43 @@ test('moving backwards', () => {
 		// C moved ['A', 'C', 'B']
 	).toEqual(1);
 });
+
+test('invalid negative indices less than -1 should return startIndex', () => {
+	expect(
+		getReorderDestinationIndex({
+			startIndex: -2,
+			indexOfTarget: 1,
+			closestEdgeOfTarget: 'bottom',
+			axis: 'vertical',
+		}),
+	).toEqual(-2);
+
+	expect(
+		getReorderDestinationIndex({
+			startIndex: 1,
+			indexOfTarget: -3,
+			closestEdgeOfTarget: 'bottom',
+			axis: 'vertical',
+		}),
+	).toEqual(1);
+});
+
+test('cross-axis closestEdgeOfTarget should fall back to indexOfTarget instead of treating edge as top/left', () => {
+	expect(
+		getReorderDestinationIndex({
+			startIndex: 0,
+			indexOfTarget: 2,
+			closestEdgeOfTarget: 'right',
+			axis: 'vertical',
+		}),
+	).toEqual(2);
+
+	expect(
+		getReorderDestinationIndex({
+			startIndex: 0,
+			indexOfTarget: 2,
+			closestEdgeOfTarget: 'bottom',
+			axis: 'horizontal',
+		}),
+	).toEqual(2);
+});

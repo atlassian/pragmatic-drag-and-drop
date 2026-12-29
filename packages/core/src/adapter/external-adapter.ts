@@ -230,7 +230,12 @@ export type ExternalMonitorGetFeedbackArgs = MonitorGetFeedbackArgs<ExternalDrag
 	// we always keep this event listener active
 	bind(window, {
 		type: 'dragstart',
-		listener() {
+		listener(event: DragEvent) {
+			// If `dragstart` was cancelled (e.g. `canDrag: () => false` or outside a dragHandle),
+			// no drag will start and no `dragend` event will fire.
+			if (event.defaultPrevented) {
+				return;
+			}
 			// something bad has happened if this is true!
 			if (state.type !== 'idle') {
 				return;
@@ -243,8 +248,8 @@ export type ExternalMonitorGetFeedbackArgs = MonitorGetFeedbackArgs<ExternalDrag
 				cleanup: bindEndEvents(),
 			};
 		},
-		// binding in the capture phase so these listeners are called
-		// before our listeners in the adapters `mount` function
-		options: { capture: true },
+		// Binding in the bubble phase so we can observe `event.defaultPrevented`
+		// after element/document listeners have had a chance to cancel the drag.
+		options: { capture: false },
 	});
 })();

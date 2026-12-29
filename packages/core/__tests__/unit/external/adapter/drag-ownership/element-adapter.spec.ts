@@ -168,3 +168,47 @@ test('dragging a draggable into a new window should not trigger a native drag if
 
 	cleanup();
 });
+
+test('a cancelled local dragstart should not block a subsequent external drag', () => {
+	const [A] = getElements('div');
+	const ordered: string[] = [];
+
+	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
+		appendToBody(A),
+		draggable({
+			// @ts-expect-error - TS2322 - Value may be undefined.
+			element: A,
+			canDrag: () => false,
+		}),
+		monitorForExternal({
+			onDragStart: () => ordered.push('monitor(external):start'),
+			onDrop: () => ordered.push('monitor(external):drop'),
+		}),
+	);
+
+	// Attempt local drag that gets cancelled (browser never fires dragend)
+	const dragStart = new DragEvent('dragstart', {
+		bubbles: true,
+		cancelable: true,
+	});
+	// @ts-expect-error - TS18048 - Value may be undefined.
+	A.dispatchEvent(dragStart);
+	expect(dragStart.defaultPrevented).toBe(true);
+
+	// Immediately start an external drag entering the window
+	const dragEnter = new DragEvent('dragenter', {
+		bubbles: true,
+		cancelable: true,
+	});
+	dragEnter.dataTransfer?.items.add('Hello', 'text/plain');
+	window.dispatchEvent(dragEnter);
+	// @ts-expect-error
+	requestAnimationFrame.step();
+
+	expect(ordered).toEqual(['monitor(external):start']);
+
+	// Clean up external drag
+	fireEvent.dragLeave(window, { relatedTarget: null });
+	cleanup();
+});

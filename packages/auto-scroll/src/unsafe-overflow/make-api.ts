@@ -4,6 +4,7 @@ import type {
 	CleanupFn,
 	MonitorArgs,
 } from '@atlaskit/pragmatic-drag-and-drop/internal-types';
+import { once } from '@atlaskit/pragmatic-drag-and-drop/once';
 
 import { getScheduler } from '../shared/scheduler';
 import { tryOverflowScrollElements } from './try-overflow-scroll';
@@ -19,9 +20,14 @@ export function makeApi<DragType extends AllDragTypes>({
 	const ledger: Map<Element, UnsafeOverflowAutoScrollArgs<DragType>> = new Map();
 
 	function unsafeOverflowAutoScroll(args: UnsafeOverflowAutoScrollArgs<DragType>): CleanupFn {
-		ledger.set(args.element, args);
+		const entry = { ...args };
+		ledger.set(args.element, entry);
 
-		return () => ledger.delete(args.element);
+		return once(() => {
+			if (ledger.get(args.element) === entry) {
+				ledger.delete(args.element);
+			}
+		});
 	}
 
 	function onFrame({

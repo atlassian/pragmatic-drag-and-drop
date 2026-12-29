@@ -79,3 +79,24 @@ it('should keep the original function type', () => {
 
 	expectType<typeof add>(addOnce);
 });
+
+it('should release reference to the wrapped function after first execution', async () => {
+	let ref: WeakRef<{ payload: string }> | undefined;
+
+	const wrapped = (() => {
+		const captured = { payload: 'large-closure-state' };
+		ref = new WeakRef(captured);
+		return once(() => captured.payload.length);
+	})();
+
+	expect(wrapped()).toBe('large-closure-state'.length);
+	expect(wrapped()).toBe('large-closure-state'.length);
+
+	if (typeof global.gc === 'function') {
+		// Allow V8 to collect unreferenced closures
+		global.gc();
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		global.gc();
+		expect(ref?.deref()).toBeUndefined();
+	}
+});

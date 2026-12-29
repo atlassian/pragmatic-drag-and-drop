@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { batchUpdatesForReact16 } from '../utils/batch-updates-for-react-16';
 
@@ -14,6 +14,11 @@ type Scheduler = {
 	 * Calls the queue of functions synchronously, and cancels the pending timeouts.
 	 */
 	flush(): void;
+
+	/**
+	 * Cancels any pending timeout and discards queued callbacks.
+	 */
+	cancel(): void;
 };
 
 type Queue =
@@ -74,7 +79,15 @@ function createScheduler(): Scheduler {
 		});
 	};
 
-	return { schedule, flush };
+	const cancel = () => {
+		if (queue.status === 'idle') {
+			return;
+		}
+		clearTimeout(queue.timeoutId);
+		queue = idleQueue;
+	};
+
+	return { schedule, flush, cancel };
 }
 
 /**
@@ -84,5 +97,10 @@ function createScheduler(): Scheduler {
  */
 export function useScheduler(): Scheduler {
 	const [scheduler] = useState(createScheduler);
+	useEffect(() => {
+		return () => {
+			scheduler.cancel();
+		};
+	}, [scheduler]);
 	return scheduler;
 }

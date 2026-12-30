@@ -1,9 +1,6 @@
-import React, { type ReactElement, useCallback, useEffect, useRef } from 'react';
+import React, { type ReactElement, useCallback, useEffect } from 'react';
 
 import { bind } from 'bind-event-listener';
-
-import { monitorForElements } from '@atlaskit/pragmatic-drag-and-drop/adapter/element-adapter';
-import { combine } from '@atlaskit/pragmatic-drag-and-drop/utils/combine';
 
 import { error, warning } from '../dev-warning';
 import { cancelPointerDrag } from './cancel-drag';
@@ -20,8 +17,6 @@ type ErrorBoundaryProps = {
  * This component holds the actual error boundary logic.
  */
 function ErrorBoundaryInner({ children, dragController }: ErrorBoundaryProps) {
-	const isDraggingRef = useRef(false);
-
 	const handleWindowError = useCallback(
 		(event: ErrorEvent) => {
 			const dragState = dragController.getDragState();
@@ -60,17 +55,7 @@ function ErrorBoundaryInner({ children, dragController }: ErrorBoundaryProps) {
 	);
 
 	useEffect(() => {
-		return combine(
-			monitorForElements({
-				onDragStart() {
-					isDraggingRef.current = true;
-				},
-				onDrop() {
-					isDraggingRef.current = false;
-				},
-			}),
-			bind(window, { type: 'error', listener: handleWindowError as any }),
-		);
+		return bind(window, { type: 'error', listener: handleWindowError as any });
 	}, [handleWindowError]);
 
 	return children;
@@ -93,8 +78,9 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps> {
 		throw err;
 	}
 
-	static getDerivedStateFromError(): void {
-		// Intentionally blank, because this method needs to be defined
+	static getDerivedStateFromError(): null {
+		// Intentionally returning null; this method needs to be defined for React error boundaries
+		return null;
 	}
 
 	render(): React.JSX.Element {

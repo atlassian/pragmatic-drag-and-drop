@@ -85,14 +85,18 @@ function makeScheduler<DragType extends AllDragTypes>(
 			y: latestArgs.location.current.input.clientY,
 		});
 
-		clearUnusedEngagements(() => {
-			callbacks.forEach((onFrame) =>
-				onFrame({ underUsersPointer, latestArgs, timeSinceLastFrame }),
-			);
-		});
-
-		state.timeLastFrameFinished = timeLastFrameFinished;
-		state.frameId = requestAnimationFrame(loop);
+		try {
+			clearUnusedEngagements(() => {
+				callbacks.forEach((onFrame) =>
+					onFrame({ underUsersPointer, latestArgs, timeSinceLastFrame }),
+				);
+			});
+		} finally {
+			if (state.type === 'running') {
+				state.timeLastFrameFinished = timeLastFrameFinished;
+				state.frameId = requestAnimationFrame(loop);
+			}
+		}
 	}
 
 	function reset() {

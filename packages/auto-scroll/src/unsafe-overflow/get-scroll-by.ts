@@ -44,6 +44,13 @@ function getHitboxSpacing(provided: ProvidedHitboxSpacing): HitboxSpacing {
 	};
 }
 
+const providedKeyForEdge: Record<Edge, keyof ProvidedHitboxSpacing> = {
+	top: 'forTopEdge',
+	right: 'forRightEdge',
+	bottom: 'forBottomEdge',
+	left: 'forLeftEdge',
+};
+
 export function getScrollBy<DragType extends AllDragTypes>({
 	entry,
 	timeSinceLastFrame,
@@ -69,10 +76,15 @@ export function getScrollBy<DragType extends AllDragTypes>({
 	// 2. We want overflow scrolling to start before the user has entered the bounds of the element
 	//     Otherwise we could search upwards in the DOM from the `elementFromPoint`
 	const clientRect: DOMRect = entry.element.getBoundingClientRect();
-	const overflow = getHitboxSpacing(entry.getOverflow());
+	const provided = entry.getOverflow();
+	const overflow = getHitboxSpacing(provided);
 
 	const inHitboxForEdge: HitboxForEdge[] = edges
 		.map((edge): HitboxForEdge | false => {
+			if (!provided[providedKeyForEdge[edge]]) {
+				return false;
+			}
+
 			const { insideOfEdge, outsideOfEdge } = getHitbox[edge]({
 				clientRect,
 				overflow,

@@ -274,3 +274,22 @@ test('setData("url", data) should convert the format to lower "text/uri-list"', 
 		done();
 	});
 });
+
+test('clearData(format) should not remove File items and setData should update string items alongside files', () => {
+	const dataTransfer = new DataTransfer();
+	const file = new File(['hello'], 'hello.txt', { type: 'text/plain' });
+	dataTransfer.items.add(file);
+	dataTransfer.setData('text/plain', 'first');
+
+	// Updating string data with the same MIME type must preserve the File and not throw
+	expect(() => dataTransfer.setData('text/plain', 'second')).not.toThrow();
+	expect(dataTransfer.getData('text/plain')).toBe('second');
+	expect(dataTransfer.files.length).toBe(1);
+	expect(dataTransfer.files[0]).toBe(file);
+
+	// clearData('text/plain') must remove only the string item, preserving the File
+	dataTransfer.clearData('text/plain');
+	expect(dataTransfer.getData('text/plain')).toBe('');
+	expect(dataTransfer.files.length).toBe(1);
+	expect(dataTransfer.files[0]).toBe(file);
+});

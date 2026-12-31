@@ -234,7 +234,7 @@
 				const actualFormat = getFullFormat(format).format;
 				const index = Array.from(this.items).findIndex((item) => {
 					// Note: can never clear files with `clearData`
-					return item.type === actualFormat;
+					return item.kind === 'string' && item.type === actualFormat;
 				});
 				if (index !== -1) {
 					this.items.remove(index);

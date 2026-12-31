@@ -192,24 +192,26 @@ export function makeDropTarget<DragType extends AllDragTypes>({
 		onDragStart: notifyCurrent,
 		onDrop: notifyCurrent,
 		onDropTargetChange: ({ payload }) => {
-			const isCurrent = new Set<Element>(
-				payload.location.current.dropTargets.map((record) => record.element),
+			const currentByElement = new Map<Element, DropTargetRecord>(
+				payload.location.current.dropTargets.map((record) => [record.element, record]),
 			);
 
 			const visited = new Set<Element>();
 			for (const record of payload.location.previous.dropTargets) {
 				visited.add(record.element);
 				const entry = registry.get(record.element);
-				const isOver: boolean = isCurrent.has(record.element);
+				const currentRecord = currentByElement.get(record.element);
 
 				const args = {
 					...payload,
-					self: record,
+					// Use the latest current record when the drop target is still active,
+					// and fall back to the previous record when it has been left
+					self: currentRecord ?? record,
 				};
 				entry?.onDropTargetChange?.(args);
 
 				// if we cannot find the drop target in the current array, then it has been left
-				if (!isOver) {
+				if (!currentRecord) {
 					entry?.onDragLeave?.(args);
 				}
 			}

@@ -3,17 +3,19 @@ export function once<TFunc extends (...args: any[]) => any>(
 	fn: TFunc,
 ): (this: ThisParameterType<TFunc>, ...args: Parameters<TFunc>) => ReturnType<TFunc> {
 	let cache: { result: ReturnType<TFunc> } | null = null;
+	let target: TFunc | null = fn;
 
 	return function wrapped(
 		this: ThisParameterType<TFunc>,
 		...args: Parameters<TFunc>
 	): ReturnType<TFunc> {
-		if (!cache) {
-			const result = fn.apply(this, args);
+		if (!cache && target) {
+			const result = target.apply(this, args);
 			cache = {
 				result: result,
 			};
+			target = null;
 		}
-		return cache.result;
+		return cache!.result;
 	};
 }

@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react';
-
 /**
  * Resets user agent styles for `[popover]` elements.
  *
@@ -29,11 +27,11 @@ import type { CSSProperties } from 'react';
  * - Chromium and Firefox tolerate `fit-content` here, but `auto` is safe
  *   everywhere and matches our non-popover path
  */
-export const popoverResetUserAgentStyles: CSSProperties = {
+export const popoverResetUserAgentStyles: Partial<CSSStyleDeclaration> = {
 	inset: 'unset',
 	border: 'none',
-	padding: 0,
-	margin: 0,
+	padding: '0',
+	margin: '0',
 	overflow: 'visible',
 	color: 'inherit',
 	background: 'transparent',

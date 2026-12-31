@@ -107,11 +107,17 @@ export function DragDropContext({
 		[droppableRegistry],
 	);
 
+	const restoreFocusFrameIdRef = useRef<number | null>(null);
+
 	useEffect(() => {
 		/**
 		 * If there is a drag when the context unmounts, cancel it.
 		 */
 		return () => {
+			if (restoreFocusFrameIdRef.current !== null) {
+				cancelAnimationFrame(restoreFocusFrameIdRef.current);
+				restoreFocusFrameIdRef.current = null;
+			}
 			const { isDragging } = getDragState();
 			if (isDragging) {
 				cancelPointerDrag();
@@ -220,6 +226,11 @@ export function DragDropContext({
 				 * reasonable than an invariant.
 				 */
 				return;
+			}
+
+			if (restoreFocusFrameIdRef.current !== null) {
+				cancelAnimationFrame(restoreFocusFrameIdRef.current);
+				restoreFocusFrameIdRef.current = null;
 			}
 
 			const before: BeforeCapture = {
@@ -408,14 +419,18 @@ export function DragDropContext({
 			announce(getMessage());
 
 			if (restoreFocusTo) {
+				if (restoreFocusFrameIdRef.current !== null) {
+					cancelAnimationFrame(restoreFocusFrameIdRef.current);
+				}
 				/**
 				 * The `requestAnimationFrame` matches `react-beautiful-dnd`.
 				 *
 				 * It is required to wait for React state updates to have taken effect.
 				 * Otherwise we might try to focus an element that no longer exists.
 				 */
-				requestAnimationFrame(() => {
-					const dragHandle = findDragHandle({ contextId, draggableId });
+				restoreFocusFrameIdRef.current = requestAnimationFrame(() => {
+					restoreFocusFrameIdRef.current = null;
+					const dragHandle = findDragHandle({ contextId, draggableId: restoreFocusTo });
 					if (!dragHandle) {
 						return;
 					}

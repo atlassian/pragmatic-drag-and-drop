@@ -198,6 +198,10 @@ export function Draggable({
 
 		return draggable({
 			canDrag({ input }) {
+				if (isDragging) {
+					return false;
+				}
+
 				/**
 				 * Do not start a drag if any modifier key is pressed.
 				 * This matches the behavior of `react-beautiful-dnd`.
@@ -219,7 +223,7 @@ export function Draggable({
 					return !isAnInteractiveElement(dragHandle, elementUnderPointer);
 				}
 
-				return !isDragging;
+				return true;
 			},
 			element,
 			dragHandle,

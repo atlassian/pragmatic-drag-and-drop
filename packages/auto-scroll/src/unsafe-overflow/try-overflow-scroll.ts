@@ -55,7 +55,10 @@ export function tryOverflowScrollElements<DragType extends AllDragTypes>({
 		});
 
 		if (scrollBy) {
-			entry.element.scrollBy(scrollBy);
+			entry.element.scrollBy({
+				...scrollBy,
+				behavior: 'instant' as ScrollBehavior,
+			});
 		}
 	}
 }

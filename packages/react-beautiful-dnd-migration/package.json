@@ -19,7 +19,7 @@
     "@atlaskit/motion": "^10.0.0",
     "@atlaskit/radio": "^10.2.0",
     "@testing-library/dom": "^10.1.0",
-    "@testing-library/react": "^16.3.0",
+    "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.4.3",
     "@types/react-beautiful-dnd": "^13.1.4",
     "@types/react-window": "^1.8.5",

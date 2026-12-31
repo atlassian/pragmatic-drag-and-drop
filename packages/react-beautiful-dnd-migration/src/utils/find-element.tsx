@@ -18,7 +18,7 @@ type SelectorFragment = { attribute: string; value?: string };
  */
 function getSelector(...fragments: SelectorFragment[]): string {
 	const parts = fragments.map(({ attribute, value }) => {
-		if (value) {
+		if (value !== undefined) {
 			// `CSS.escape` is widely supported, the lint rule is wrong.
 			// It avoids problems caused by some values which are not valid in
 			// selectors.

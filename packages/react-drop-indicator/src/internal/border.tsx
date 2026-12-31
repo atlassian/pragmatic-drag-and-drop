@@ -3,7 +3,7 @@
  * @jsx jsx
  */
 
-import type { CSSProperties } from 'react';
+import type { CSSProperties, JSX } from 'react';
 
 import { css, jsx } from '@compiled/react';
 
@@ -21,6 +21,9 @@ const styles = css({
 
 	// We don't want to cause any additional 'dragenter' events
 	pointerEvents: 'none',
+
+	// Ensure border indicator renders above adjacent siblings (parity with Line)
+	zIndex: 1,
 
 	border: 'var(--stroke-width) solid var(--stroke-color)',
 	borderRadius: 'var(--border-radius)',

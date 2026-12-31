@@ -4,7 +4,7 @@
  * @jsx jsx
  */
 
-import type { CSSProperties } from 'react';
+import type { CSSProperties, JSX } from 'react';
 
 import { cssMap, jsx } from '@compiled/react';
 

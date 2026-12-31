@@ -2,6 +2,7 @@ import { fireEvent } from '@testing-library/dom';
 
 import { draggable, dropTargetForElements } from '../../../src/adapter/element-adapter';
 import { getElementFromPointWithoutHoneypot } from '../../../src/honey-pot-fix/get-element-from-point-without-honey-pot';
+import { honeyPotDataAttribute } from '../../../src/honey-pot-fix/honey-pot-data-attribute';
 import { combine } from '../../../src/public-utils/combine';
 import {
 	appendToBody,
@@ -71,6 +72,25 @@ it('should return the second top most item if the top item is the honey pot', ()
 	expect(document.elementsFromPoint(2, 2)).toEqual(path);
 	// Enabling direct usage of `elementFromPoint`
 	expect(document.elementFromPoint(2, 2)).toBe(honeyPot);
+
+	cleanup();
+});
+
+it('should skip multiple stacked honey pot elements to find the underlying element', () => {
+	const [honeyPot1, honeyPot2, element] = getElements('div');
+	// @ts-expect-error - TS18048 - Value may be undefined.
+	honeyPot1.setAttribute(honeyPotDataAttribute, 'true');
+	// @ts-expect-error - TS18048 - Value may be undefined.
+	honeyPot2.setAttribute(honeyPotDataAttribute, 'true');
+
+	const cleanup = combine(
+		// @ts-expect-error - TS2345 - Value may be undefined.
+		appendToBody(honeyPot1, honeyPot2, element),
+		// @ts-expect-error - TS2322 - Value may be undefined.
+		setElementFromPointWithPath([honeyPot1, honeyPot2, element]),
+	);
+
+	expect(getElementFromPointWithoutHoneypot({ x: 2, y: 2 })).toBe(element);
 
 	cleanup();
 });

@@ -12,7 +12,7 @@ export function getReorderDestinationIndex({
 	axis: 'vertical' | 'horizontal';
 }): number {
 	// invalid index's
-	if (startIndex === -1 || indexOfTarget === -1) {
+	if (startIndex < 0 || indexOfTarget < 0) {
 		return startIndex;
 	}
 
@@ -22,6 +22,15 @@ export function getReorderDestinationIndex({
 	}
 
 	if (closestEdgeOfTarget == null) {
+		return indexOfTarget;
+	}
+
+	const isValidEdgeForAxis: boolean =
+		axis === 'vertical'
+			? closestEdgeOfTarget === 'top' || closestEdgeOfTarget === 'bottom'
+			: closestEdgeOfTarget === 'left' || closestEdgeOfTarget === 'right';
+
+	if (!isValidEdgeForAxis) {
 		return indexOfTarget;
 	}
 

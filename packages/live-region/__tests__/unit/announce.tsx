@@ -85,4 +85,37 @@ describe('announce', () => {
 		// Now there has been a complete `announceDelay` since the second message was queued
 		expect(node).toHaveTextContent('second');
 	});
+
+	it('should clear existing text before re-announcing an identical consecutive message', () => {
+		const msg = 'Cannot move item further up';
+		liveRegion.announce(msg);
+		jest.advanceTimersByTime(announceDelay);
+		const node = screen.getByRole('status');
+		expect(node).toHaveTextContent(msg);
+
+		// Calling announce with the exact same message must clear the node first
+		// so assistive technologies observe a fresh DOM mutation
+		liveRegion.announce(msg);
+		expect(node.textContent).toBe('');
+
+		jest.advanceTimersByTime(announceDelay);
+		expect(node).toHaveTextContent(msg);
+	});
+
+	it('should recreate the live region if the existing node was detached externally', () => {
+		liveRegion.announce('initial');
+		jest.advanceTimersByTime(announceDelay);
+		const originalNode = screen.getByRole('status');
+
+		// Simulate external DOM removal (e.g. body reset / micro-frontend swap)
+		originalNode.remove();
+		expect(originalNode.isConnected).toBe(false);
+
+		liveRegion.announce('after detach');
+		jest.advanceTimersByTime(announceDelay);
+
+		const recreatedNode = screen.getByRole('status');
+		expect(recreatedNode).toBeInTheDocument();
+		expect(recreatedNode).toHaveTextContent('after detach');
+	});
 });

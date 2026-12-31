@@ -45,7 +45,7 @@ function createNode(): HTMLElement {
  * Returns the live region node, creating one if necessary.
  */
 function getNode(): HTMLElement {
-	if (node === null) {
+	if (node === null || !node.isConnected) {
 		node = createNode();
 	}
 	return node;
@@ -64,11 +64,19 @@ function tryClearTimer() {
  * Announces the provided message to assistive technology.
  */
 export function announce(message: string): void {
+	if (typeof document === 'undefined' || !document.body) {
+		return;
+	}
+
 	/**
 	 * Calling this immediately to ensure a node exists and has time to be parsed
 	 * and exposed in the accessibility tree.
+	 *
+	 * Clearing existing text ensures that consecutive identical announcements
+	 * still produce a DOM text change for assistive technologies.
 	 */
-	getNode();
+	const liveNode = getNode();
+	liveNode.textContent = '';
 
 	/**
 	 * Updating the message in a timeout so that it's less likely to be interrupted.
@@ -80,6 +88,9 @@ export function announce(message: string): void {
 	tryClearTimer();
 	timerId = setTimeout(() => {
 		timerId = null;
+		if (typeof document === 'undefined' || !document.body) {
+			return;
+		}
 		const node = getNode();
 		node.textContent = message;
 	}, announceDelay);

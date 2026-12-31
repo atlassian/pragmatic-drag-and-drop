@@ -29,19 +29,25 @@ export function preserveOffsetOnSource({
 		const sourceRect = element.getBoundingClientRect();
 		const containerRect = container.getBoundingClientRect();
 
-		const offsetX = Math.min(
-			// difference
-			input.clientX - sourceRect.x,
-			// don't let the difference be more than the width of the container,
-			// otherwise the pointer will be off the preview
-			containerRect.width,
+		const offsetX = Math.max(
+			0,
+			Math.min(
+				// difference
+				input.clientX - sourceRect.x,
+				// don't let the difference be more than the width of the container,
+				// otherwise the pointer will be off the preview
+				containerRect.width,
+			),
 		);
-		const offsetY = Math.min(
-			// difference
-			input.clientY - sourceRect.y,
-			// don't let the difference be more than the height of the container,
-			// otherwise the pointer will be off the preview
-			containerRect.height,
+		const offsetY = Math.max(
+			0,
+			Math.min(
+				// difference
+				input.clientY - sourceRect.y,
+				// don't let the difference be more than the height of the container,
+				// otherwise the pointer will be off the preview
+				containerRect.height,
+			),
 		);
 
 		return { x: offsetX, y: offsetY };

@@ -7,6 +7,7 @@ import type {
 	EngagementHistoryEntry,
 	InternalConfig,
 	WindowAutoScrollArgs,
+	WindowGetFeedbackArgs,
 } from '../internal-types';
 import { getInternalConfig } from '../shared/configuration';
 import { markAndGetEngagement } from '../shared/engagement-history';
@@ -134,12 +135,11 @@ function tryScrollWindow<DragType extends AllDragTypes>({
 	source: DragType['payload'];
 	entries: WindowAutoScrollArgs<DragType>[];
 }): void {
-	const element = document.documentElement;
+	const element = document.scrollingElement ?? document.documentElement;
 
-	const feedback: ElementGetFeedbackArgs<DragType> = {
+	const feedback: WindowGetFeedbackArgs<DragType> = {
 		input,
 		source,
-		element,
 	};
 
 	for (const entry of entries) {
@@ -180,10 +180,9 @@ function tryScrollWindow<DragType extends AllDragTypes>({
 		// only trigger a scroll if we are actually scrolling
 		if (scroll.top !== 0 || scroll.left !== 0) {
 			element.scrollBy(scroll);
+			// We only want the window to scroll once
+			break;
 		}
-
-		// We only want the window to scroll once
-		break;
 	}
 }
 

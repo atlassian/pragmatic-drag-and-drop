@@ -38,7 +38,7 @@ function ErrorBoundaryInner({ children, dragController }: ErrorBoundaryProps) {
 				dragController.stopDrag({ reason: 'CANCEL' });
 			}
 
-			if (process.env.NODE_ENV !== 'production') {
+			if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 				warning(`
           An error was caught by our window 'error' event listener while a drag was occurring.
           The active drag has been aborted.
@@ -51,7 +51,7 @@ function ErrorBoundaryInner({ children, dragController }: ErrorBoundaryProps) {
 				// Marking the event as dealt with.
 				// This will prevent any 'uncaught' error warnings in the console
 				event.preventDefault();
-				if (process.env.NODE_ENV !== 'production') {
+				if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 					error(err.message);
 				}
 			}
@@ -83,7 +83,7 @@ function ErrorBoundaryInner({ children, dragController }: ErrorBoundaryProps) {
 export class ErrorBoundary extends React.Component<ErrorBoundaryProps> {
 	componentDidCatch(err: Error): void {
 		if (err instanceof RbdInvariant) {
-			if (process.env.NODE_ENV !== 'production') {
+			if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 				error(err.message);
 			}
 			return;

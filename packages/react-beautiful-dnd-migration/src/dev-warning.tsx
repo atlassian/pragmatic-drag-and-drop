@@ -7,7 +7,7 @@ type Log = (type: 'error' | 'warn', message: string) => void;
 
 export const log: Log =
 	// no warnings in production
-	process.env.NODE_ENV === 'production'
+	typeof process === 'undefined' || !process.env || process.env.NODE_ENV === 'production'
 		? noop
 		: /**
 			 * An Immediately Invoked Function Expression (IIFE) is used to enable

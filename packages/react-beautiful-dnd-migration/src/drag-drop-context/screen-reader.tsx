@@ -95,7 +95,7 @@ export function getProvided<Event extends EventName>(
 		 * announced. This may or may not be the default message.
 		 */
 		announce(message: string) {
-			if (process.env.NODE_ENV !== 'production') {
+			if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 				if (userMessage) {
 					warning('Announcement already made. Not making a second announcement');
 				}

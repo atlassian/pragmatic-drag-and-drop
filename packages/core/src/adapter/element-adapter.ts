@@ -117,7 +117,7 @@ const adapter = makeAdapter<ElementDragType>({
 						// Including this code on "test" and "development" environments:
 						// - Browser tests commonly run against "development" builds
 						// - Unit tests commonly run in "test"
-						if (process.env.NODE_ENV !== 'production') {
+						if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 							// eslint-disable-next-line no-console
 							console.warn(
 								`
@@ -336,7 +336,7 @@ export const monitorForElements: (args: MonitorArgs<ElementDragType>) => Cleanup
 
 export function draggable(args: DraggableArgs): CleanupFn {
 	// Guardrail: warn if the drag handle is not contained in draggable element
-	if (process.env.NODE_ENV !== 'production') {
+	if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 		if (args.dragHandle && !args.element.contains(args.dragHandle)) {
 			// eslint-disable-next-line no-console
 			console.warn('Drag handle element must be contained in draggable element', {
@@ -346,7 +346,7 @@ export function draggable(args: DraggableArgs): CleanupFn {
 		}
 	}
 	// Guardrail: warn if the draggable element is already registered
-	if (process.env.NODE_ENV !== 'production') {
+	if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production') {
 		const existing = draggableRegistry.get(args.element);
 		if (existing) {
 			// eslint-disable-next-line no-console

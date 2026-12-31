@@ -1,4 +1,5 @@
-const isProduction: boolean = process.env.NODE_ENV === 'production';
+const isProduction: boolean =
+	typeof process === 'undefined' || !process.env || process.env.NODE_ENV === 'production';
 const prefix: string = 'Invariant failed';
 
 export class RbdInvariant extends Error {

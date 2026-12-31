@@ -115,3 +115,34 @@ test('negative values', () => {
 	expect(rect.bottom).toBe(y);
 	expect(rect.left).toBe(x + width);
 });
+
+test('mutating x/y/width/height updates top/right/bottom/left dynamically', () => {
+	const rect = new DOMRect(10, 20, 30, 40);
+
+	rect.x = 50;
+	rect.y = 60;
+	rect.width = 100;
+	rect.height = 200;
+
+	expect(rect.left).toBe(50);
+	expect(rect.right).toBe(150);
+	expect(rect.top).toBe(60);
+	expect(rect.bottom).toBe(260);
+});
+
+test('toJSON() returns a new plain object rather than this', () => {
+	const rect = new DOMRect(10, 20, 30, 40);
+	const json = rect.toJSON();
+
+	expect(json).not.toBe(rect);
+	expect(json).toStrictEqual({
+		x: 10,
+		y: 20,
+		width: 30,
+		height: 40,
+		top: 20,
+		right: 40,
+		bottom: 60,
+		left: 10,
+	});
+});

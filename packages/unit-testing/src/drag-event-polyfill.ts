@@ -87,7 +87,7 @@
 				// Throws if adding data to a type that already has data
 				const exists = this.some((item) => item.kind === 'string' && item.type === type);
 				if (exists) {
-					throw new DOMException('NotSupportedError');
+					throw new DOMException('An item with this type already exists', 'NotSupportedError');
 				}
 
 				const item: DataTransferItem = {
@@ -322,7 +322,7 @@
 			// Use private fields to store the values
 			this._pageX = eventInitDict.pageX ?? 0;
 			this._pageY = eventInitDict.pageY ?? 0;
-			this.dataTransfer = new DataTransfer();
+			this.dataTransfer = eventInitDict.dataTransfer ?? new DataTransfer();
 			// Define getters and setters for pageX and pageY
 			Object.defineProperty(this, 'pageX', {
 				get: () => this._pageX,

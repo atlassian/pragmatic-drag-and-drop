@@ -303,3 +303,71 @@ it('should return a new instruction if the axis changes', () => {
 		expect(second).not.toBe(first);
 	}
 });
+
+it('should preserve independent memoization for nested/multiple elements', () => {
+	const [child, parent] = getElements();
+	// @ts-expect-error - TS18048 - 'child' is possibly 'undefined'.
+	child.getBoundingClientRect = () => rect;
+	// @ts-expect-error - TS18048 - 'parent' is possibly 'undefined'.
+	parent.getBoundingClientRect = () => rect;
+
+	const input = getDefaultInput({
+		clientX: centerX,
+		clientY: rect.top,
+	});
+
+	// Frame 1: child (vertical) and parent (horizontal) compute different instructions
+	const childFirst = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element: child,
+				input,
+				axis: 'vertical',
+				operations: { 'reorder-before': 'available', 'reorder-after': 'available' },
+			},
+		),
+	);
+	const parentFirst = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element: parent,
+				input,
+				axis: 'horizontal',
+				operations: { 'reorder-before': 'available', 'reorder-after': 'available' },
+			},
+		),
+	);
+
+	// Frame 2: neither instruction changed — both must retain referential equality
+	const childSecond = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element: child,
+				input,
+				axis: 'vertical',
+				operations: { 'reorder-before': 'available', 'reorder-after': 'available' },
+			},
+		),
+	);
+	const parentSecond = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element: parent,
+				input,
+				axis: 'horizontal',
+				operations: { 'reorder-before': 'available', 'reorder-after': 'available' },
+			},
+		),
+	);
+
+	expect(childSecond).toBe(childFirst);
+	expect(parentSecond).toBe(parentFirst);
+});

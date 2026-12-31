@@ -608,3 +608,75 @@ describe('reparenting', () => {
 		expect(first).toBe(second);
 	});
 });
+
+it('should preserve independent memoization for nested/multiple elements', () => {
+	const [child, parent] = getElements();
+	// @ts-expect-error - TS18048 - 'child' is possibly 'undefined'.
+	child.getBoundingClientRect = () => rect;
+	// @ts-expect-error - TS18048 - 'parent' is possibly 'undefined'.
+	parent.getBoundingClientRect = () => rect;
+
+	const input = getDefaultInput({
+		clientX: rect.left,
+		clientY: rect.top,
+	});
+
+	// Frame 1: child (level 1) and parent (level 0) both compute instructions
+	const childFirst = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element: child,
+				mode: 'standard',
+				input,
+				currentLevel: 1,
+				indentPerLevel: 20,
+			},
+		),
+	);
+	const parentFirst = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element: parent,
+				mode: 'standard',
+				input,
+				currentLevel: 0,
+				indentPerLevel: 20,
+			},
+		),
+	);
+
+	// Frame 2: neither instruction changed — both must retain referential equality
+	const childSecond = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element: child,
+				mode: 'standard',
+				input,
+				currentLevel: 1,
+				indentPerLevel: 20,
+			},
+		),
+	);
+	const parentSecond = extractInstruction(
+		attachInstruction(
+			{},
+			{
+				// @ts-expect-error - TS2322 - Type 'Element | undefined' is not assignable to type 'Element'.
+				element: parent,
+				mode: 'standard',
+				input,
+				currentLevel: 0,
+				indentPerLevel: 20,
+			},
+		),
+	);
+
+	expect(childSecond).toBe(childFirst);
+	expect(parentSecond).toBe(parentFirst);
+});

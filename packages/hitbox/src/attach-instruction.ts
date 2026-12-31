@@ -152,7 +152,7 @@ export function attachInstruction(
 		desired,
 		block,
 	});
-	const memoized: Instruction = memoizeInstruction(withBlock);
+	const memoized: Instruction = memoizeInstruction(rest.element, withBlock);
 
 	return {
 		...userData,

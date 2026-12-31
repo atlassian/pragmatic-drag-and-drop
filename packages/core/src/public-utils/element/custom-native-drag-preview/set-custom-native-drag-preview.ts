@@ -1,5 +1,6 @@
 import { type ElementEventPayloadMap, monitorForElements } from '../../../adapter/element-adapter';
 import type { Position } from '../../../internal-types';
+import { once } from '../../once';
 import { isSafari } from '../../../util/is-safari';
 import { maxZIndex } from '../../../util/max-z-index';
 import { popoverResetUserAgentStyles } from '../../../util/popover-reset-styles';
@@ -156,13 +157,18 @@ export function setCustomNativeDragPreview({
 		nativeSetDragImage?.(container, previewOffset.x, previewOffset.y);
 	});
 
-	function cleanup() {
+	const cleanup = once(function cleanup() {
 		// No need to call `.hidePopover()`.
 		// Removing the element from the DOM dismisses the popover
 		unbindMonitor();
-		unmount?.();
-		document.body.removeChild(container);
-	}
+		try {
+			unmount?.();
+		} finally {
+			if (container.parentNode) {
+				container.parentNode.removeChild(container);
+			}
+		}
+	});
 
 	const unbindMonitor = monitorForElements({
 		// Remove portal in the dragstart event so that the user will never see it

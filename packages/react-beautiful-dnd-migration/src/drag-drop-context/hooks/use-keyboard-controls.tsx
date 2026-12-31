@@ -1,7 +1,9 @@
 import { useCallback } from 'react';
 
-import { bindAll, type Binding } from 'bind-event-listener';
+import { bind, bindAll, type Binding } from 'bind-event-listener';
 import type { Direction } from 'react-beautiful-dnd';
+
+import { combine } from '@atlaskit/pragmatic-drag-and-drop/utils/combine';
 
 import type { CleanupFn } from '../../internal-types';
 import { attributes, customAttributes, getAttribute } from '../../utils/attributes';
@@ -318,49 +320,55 @@ export function useKeyboardControls({
 				'touchstart',
 				'resize',
 				'wheel',
-				'visibilitychange',
 			].map((type) => {
 				return { type, listener: cancelDrag };
 			});
 
-			const cleanupFn = bindAll(window, [
-				{
-					type: 'keydown',
-					listener(event: KeyboardEvent) {
-						/**
-						 * Ignores the keydown event which triggered the drag start,
-						 * so it doesn't trigger an immediate drop.
-						 */
-						if (event === startEvent) {
-							return;
-						}
+			const cleanupFn = combine(
+				// Per the Page Visibility API spec, `visibilitychange` fires on `document` and does not bubble
+				bind(document, {
+					type: 'visibilitychange',
+					listener: cancelDrag,
+				}),
+				bindAll(window, [
+					{
+						type: 'keydown',
+						listener(event: KeyboardEvent) {
+							/**
+							 * Ignores the keydown event which triggered the drag start,
+							 * so it doesn't trigger an immediate drop.
+							 */
+							if (event === startEvent) {
+								return;
+							}
 
-						const { isDragging } = dragController.getDragState();
-						if (!isDragging) {
-							return;
-						}
+							const { isDragging } = dragController.getDragState();
+							if (!isDragging) {
+								return;
+							}
 
-						if (event.key === ' ') {
-							event.preventDefault();
-							dragController.stopDrag({ reason: 'DROP' });
-							return;
-						}
+							if (event.key === ' ') {
+								event.preventDefault();
+								dragController.stopDrag({ reason: 'DROP' });
+								return;
+							}
 
-						if (event.key === 'Escape') {
-							event.preventDefault();
-							dragController.stopDrag({ reason: 'CANCEL' });
-							return;
-						}
+							if (event.key === 'Escape') {
+								event.preventDefault();
+								dragController.stopDrag({ reason: 'CANCEL' });
+								return;
+							}
 
-						keyHandlers[direction][event.key]?.(event, {
-							dragController,
-							droppableRegistry,
-							contextId,
-						});
+							keyHandlers[direction][event.key]?.(event, {
+								dragController,
+								droppableRegistry,
+								contextId,
+							});
+						},
 					},
-				},
-				...cancelBindings,
-			]);
+					...cancelBindings,
+				]),
+			);
 
 			setKeyboardCleanupFn(cleanupFn);
 		},

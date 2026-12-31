@@ -115,7 +115,7 @@ export function Droppable({
 					return source.data.contextId === contextId && source.data.type === type;
 				},
 				onDragLeave() {
-					dispatch({ type: 'DRAG_CLEAR' });
+					dispatch({ type: 'DRAG_LEAVE' });
 				},
 			}),
 		);

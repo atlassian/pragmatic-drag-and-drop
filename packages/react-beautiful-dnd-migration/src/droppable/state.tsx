@@ -11,6 +11,7 @@ type DroppableState = {
 export type DroppableAction =
 	| Action<'DRAG_START', { droppableId: DroppableId; start: DragStart }>
 	| Action<'DRAG_UPDATE', { droppableId: DroppableId; update: DragUpdate }>
+	| Action<'DRAG_LEAVE'>
 	| Action<'DRAG_CLEAR'>;
 
 export const idleState: DroppableState = {
@@ -53,6 +54,14 @@ export function reducer(state: DroppableState, action: DroppableAction): Droppab
 			isDraggingOver,
 			draggingFromThisWith,
 			draggingOverWith,
+		};
+	}
+
+	if (action.type === 'DRAG_LEAVE') {
+		return {
+			...state,
+			isDraggingOver: false,
+			draggingOverWith: null,
 		};
 	}
 

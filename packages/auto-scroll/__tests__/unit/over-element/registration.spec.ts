@@ -259,3 +259,34 @@ it('should log a warning if an existing registration exists for an element', () 
 	cleanup2();
 	warn.mockRestore();
 });
+
+it('should not log a not-scrollable warning for overflow: overlay elements (#225)', () => {
+	const element = document.createElement('div');
+	element.style.overflowY = 'overlay';
+	const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+
+	const cleanup = combine(appendToBody(element), autoScrollForElements({ element }));
+
+	expect(warnSpy).not.toHaveBeenCalled();
+
+	cleanup();
+	warnSpy.mockRestore();
+});
+
+it('should allow opting out of the not-scrollable dev warning via suppressNotScrollableWarning (#225)', () => {
+	const element = document.createElement('div');
+	const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+
+	const cleanup = combine(
+		appendToBody(element),
+		autoScrollForElements({
+			element,
+			suppressNotScrollableWarning: true,
+		}),
+	);
+
+	expect(warnSpy).not.toHaveBeenCalled();
+
+	cleanup();
+	warnSpy.mockRestore();
+});

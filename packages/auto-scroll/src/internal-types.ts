@@ -50,6 +50,7 @@ export type ElementAutoScrollArgs<DragType extends AllDragTypes> = {
 	canScroll?: (args: ElementGetFeedbackArgs<DragType>) => boolean;
 	getAllowedAxis?: (args: ElementGetFeedbackArgs<DragType>) => AllowedAxis;
 	getConfiguration?: (args: ElementGetFeedbackArgs<DragType>) => PublicConfig;
+	suppressNotScrollableWarning?: boolean;
 };
 
 export type WindowAutoScrollArgs<DragType extends AllDragTypes> = {

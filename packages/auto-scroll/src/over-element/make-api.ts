@@ -31,13 +31,15 @@ export function makeApi<DragType extends AllDragTypes>({
 		// I thought of adding the warning as I think it would be a more common pitfall
 		// to accidentally register auto scrolling on the wrong element
 		// If requested, we could provide a mechanism to opt out of this warning
-		if (process.env.NODE_ENV !== 'production') {
+		if (process.env.NODE_ENV !== 'production' && !args.suppressNotScrollableWarning) {
 			const { overflowX, overflowY }: CSSStyleDeclaration = window.getComputedStyle(args.element);
 			const isScrollable =
 				overflowX === 'auto' ||
 				overflowX === 'scroll' ||
+				overflowX === 'overlay' ||
 				overflowY === 'auto' ||
-				overflowY === 'scroll';
+				overflowY === 'scroll' ||
+				overflowY === 'overlay';
 			if (!isScrollable) {
 				// eslint-disable-next-line no-console
 				console.warn(

@@ -1,7 +1,6 @@
 import { bind } from 'bind-event-listener';
 
 import { getElementFromPointWithoutHoneypot } from '../honey-pot-fix/get-element-from-point-without-honey-pot';
-import { makeHoneyPotFix } from '../honey-pot-fix/make-honey-pot-fix';
 import type {
 	AdapterAPI,
 	AllEvents,
@@ -27,6 +26,7 @@ import { getInput } from '../util/get-input';
 import { textMediaType } from '../util/media-types/text-media-type';
 import { URLMediaType } from '../util/media-types/url-media-type';
 import { elementAdapterNativeDataKey } from './element-adapter-native-data-key';
+import { honeyPotFix } from './honey-pot-fix';
 
 // Payload for the draggable being dragged
 export type { ElementDragPayload } from '../internal-types';
@@ -76,14 +76,15 @@ type DraggableArgs = {
 const draggableRegistry = new WeakMap<HTMLElement, DraggableArgs>();
 
 function addToRegistry(args: DraggableArgs): CleanupFn {
-	draggableRegistry.set(args.element, args);
+	const entry = { ...args };
+	draggableRegistry.set(args.element, entry);
 
 	return function cleanup() {
-		draggableRegistry.delete(args.element);
+		if (draggableRegistry.get(args.element) === entry) {
+			draggableRegistry.delete(args.element);
+		}
 	};
 }
-
-const honeyPotFix = makeHoneyPotFix();
 
 const adapter = makeAdapter<ElementDragType>({
 	typeKey: 'element',

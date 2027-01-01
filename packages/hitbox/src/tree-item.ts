@@ -28,7 +28,9 @@ export type Instruction =
 	  };
 
 // using a symbol so we can guarantee a key with a unique value
-export const uniqueKey: any = Symbol('tree-item-instruction');
+export const uniqueKey: any = Symbol.for(
+	'@atlaskit/pragmatic-drag-and-drop-hitbox/tree-item-instruction',
+);
 
 // eslint-disable-next-line @atlaskit/volt-strict-mode/no-re-exports -- Disabled via Volt Codemod. Do not add more exports to this file.
 export { attachInstruction } from './attach-instruction';

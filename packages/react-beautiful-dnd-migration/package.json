@@ -43,7 +43,6 @@
     "./types": "./src/entry-points/types.tsx"
   },
   "dependencies": {
-    "@atlaskit/pragmatic-drag-and-drop": "^4.0.0",
     "@atlaskit/pragmatic-drag-and-drop-hitbox": "^3.0.0",
     "@atlaskit/pragmatic-drag-and-drop-react-beautiful-dnd-autoscroll": "^3.2.0",
     "@atlaskit/react-compiler-gating": "^0.2.0",
@@ -54,6 +53,7 @@
     "tiny-invariant": "^1.2.0"
   },
   "peerDependencies": {
+    "@atlaskit/pragmatic-drag-and-drop": "^4.0.0",
     "react": "^18.2.0 || ^19.0.0",
     "react-dom": "^18.2.0 || ^19.0.0"
   }

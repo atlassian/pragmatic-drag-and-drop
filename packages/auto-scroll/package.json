@@ -23,8 +23,10 @@
     "./unsafe-overflow/text-selection": "./src/entry-point/unsafe-overflow/text-selection.ts"
   },
   "dependencies": {
-    "@atlaskit/pragmatic-drag-and-drop": "^4.0.0",
     "@babel/runtime": "^7.0.0"
+  },
+  "peerDependencies": {
+    "@atlaskit/pragmatic-drag-and-drop": "^4.0.0"
   },
   "devDependencies": {
     "@atlaskit/motion": "^10.0.0",

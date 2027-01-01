@@ -40,12 +40,14 @@ function getInstruction({
 	currentLevel,
 	indentPerLevel,
 	mode,
+	minLevel = 0,
 }: {
 	element: Element;
 	input: Input;
 	currentLevel: number;
 	indentPerLevel: number;
 	mode: ItemMode;
+	minLevel?: number;
 }): Instruction {
 	const client: Position = {
 		x: input.clientX,
@@ -75,9 +77,14 @@ function getInstruction({
 	// `mode` is "last-in-group"
 
 	const visibleInset = indentPerLevel * currentLevel;
+	const clampedMinLevel = Math.max(minLevel, 0);
 
 	// Before the left edge of the visible item
-	if (client.x < borderBox.left + visibleInset) {
+	if (
+		currentLevel > clampedMinLevel &&
+		indentPerLevel > 0 &&
+		client.x < borderBox.left + visibleInset
+	) {
 		// Above the center: `reorder-above`
 		if (client.y < center.y) {
 			return { type: 'reorder-above', indentPerLevel, currentLevel };
@@ -88,8 +95,11 @@ function getInstruction({
 		const rawLevel = (client.x - borderBox.left) / indentPerLevel;
 		// We can get sub pixel negative numbers as getBoundingClientRect gives sub-pixel accuracy,
 		// where as clientX is rounded to the nearest pixel.
-		// Using Math.max() ensures we can never get a negative level
-		const desiredLevel = Math.max(Math.floor(rawLevel), 0);
+		// Clamp desiredLevel between clampedMinLevel (default 0) and currentLevel - 1.
+		const desiredLevel = Math.min(
+			Math.max(Math.floor(rawLevel), clampedMinLevel),
+			currentLevel - 1,
+		);
 		return {
 			type: 'reparent',
 			desiredLevel,

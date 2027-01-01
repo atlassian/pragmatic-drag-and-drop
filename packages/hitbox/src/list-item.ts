@@ -1,5 +1,7 @@
 import type { Position } from '@atlaskit/pragmatic-drag-and-drop/internal-types';
 
+import { listItemInstructionKey } from './internal/unique-keys';
+
 export type Operation = 'reorder-before' | 'reorder-after' | 'combine';
 
 export type Axis = 'horizontal' | 'vertical';
@@ -13,7 +15,7 @@ export type Instruction = {
 }[Operation];
 
 // using a symbol so we can guarantee a key with a unique value
-export const uniqueKey: any = Symbol('list-item-instruction');
+export const uniqueKey: any = listItemInstructionKey;
 
 export const axisLookup = {
 	vertical: {

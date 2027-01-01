@@ -2,7 +2,7 @@ import type { Input, Position } from '@atlaskit/pragmatic-drag-and-drop/internal
 
 import { isShallowEqual } from './internal/isShallowEqual';
 import { stable } from './internal/stable';
-import { uniqueKey } from './tree-item';
+import { treeItemInstructionKey as uniqueKey } from './internal/unique-keys';
 import type { Instruction, ItemMode } from './tree-item';
 
 function getCenter(rect: DOMRect): Position {

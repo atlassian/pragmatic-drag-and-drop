@@ -1,6 +1,6 @@
 import type { Input, Position } from '@atlaskit/pragmatic-drag-and-drop/internal-types';
 
-import { uniqueKey } from './closest-edge';
+import { closestEdgeKey as uniqueKey } from './internal/unique-keys';
 import type { Edge } from './types';
 
 const getDistanceToEdge: {
@@ -35,15 +35,18 @@ export function attachClosestEdge(
 	// frame in order to improve performance.
 	// However, on measurement I saw no improvement. So no longer caching
 	const rect: DOMRect = element.getBoundingClientRect();
-	const entries = allowedEdges.map((edge) => {
-		return {
-			edge,
-			value: getDistanceToEdge[edge](rect, client),
-		};
-	});
 
 	// edge can be `null` when `allowedEdges` is []
-	const addClosestEdge: Edge | null = entries.sort((a, b) => a.value - b.value)[0]?.edge ?? null;
+	let addClosestEdge: Edge | null = null;
+	let minDistance = Infinity;
+	for (let i = 0; i < allowedEdges.length; i++) {
+		const edge = allowedEdges[i]!;
+		const distance = getDistanceToEdge[edge](rect, client);
+		if (distance < minDistance) {
+			minDistance = distance;
+			addClosestEdge = edge;
+		}
+	}
 
 	return {
 		...userData,

@@ -3,8 +3,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import invariant from 'tiny-invariant';
 
 import Heading from '@atlaskit/heading/heading';
-import { easeInOut } from '@atlaskit/motion/curves';
-import { durations } from '@atlaskit/motion/utils/durations';
+import { type EaseInOutCurve } from '@atlaskit/motion/curves';
+import { type durations } from '@atlaskit/motion/utils/durations';
 import { extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/extract-closest-edge';
 import { reorderWithEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/util/reorder-with-edge';
 import { dropTargetForExternal } from '@atlaskit/pragmatic-drag-and-drop/adapter/drop-target-for-external';
@@ -40,8 +40,9 @@ const columnStyles = xcss({
 	width: '250px',
 	backgroundColor: 'elevation.surface.sunken',
 	borderRadius: 'radius.xlarge',
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-imported-style-values
-	transition: `background ${durations.medium}ms ${easeInOut}`,
+
+	transition:
+		'background 350ms cubic-bezier(0.15,1,0.3,1)' satisfies `background ${typeof durations.medium}ms ${EaseInOutCurve}`,
 	position: 'relative',
 });
 

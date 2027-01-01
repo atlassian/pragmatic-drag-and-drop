@@ -10,8 +10,8 @@ import { css, jsx, type SerializedStyles } from '@emotion/react';
 import invariant from 'tiny-invariant';
 
 import Heading from '@atlaskit/heading/heading';
-import { easeInOut } from '@atlaskit/motion/curves';
-import { durations } from '@atlaskit/motion/utils/durations';
+import { type EaseInOutCurve } from '@atlaskit/motion/curves';
+import { type durations } from '@atlaskit/motion/utils/durations';
 import { autoScrollForElements } from '@atlaskit/pragmatic-drag-and-drop-auto-scroll/element';
 import { autoScrollForExternal } from '@atlaskit/pragmatic-drag-and-drop-auto-scroll/external';
 import { unsafeOverflowAutoScrollForElements } from '@atlaskit/pragmatic-drag-and-drop-auto-scroll/unsafe-overflow/element';
@@ -39,8 +39,8 @@ const columnStyles = css({
 	flexDirection: 'column',
 	background: token('elevation.surface.sunken'),
 	borderRadius: 'calc(var(--grid) * 2)',
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-values, @atlaskit/ui-styling-standard/no-imported-style-values
-	transition: `background ${durations.medium}ms ${easeInOut}`,
+	transition:
+		'background 350ms cubic-bezier(0.15,1,0.3,1)' satisfies `background ${typeof durations.medium}ms ${EaseInOutCurve}`,
 	position: 'relative',
 	paddingBottom: token('space.600'), // a fake footer for now
 });

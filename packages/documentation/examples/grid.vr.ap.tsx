@@ -8,8 +8,7 @@ import React, { createContext, memo, useContext, useEffect, useRef, useState } f
 import { css, jsx, type SerializedStyles } from '@emotion/react';
 import invariant from 'tiny-invariant';
 
-import { easeInOut } from '@atlaskit/motion/curves';
-import { durations } from '@atlaskit/motion/utils/durations';
+import { type EaseInOutCurve } from '@atlaskit/motion/curves';
 import {
 	draggable,
 	dropTargetForElements,
@@ -40,8 +39,8 @@ const itemStyles = css({
 	padding: token('space.050'),
 	borderRadius: token('radius.small', '4px'),
 	boxShadow: token('elevation.shadow.raised'),
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-values, @atlaskit/ui-styling-standard/no-imported-style-values
-	transition: `all ${durations.small}ms ${easeInOut}`,
+	// Keep the duration in sync with @atlaskit/motion durations.small.
+	transition: 'all 100ms cubic-bezier(0.15,1,0.3,1)' satisfies `all ${100}ms ${EaseInOutCurve}`,
 	'-webkit-touch-callout': 'none', // needed to avoid a "save image" popup on iOS
 });
 

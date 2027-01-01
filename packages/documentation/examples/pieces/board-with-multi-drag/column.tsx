@@ -4,8 +4,8 @@ import { createPortal } from 'react-dom';
 import invariant from 'tiny-invariant';
 
 import Heading from '@atlaskit/heading/heading';
-import { easeInOut } from '@atlaskit/motion/curves';
-import { durations } from '@atlaskit/motion/utils/durations';
+import { type EaseInOutCurve } from '@atlaskit/motion/curves';
+import { type durations } from '@atlaskit/motion/utils/durations';
 import { autoScrollForElements } from '@atlaskit/pragmatic-drag-and-drop-auto-scroll/element';
 import type { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge';
@@ -35,8 +35,9 @@ const columnStyles = xcss({
 	width: '250px',
 	backgroundColor: 'elevation.surface.sunken',
 	borderRadius: 'radius.xlarge',
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-imported-style-values
-	transition: `background ${durations.medium}ms ${easeInOut}`,
+
+	transition:
+		'background 350ms cubic-bezier(0.15,1,0.3,1)' satisfies `background ${typeof durations.medium}ms ${EaseInOutCurve}`,
 	position: 'relative',
 	paddingBottom: 'space.600', // a fake footer for now
 });

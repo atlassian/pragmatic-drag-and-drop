@@ -25,8 +25,8 @@ import { DropdownMenu } from '@atlaskit/dropdown-menu/dropdown-menu';
 import type { CustomTriggerProps } from '@atlaskit/dropdown-menu/types';
 import Heading from '@atlaskit/heading/heading';
 import MoreIcon from '@atlaskit/icon/core/show-more-horizontal';
-import { easeInOut } from '@atlaskit/motion/curves';
-import { durations } from '@atlaskit/motion/utils/durations';
+import { type EaseInOutCurve } from '@atlaskit/motion/curves';
+import { type durations } from '@atlaskit/motion/utils/durations';
 import type { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
 import { attachClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/attach-closest-edge';
 import { extractClosestEdge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge/extract-closest-edge';
@@ -52,8 +52,8 @@ const columnStyles = css({
 	flexDirection: 'column',
 	background: token('elevation.surface.sunken'),
 	borderRadius: token('radius.large'),
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-values, @atlaskit/ui-styling-standard/no-imported-style-values
-	transition: `background ${durations.medium}ms ${easeInOut}`,
+	transition:
+		'background 350ms cubic-bezier(0.15,1,0.3,1)' satisfies `background ${typeof durations.medium}ms ${EaseInOutCurve}`,
 	position: 'relative',
 });
 

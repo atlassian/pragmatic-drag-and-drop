@@ -7,8 +7,7 @@ import React, { memo } from 'react';
 // eslint-disable-next-line @atlaskit/ui-styling-standard/use-compiled -- Ignored via go/DSP-18766
 import { css, jsx } from '@emotion/react';
 
-import { easeInOut } from '@atlaskit/motion/curves';
-import { durations } from '@atlaskit/motion/utils/durations';
+import { type EaseInOutCurve } from '@atlaskit/motion/curves';
 import { token } from '@atlaskit/tokens';
 
 import type { ColumnType } from '../data/tasks';
@@ -41,8 +40,9 @@ const cardListStyles = css({
 	minHeight: '100%',
 	padding: 'var(--grid)',
 	flexDirection: 'column',
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-values, @atlaskit/ui-styling-standard/no-imported-style-values
-	transition: `background ${durations.medium}ms ${easeInOut}`,
+	// Keep the duration in sync with @atlaskit/motion durations.medium.
+	transition:
+		'background 350ms cubic-bezier(0.15,1,0.3,1)' satisfies `background ${350}ms ${EaseInOutCurve}`,
 });
 
 const columnHeaderStyles = css({

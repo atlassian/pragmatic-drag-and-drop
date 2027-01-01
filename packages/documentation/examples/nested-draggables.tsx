@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 
 import invariant from 'tiny-invariant';
 
-import { easeInOut } from '@atlaskit/motion/curves';
-import { durations } from '@atlaskit/motion/utils/durations';
+import { type EaseInOutCurve } from '@atlaskit/motion/curves';
+import { type durations } from '@atlaskit/motion/utils/durations';
 import {
 	draggable,
 	dropTargetForElements,
@@ -117,9 +117,9 @@ const dropTargetStyles = xcss({
 	borderStyle: 'solid',
 	backgroundColor: 'color.background.discovery',
 	transitionProperty: 'background-color, border-color',
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-imported-style-values
-	transitionDuration: `${durations.medium}ms`,
-	transitionTimingFunction: easeInOut,
+
+	transitionDuration: '350ms' satisfies `${typeof durations.medium}ms`,
+	transitionTimingFunction: 'cubic-bezier(0.15,1,0.3,1)' satisfies EaseInOutCurve,
 });
 
 const dropTargetIsOverStyles = xcss({

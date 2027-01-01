@@ -875,6 +875,27 @@
     bind-event-listener "^3.0.0"
     tiny-invariant "^1.2.0"
 
+"@atlaskit/primitives@^23.3.0":
+  version "23.3.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/primitives/-/@atlaskit/primitives-23.3.0.tgz#2dc45f6754fa3889a7129ffdc0da459110987f8b"
+  integrity sha512-fr4FKEUlco+f4hP+6y+fvvq7YG+AOZ7NqIQDSS7+KQzWBOGTvelgLKfgGwQUVkmxwP/byk3Y7YsgCu+rrscp9g==
+  dependencies:
+    "@atlaskit/analytics-next" "^12.6.0"
+    "@atlaskit/app-provider" "^8.3.0"
+    "@atlaskit/css" "^1.1.0"
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/interaction-context" "^4.3.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@atlaskit/tokens" "^20.18.0"
+    "@atlaskit/visually-hidden" "^4.4.0"
+    "@babel/runtime" "^7.0.0"
+    "@compiled/react" "^2.1.0"
+    "@emotion/react" "^11.7.1"
+    "@emotion/serialize" "^1.1.0"
+    bind-event-listener "^3.0.0"
+    tiny-invariant "^1.2.0"
+
 "@atlaskit/radio@^10.2.0":
   version "10.2.0"
   resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/radio/-/@atlaskit/radio-10.2.0.tgz#c0ce2d6dd7e8c2d795e9a9811bbebd239b4fbebb"
@@ -1213,6 +1234,19 @@
   version "20.17.0"
   resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/tokens/-/@atlaskit/tokens-20.17.0.tgz#63e0fe9f66a9928f7f587044e00996d87e74d522"
   integrity sha512-LoccUus5kgxPVmvJhTGqm6tmkQ5A4L2m2yOUFWn+g10HTIQaR9/KA3sy42J9XbVi5DAg+Y7hl2Pl16PEIziuyA==
+  dependencies:
+    "@atlaskit/ds-lib" "^9.0.0"
+    "@atlaskit/platform-feature-flags" "^2.2.0"
+    "@atlaskit/react-compiler-gating" "^0.2.0"
+    "@babel/runtime" "^7.0.0"
+    "@babel/traverse" "^7.23.2"
+    "@babel/types" "^7.20.0"
+    bind-event-listener "^3.0.0"
+
+"@atlaskit/tokens@^20.18.0":
+  version "20.18.0"
+  resolved "https://packages.atlassian.com/api/npm/atlassian-npm/@atlaskit/tokens/-/@atlaskit/tokens-20.18.0.tgz#c4313e20a1c58e68c8d938415fcfe4645860e00b"
+  integrity sha512-5YkBhzQ9z0Xqr/zxgmuOBwzC/LPL64YZ9WvSg8uX3F+OvMf1BygBpUo2Iy9oJMGVsVRXkKR7o1pgmFZWkX8QkQ==
   dependencies:
     "@atlaskit/ds-lib" "^9.0.0"
     "@atlaskit/platform-feature-flags" "^2.2.0"

@@ -11,8 +11,8 @@ import invariant from 'tiny-invariant';
 
 import Button from '@atlaskit/button/default/button';
 import ImageIcon from '@atlaskit/icon/core/image';
-import { easeInOut } from '@atlaskit/motion/curves';
-import { durations } from '@atlaskit/motion/utils/durations';
+import { type EaseInOutCurve } from '@atlaskit/motion/curves';
+import { type durations } from '@atlaskit/motion/utils/durations';
 import { dropTargetForExternal } from '@atlaskit/pragmatic-drag-and-drop/adapter/drop-target-for-external';
 import { monitorForExternal } from '@atlaskit/pragmatic-drag-and-drop/adapter/monitor-for-external';
 import { combine } from '@atlaskit/pragmatic-drag-and-drop/utils/combine';
@@ -45,8 +45,8 @@ const uploadStyles = css({
 	// using these to hide the details
 	borderRadius: 'calc(var(--grid) * 2)',
 	overflow: 'hidden',
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-values, @atlaskit/ui-styling-standard/no-imported-style-values
-	transition: `opacity ${durations.large}ms ${easeInOut}, filter ${durations.large}ms ${easeInOut}`,
+	transition:
+		'opacity 700ms cubic-bezier(0.15,1,0.3,1), filter 700ms cubic-bezier(0.15,1,0.3,1)' satisfies `opacity ${typeof durations.large}ms ${EaseInOutCurve}, filter ${typeof durations.large}ms ${EaseInOutCurve}`,
 });
 const loadingStyles = css({
 	opacity: '0',
@@ -143,8 +143,8 @@ const fileStyles = css({
 	justifyContent: 'center',
 	background: token('elevation.surface.sunken'),
 	borderRadius: 'var(--border-radius)',
-	// eslint-disable-next-line @atlaskit/ui-styling-standard/no-unsafe-values, @atlaskit/ui-styling-standard/no-imported-style-values
-	transition: `all ${durations.medium}ms ${easeInOut}`,
+	transition:
+		'all 350ms cubic-bezier(0.15,1,0.3,1)' satisfies `all ${typeof durations.medium}ms ${EaseInOutCurve}`,
 	border: `${token('border.width.selected')} dashed transparent`,
 	width: '100%',
 	gap: token('space.300'),
